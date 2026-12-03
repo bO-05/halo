@@ -1,0 +1,138 @@
+{
+ "train_rows": 24333,
+ "threshold": 0.5,
+ "sets": {
+  "heval_v1": {
+   "n_eval_prompts": 406,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 11,
+   "examples": [
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "Cuaca di Pekanbaru tanggal 1 bulan depan gimana?",
+     "train": "lihat cuaca di Pontianak tanggal 1 bulan depan,"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "Cuaca di Pekanbaru tanggal 1 bulan depan gimana?",
+     "train": "lihat cuaca di Pontianak tanggal 1 bulan depan,"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "Ingatkan aku satu minggu lagi jam 19:45 buat jemput anak",
+     "train": "Ingatkan aku satu minggu lagi jam 09.00 untuk ganti oli, oke?"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "What's the weather in Solo Saturday next week?",
+     "train": "What's the weather forecast for Solo on Monday next week?"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.53,
+     "eval": "Set a reminder for the day after tomorrow 16:20: renew my driver's license.",
+     "train": "Set a reminder for the day after tomorrow at 09:30 to call grandma."
+    }
+   ]
+  },
+  "idtc": {
+   "n_eval_prompts": 140,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 2,
+   "examples": [
+    {
+     "kind": "near",
+     "jaccard_est": 0.52,
+     "eval": "Berapa 100 dolar AS dalam rupiah?",
+     "train": "berapa 150 dolar Amerika dalam rupiah?."
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "Thanks, that's all",
+     "train": "That's all, thanks."
+    }
+   ]
+  },
+  "tugas": {
+   "n_eval_prompts": 51,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 1,
+   "examples": [
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "Cuaca di Samarinda minggu depan gimana?",
+     "train": "cuaca di Samarinda besok gimana, ya?"
+    }
+   ]
+  },
+  "bfcl_v4_subset_files": {
+   "n_eval_prompts": 1498,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 1,
+   "examples": [
+    {
+     "kind": "near",
+     "jaccard_est": 0.5,
+     "eval": "What is the current time in New York City?",
+     "train": "What's the current weather in New York City?"
+    }
+   ]
+  },
+  "mmlu300": {
+   "n_eval_prompts": 300,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 0,
+   "examples": []
+  },
+  "gsm8k150": {
+   "n_eval_prompts": 150,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 0,
+   "examples": []
+  },
+  "extra:eval_fresh_seed777.jsonl": {
+   "n_eval_prompts": 406,
+   "exact_dups_in_train": 0,
+   "near_dups_in_train": 31,
+   "examples": [
+    {
+     "kind": "near",
+     "jaccard_est": 0.67,
+     "eval": "Berapa 250 riyal dalam rupiah?",
+     "train": "berapa 600 riyal dalam rupiah"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.69,
+     "eval": "Berapa 12.000 rupee India dalam rupiah?",
+     "train": "berapa 600 rupee India dalam rupiah?"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.61,
+     "eval": "Tolong set reminder akhir bulan ini jam 8 lewat seperempat pagi untuk rapat dengan klien.",
+     "train": "ingetin aku akhir bulan ini jam 8 lewat seperempat pagi untuk beli gas elpiji,"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.53,
+     "eval": "Cuaca di Manado hari Minggu ini gimana?",
+     "train": "cuaca di Kupang hari Minggu ini gimana, ya?"
+    },
+    {
+     "kind": "near",
+     "jaccard_est": 0.53,
+     "eval": "kuota dua ratus lima puluh ribu ke 08122606700 plis",
+     "train": "Transfer dua ratus lima puluh ribu ke Fitri"
+    }
+   ]
+  }
+ },
+ "eval_only_tools_present_in_train": {}
+}

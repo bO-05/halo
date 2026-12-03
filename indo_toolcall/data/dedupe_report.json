@@ -1,0 +1,27 @@
+{
+ "input_rows": 24912,
+ "kept": 24581,
+ "drop_exact_train": 171,
+ "drop_near_train": 148,
+ "drop_near_eval": 12,
+ "train": 24336,
+ "validation": 245,
+ "by_lang_kind": {
+  "id/multi": 3092,
+  "id/single": 12355,
+  "en/general": 513,
+  "id/notool": 1998,
+  "en/multi": 896,
+  "en/public": 2772,
+  "en/single": 2654,
+  "en/notool": 301
+ },
+ "verdicts": {
+  "checker_agrees": 17681,
+  "judge_True": 4128,
+  "public": 2772
+ },
+ "note": "Report of the export step (24,581 rows kept of 24,912). Afterwards 3 train rows whose tool lists contained eval-only tool names were removed: train 24,333 / validation 245 are the files used for training.",
+ "train_after_filter": 24333,
+ "removed_eval_only_tool_rows": 3
+}

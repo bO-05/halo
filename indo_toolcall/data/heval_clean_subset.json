@@ -1,0 +1,27 @@
+{
+ "flagged_ids": [
+  "en-0308",
+  "en-0310",
+  "en-0333",
+  "en-0341",
+  "en-0343",
+  "en-0356",
+  "en-0362",
+  "en-0367",
+  "id_single-0156",
+  "id_single-0178",
+  "id_single-0183"
+ ],
+ "base": {
+  "all": 61.58,
+  "without_flagged": 60.76
+ },
+ "v2": {
+  "all": 98.69,
+  "without_flagged": 98.65
+ },
+ "v3": {
+  "all": 99.01,
+  "without_flagged": 98.99
+ }
+}

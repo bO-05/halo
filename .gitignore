@@ -114,3 +114,10 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# Weights, caches, and local staging (generic)
+outputs/
+*.safetensors
+*.bin
+*.gguf
+hf_staging/
