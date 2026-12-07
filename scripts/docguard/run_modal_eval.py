@@ -11,6 +11,7 @@ Usage:
       modal run scripts/docguard/run_modal_eval.py \
         --label M1-gemma4-sft --model giladam01/docguard-gemma4-26b-m1-sft-merged --family gemma4
 """
+
 from __future__ import annotations
 
 import json
@@ -54,7 +55,7 @@ def run_vllm_eval_remote(
     seeds: list[int] | None = None,
     concurrency: int = 8,
 ) -> dict:
-    import httpx
+    import httpx  # noqa: PLC0415 — only available inside the Modal worker
 
     seeds = seeds or [42, 43, 44]
     os.environ["HF_HOME"] = "/runs/hf"
@@ -62,7 +63,8 @@ def run_vllm_eval_remote(
     served_model = model_id
     lora_flags: list[str] = []
     if lora_adapter:
-        from huggingface_hub import snapshot_download
+        from huggingface_hub import snapshot_download  # noqa: PLC0415 — worker-only
+
         lora_dir = f"/tmp/lora_{label}"
         snapshot_download(
             repo_id=lora_adapter,
@@ -73,25 +75,36 @@ def run_vllm_eval_remote(
         served_model = label
         lora_flags = [
             "--enable-lora",
-            "--max-lora-rank", "64",
-            "--lora-modules", f"{label}={lora_dir}",
+            "--max-lora-rank",
+            "64",
+            "--lora-modules",
+            f"{label}={lora_dir}",
         ]
 
     vllm_cmd = [
-        "vllm", "serve", model_id,
-        "--port", "8000",
-        "--dtype", "auto",
+        "vllm",
+        "serve",
+        model_id,
+        "--port",
+        "8000",
+        "--dtype",
+        "auto",
         "--enable-prefix-caching",
         "--enable-auto-tool-choice",
         *lora_flags,
     ]
     if family == "gemma4":
         vllm_cmd += [
-            "--moe-backend", "triton",
-            "--tool-call-parser", "gemma4",
-            "--reasoning-parser", "gemma4",
-            "--max-model-len", "32768",
-            "--limit-mm-per-prompt", '{"image": 0, "video": 0}',
+            "--moe-backend",
+            "triton",
+            "--tool-call-parser",
+            "gemma4",
+            "--reasoning-parser",
+            "gemma4",
+            "--max-model-len",
+            "32768",
+            "--limit-mm-per-prompt",
+            '{"image": 0, "video": 0}',
         ]
     else:
         vllm_cmd += ["--tool-call-parser", "hermes"]
@@ -129,16 +142,26 @@ def run_vllm_eval_remote(
                 continue
             out_json = out_root / f"{split_name}.json"
             cmd = [
-                sys.executable, "/app/docguard/eval_docguard.py",
-                "--label", f"{label}-{split_name}",
-                "--endpoint", "http://127.0.0.1:8000/v1/chat/completions",
-                "--model", served_model,
-                "--api-key-env", "EVAL_API_KEY",
-                "--dataset", str(ds_file),
-                "--docs-corpus", "/app/data/docs_corpus.json",
-                "--seeds", *(str(s) for s in seeds),
-                "--concurrency", str(concurrency),
-                "--out", str(out_json),
+                sys.executable,
+                "/app/docguard/eval_docguard.py",
+                "--label",
+                f"{label}-{split_name}",
+                "--endpoint",
+                "http://127.0.0.1:8000/v1/chat/completions",
+                "--model",
+                served_model,
+                "--api-key-env",
+                "EVAL_API_KEY",
+                "--dataset",
+                str(ds_file),
+                "--docs-corpus",
+                "/app/data/docs_corpus.json",
+                "--seeds",
+                *(str(s) for s in seeds),
+                "--concurrency",
+                str(concurrency),
+                "--out",
+                str(out_json),
             ]
             subprocess.run(cmd, check=True, env=env)
             outputs[split_name] = json.loads(out_json.read_text())
@@ -147,13 +170,20 @@ def run_vllm_eval_remote(
         g4_json = out_root / "gate4.json"
         subprocess.run(
             [
-                sys.executable, "/app/docguard/eval_general_gate4.py",
-                "--label", f"{label}-gate4",
-                "--endpoint", "http://127.0.0.1:8000/v1/chat/completions",
-                "--model", served_model,
-                "--api-key-env", "EVAL_API_KEY",
-                "--concurrency", str(concurrency),
-                "--out", str(g4_json),
+                sys.executable,
+                "/app/docguard/eval_general_gate4.py",
+                "--label",
+                f"{label}-gate4",
+                "--endpoint",
+                "http://127.0.0.1:8000/v1/chat/completions",
+                "--model",
+                served_model,
+                "--api-key-env",
+                "EVAL_API_KEY",
+                "--concurrency",
+                str(concurrency),
+                "--out",
+                str(g4_json),
             ],
             check=True,
             env=env,

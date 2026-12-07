@@ -10,6 +10,7 @@ Usage:
     MODAL_TOKEN_ID=$USER_MODAL_TOKEN_ID MODAL_TOKEN_SECRET=$USER_MODAL_TOKEN_SECRET \
       modal run scripts/docguard/run_modal_sft.py --action sft
 """
+
 from __future__ import annotations
 
 import json
@@ -22,12 +23,9 @@ import modal
 APP_NAME = "docguard-gemma-m1-sft"
 VOLUME_NAME = "halo-runs"
 
-HALO_IMAGE = (
-    modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0", add_python=None)
-    .add_local_file(
-        "configs/docguard/gemma4-26b-m1-sft.yaml",
-        remote_path="/configs/gemma4-26b-m1-sft.yaml",
-    )
+HALO_IMAGE = modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0", add_python=None).add_local_file(
+    "configs/docguard/gemma4-26b-m1-sft.yaml",
+    remote_path="/configs/gemma4-26b-m1-sft.yaml",
 )
 
 app = modal.App(APP_NAME)
@@ -48,10 +46,10 @@ def train_m1_sft_remote(
     adapter_repo: str = "giladam01/docguard-gemma4-26b-m1-sft-lora",
 ) -> dict:
     """Run Halo SFT (LoRA r=64 attention-only) on H200, merge LoRA weights, and upload to HF Hub."""
-    import torch
-    from huggingface_hub import HfApi
-    from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    import torch  # noqa: PLC0415 — worker-only
+    from huggingface_hub import HfApi  # noqa: PLC0415 — worker-only
+    from peft import PeftModel  # noqa: PLC0415 — worker-only
+    from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: PLC0415 — worker-only
 
     token = os.environ["HF_TOKEN"]
     env = {

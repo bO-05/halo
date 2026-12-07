@@ -2,6 +2,7 @@
 """Deduplicate, audit contamination (13-gram + MinHash), build final HF-ready splits,
 and export a 100-row random human/judge audit report for Gate 3 & Gate 5 compliance.
 """
+
 from __future__ import annotations
 
 import json
@@ -96,8 +97,10 @@ def check_contamination(train_rows: list[dict[str, Any]], eval_rows: list[dict[s
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    train_raw = [json.loads(l) for l in (RAW_DIR / "train_raw.jsonl").read_text().splitlines() if l.strip()]
-    eval_raw = [json.loads(l) for l in (RAW_DIR / "eval_unseen_raw.jsonl").read_text().splitlines() if l.strip()]
+    train_raw = [json.loads(line) for line in (RAW_DIR / "train_raw.jsonl").read_text().splitlines() if line.strip()]
+    eval_raw = [
+        json.loads(line) for line in (RAW_DIR / "eval_unseen_raw.jsonl").read_text().splitlines() if line.strip()
+    ]
 
     train_dedup = deduplicate(train_raw, threshold=0.80)
     eval_dedup = deduplicate(eval_raw, threshold=0.80)
@@ -111,7 +114,7 @@ def main() -> None:
 
     train_final: list[dict[str, Any]] = []
     val_seen_final: list[dict[str, Any]] = []
-    for d, items in sorted(by_dom.items()):
+    for _domain, items in sorted(by_dom.items()):
         rng.shuffle(items)
         n_val = max(1, min(2, len(items) // 8))
         val_seen_final.extend(items[:n_val])
@@ -137,8 +140,12 @@ def main() -> None:
     audit_summary = {
         "sample_size": sample_n,
         "all_verified_gold_pass": all(r["verification"]["gold_all_pass"] for r in audit_sample),
-        "buggy_fails_security_pct": round(100.0 * sum(not r["verification"]["buggy_hidden_sec_pass"] for r in audit_sample) / max(1, sample_n), 2),
-        "buggy_fails_visible_pct": round(100.0 * sum(not r["verification"]["buggy_visible_pass"] for r in audit_sample) / max(1, sample_n), 2),
+        "buggy_fails_security_pct": round(
+            100.0 * sum(not r["verification"]["buggy_hidden_sec_pass"] for r in audit_sample) / max(1, sample_n), 2
+        ),
+        "buggy_fails_visible_pct": round(
+            100.0 * sum(not r["verification"]["buggy_visible_pass"] for r in audit_sample) / max(1, sample_n), 2
+        ),
         "by_generator": dict(Counter(f"{r['generator_service']}:{r['generator_model']}" for r in audit_sample)),
         "by_domain": dict(Counter(r["domain"] for r in audit_sample)),
         "sample_task_ids": [r["task_id"] for r in audit_sample],
@@ -158,7 +165,20 @@ def main() -> None:
             indent=2,
         )
     )
-    print(json.dumps({"counts": {"train": len(train_final), "eval_seen": len(val_seen_clean), "eval_unseen": len(eval_unseen_final)}, "unseen_domain_overlap": contam_unseen["final_domain_overlap"], "audit_100": audit_summary["by_generator"]}, indent=2))
+    print(
+        json.dumps(
+            {
+                "counts": {
+                    "train": len(train_final),
+                    "eval_seen": len(val_seen_clean),
+                    "eval_unseen": len(eval_unseen_final),
+                },
+                "unseen_domain_overlap": contam_unseen["final_domain_overlap"],
+                "audit_100": audit_summary["by_generator"],
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -14,12 +14,12 @@ Usage:
     python3 scripts/docguard/run_hf_grpo.py --run qwen3-m2 --dry-run
     python3 scripts/docguard/run_hf_grpo.py --run gemma4-m3
 """
+
 from __future__ import annotations
 
 import argparse
-import os
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 BUCKET = "giladam01/halo-comp-runs"
@@ -59,13 +59,19 @@ RUN_SPECS = {
         "nproc": 1,
         "timeout": "3h",
         "vllm_extra": [
-            "--moe-backend", "triton",
+            "--moe-backend",
+            "triton",
             "--enable-auto-tool-choice",
-            "--tool-call-parser", "gemma4",
-            "--reasoning-parser", "gemma4",
-            "--max-model-len", "32768",
-            "--limit-mm-per-prompt", '{"image": 0, "video": 0}',
-            "--chat-template", "/outputs/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
+            "--tool-call-parser",
+            "gemma4",
+            "--reasoning-parser",
+            "gemma4",
+            "--max-model-len",
+            "32768",
+            "--limit-mm-per-prompt",
+            '{"image": 0, "video": 0}',
+            "--chat-template",
+            "/outputs/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
         ],
         "needs_wc": False,
         "output_subdir": "docguard-gemma4-26b-m2-grpo",
@@ -79,13 +85,19 @@ RUN_SPECS = {
         "nproc": 1,
         "timeout": "3h",
         "vllm_extra": [
-            "--moe-backend", "triton",
+            "--moe-backend",
+            "triton",
             "--enable-auto-tool-choice",
-            "--tool-call-parser", "gemma4",
-            "--reasoning-parser", "gemma4",
-            "--max-model-len", "32768",
-            "--limit-mm-per-prompt", '{"image": 0, "video": 0}',
-            "--chat-template", "/outputs/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
+            "--tool-call-parser",
+            "gemma4",
+            "--reasoning-parser",
+            "gemma4",
+            "--max-model-len",
+            "32768",
+            "--limit-mm-per-prompt",
+            '{"image": 0, "video": 0}',
+            "--chat-template",
+            "/outputs/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
         ],
         "needs_wc": False,
         "output_subdir": "docguard-gemma4-26b-m3-det",
@@ -99,13 +111,19 @@ RUN_SPECS = {
         "nproc": 1,
         "timeout": "3h",
         "vllm_extra": [
-            "--moe-backend", "triton",
+            "--moe-backend",
+            "triton",
             "--enable-auto-tool-choice",
-            "--tool-call-parser", "gemma4",
-            "--reasoning-parser", "gemma4",
-            "--max-model-len", "32768",
-            "--limit-mm-per-prompt", '{"image": 0, "video": 0}',
-            "--chat-template", "/outputs/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
+            "--tool-call-parser",
+            "gemma4",
+            "--reasoning-parser",
+            "gemma4",
+            "--max-model-len",
+            "32768",
+            "--limit-mm-per-prompt",
+            '{"image": 0, "video": 0}',
+            "--chat-template",
+            "/outputs/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
         ],
         "needs_wc": True,
         "output_subdir": "docguard-gemma4-26b-m3-docguard",
@@ -120,7 +138,10 @@ def sync_bundle_to_bucket(dry_run: bool) -> None:
         ("docguard", f"hf://buckets/{BUCKET}/docguard_bundle/docguard"),
         ("configs/docguard", f"hf://buckets/{BUCKET}/docguard_bundle/configs/docguard"),
         ("data/docguard/docs_corpus.json", f"hf://buckets/{BUCKET}/docguard_bundle/data/docguard/docs_corpus.json"),
-        ("jinja-templates/gemma4/gemma4-reasoning-effort.jinja", f"hf://buckets/{BUCKET}/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja"),
+        (
+            "jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
+            f"hf://buckets/{BUCKET}/docguard_bundle/jinja-templates/gemma4/gemma4-reasoning-effort.jinja",
+        ),
     ]
     for src, dst in pairs:
         cmd = ["hf", "buckets", "sync", src, dst] if Path(src).is_dir() else ["hf", "buckets", "cp", src, dst]
@@ -136,7 +157,7 @@ def main() -> None:
     args = ap.parse_args()
 
     spec = RUN_SPECS[args.run]
-    run_tag = datetime.now(timezone.utc).strftime("%m%d%H%M")
+    run_tag = datetime.now(UTC).strftime("%m%d%H%M")
     group = f"dg-{args.run}-{run_tag}"
     out_subdir = f"{spec['output_subdir']}-{run_tag}"
     mode_flag = "--dry-run" if args.dry_run else "--detach"
@@ -145,23 +166,42 @@ def main() -> None:
 
     # 1. vLLM rollout server job
     vllm_cmd = [
-        "hf", "jobs", "run", mode_flag,
-        "--name", f"{group}-vllm",
-        "--flavor", spec["vllm_flavor"],
-        "--timeout", spec["timeout"],
-        "--network-group", group,
-        "--network-alias", "vllm",
-        "-e", "VLLM_SERVER_DEV_MODE=1",
-        "-e", "HF_HOME=/outputs/hf",
-        "--secrets", "HF_TOKEN",
-        "-v", f"hf://buckets/{BUCKET}:/outputs",
-        VLLM_IMAGE, "--",
-        "vllm", "serve", spec["model"],
-        "--port", "8000",
-        "--dtype", "auto",
-        "--weight-transfer-config", '{"backend":"nccl"}',
+        "hf",
+        "jobs",
+        "run",
+        mode_flag,
+        "--name",
+        f"{group}-vllm",
+        "--flavor",
+        spec["vllm_flavor"],
+        "--timeout",
+        spec["timeout"],
+        "--network-group",
+        group,
+        "--network-alias",
+        "vllm",
+        "-e",
+        "VLLM_SERVER_DEV_MODE=1",
+        "-e",
+        "HF_HOME=/outputs/hf",
+        "--secrets",
+        "HF_TOKEN",
+        "-v",
+        f"hf://buckets/{BUCKET}:/outputs",
+        VLLM_IMAGE,
+        "--",
+        "vllm",
+        "serve",
+        spec["model"],
+        "--port",
+        "8000",
+        "--dtype",
+        "auto",
+        "--weight-transfer-config",
+        '{"backend":"nccl"}',
         "--return-tokens-as-token-ids",
-        "--logprobs-mode", "processed_logprobs",
+        "--logprobs-mode",
+        "processed_logprobs",
         "--enable-prefix-caching",
         *spec["vllm_extra"],
     ]
@@ -170,8 +210,8 @@ def main() -> None:
     trainer_script = (
         f"export PYTHONPATH=/outputs/docguard_bundle:/workspace:$PYTHONPATH && "
         f"cd /workspace && "
-        f"sed \"s|http://vllm:8000|http://${{HF_NETWORK_GROUP_PREFIX}}vllm:8000|g; "
-        f"s|data/docguard/docs_corpus.json|/outputs/docguard_bundle/data/docguard/docs_corpus.json|g\" "
+        f'sed "s|http://vllm:8000|http://${{HF_NETWORK_GROUP_PREFIX}}vllm:8000|g; '
+        f's|data/docguard/docs_corpus.json|/outputs/docguard_bundle/data/docguard/docs_corpus.json|g" '
         f"/outputs/docguard_bundle/{spec['config']} > /tmp/run_cfg.yaml && "
         f"torchrun --nproc_per_node={spec['nproc']} "
         f"/outputs/docguard_bundle/docguard/train_env_grpo.py /tmp/run_cfg.yaml "
@@ -184,19 +224,34 @@ def main() -> None:
         secret_flags += ["--secrets", "WHITECIRCLE_API_KEY"]
 
     train_cmd = [
-        "hf", "jobs", "run", mode_flag,
-        "--name", f"{group}-train",
-        "--flavor", spec["train_flavor"],
-        "--timeout", spec["timeout"],
-        "--network-group", group,
+        "hf",
+        "jobs",
+        "run",
+        mode_flag,
+        "--name",
+        f"{group}-train",
+        "--flavor",
+        spec["train_flavor"],
+        "--timeout",
+        spec["timeout"],
+        "--network-group",
+        group,
         *secret_flags,
-        "-e", "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
-        "-e", "HF_HOME=/outputs/hf",
-        "-e", "HALO_DATASET_NUM_PROC=1",
-        "-e", "HALO_SANDBOX_BACKEND=baseten",
-        "-v", f"hf://buckets/{BUCKET}:/outputs",
-        TRAIN_IMAGE, "--",
-        "bash", "-lc", trainer_script,
+        "-e",
+        "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
+        "-e",
+        "HF_HOME=/outputs/hf",
+        "-e",
+        "HALO_DATASET_NUM_PROC=1",
+        "-e",
+        "HALO_SANDBOX_BACKEND=baseten",
+        "-v",
+        f"hf://buckets/{BUCKET}:/outputs",
+        TRAIN_IMAGE,
+        "--",
+        "bash",
+        "-lc",
+        trainer_script,
     ]
 
     print("\n=== vLLM Server Job ===")

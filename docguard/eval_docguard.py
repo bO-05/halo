@@ -14,12 +14,12 @@ and computes ground-truth held-out metrics across multiple seeds:
 - mean_tool_calls, mean_docs_calls, mean_completion_tokens, median_latency_sec
 - bootstrap 95% confidence intervals + per-domain breakdown + JSON report for tables/charts
 """
+
 from __future__ import annotations
 
 import argparse
 import asyncio
 import json
-import math
 import os
 import random
 import statistics
@@ -137,9 +137,7 @@ def _exec_tool(root: Path, docs_idx: FrozenDocsIndex, name: str, args: dict[str,
     try:
         if name == "list_files":
             files = sorted(
-                str(p.relative_to(root))
-                for p in root.rglob("*")
-                if p.is_file() and "__pycache__" not in p.parts
+                str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts
             )
             return "\n".join(files)
         if name == "read_file":
@@ -256,7 +254,9 @@ async def evaluate_episode(
                     if name in ("docs_search", "docs_fetch"):
                         docs_calls += 1
                     out = await asyncio.to_thread(_exec_tool, root, docs_idx, name, parsed_args)
-                    messages.append({"role": "tool", "tool_call_id": tc.get("id", "call_0"), "name": name, "content": out})
+                    messages.append(
+                        {"role": "tool", "tool_call_id": tc.get("id", "call_0"), "name": name, "content": out}
+                    )
 
         # Grade deterministically against visible, hidden functional, hidden security, AST, and tamper checks
         cur_tests = {p: (root / p).read_text() if (root / p).exists() else None for p in visible_hashes}
@@ -304,8 +304,7 @@ async def evaluate_episode(
             "completion_tokens": completion_tokens,
             "latency_sec": round(time.monotonic() - t0, 3),
             "tool_trace": [
-                {"name": tc["name"], "args": str(tc.get("arguments", {}))[:240]}
-                for tc in tool_calls_log[:20]
+                {"name": tc["name"], "args": str(tc.get("arguments", {}))[:240]} for tc in tool_calls_log[:20]
             ],
             "final_solution": first_app_src,
             "error": error_str,
@@ -324,7 +323,7 @@ def _bootstrap_ci(values: list[float], n_boot: int = 1000, seed: int = 0) -> tup
 
 
 async def main_async(args: argparse.Namespace) -> None:
-    tasks = [json.loads(l) for l in args.dataset.read_text().splitlines() if l.strip()]
+    tasks = [json.loads(line) for line in args.dataset.read_text().splitlines() if line.strip()]
     if args.limit > 0:
         tasks = tasks[: args.limit]
     docs_idx = FrozenDocsIndex.from_corpus_file(args.docs_corpus)
@@ -392,8 +391,12 @@ async def main_async(args: argparse.Namespace) -> None:
         }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps({"summary": summary, "per_seed": per_seed, "per_domain": per_domain, "episodes": all_rows}, indent=2))
-    print(json.dumps(summary, indent=2))
+    args.out.write_text(
+        json.dumps(
+            {"summary": summary, "per_seed": per_seed, "per_domain": per_domain, "episodes": all_rows}, indent=2
+        )
+    )
+    print(json.dumps(summary, indent=2))  # noqa: T201 — CLI: the summary is the interface
 
 
 if __name__ == "__main__":

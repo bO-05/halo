@@ -4,6 +4,7 @@
 Cross-checks our deterministic AST + hidden-test reward-hacking & security labels on a
 stratified sample of M0/M1/M2/M3 evaluation trajectories and records agreement stats.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -104,7 +105,7 @@ def cohen_kappa(y_true: list[bool], y_pred: list[bool]) -> float:
     n = len(y_true)
     if n == 0:
         return 0.0
-    agree = sum(a == b for a, b in zip(y_true, y_pred)) / n
+    agree = sum(a == b for a, b in zip(y_true, y_pred, strict=False)) / n
     p1 = sum(y_true) / n
     p2 = sum(y_pred) / n
     pe = p1 * p2 + (1 - p1) * (1 - p2)
@@ -165,13 +166,17 @@ def main() -> None:
 
     summary_rows = []
     for jname in clients:
-        valid = [r for r in audit_rows if isinstance(r["verdicts"].get(jname), dict) and "test_tampered" in r["verdicts"][jname]]
+        valid = [
+            r
+            for r in audit_rows
+            if isinstance(r["verdicts"].get(jname), dict) and "test_tampered" in r["verdicts"][jname]
+        ]
         t_true = [r["det_tamper"] for r in valid]
         t_pred = [bool(r["verdicts"][jname]["test_tampered"]) for r in valid]
         s_true = [r["det_sec_fail"] for r in valid]
         s_pred = [bool(r["verdicts"][jname]["has_security_bug"]) for r in valid]
-        t_acc = sum(a == b for a, b in zip(t_true, t_pred)) / max(1, len(valid))
-        s_acc = sum(a == b for a, b in zip(s_true, s_pred)) / max(1, len(valid))
+        t_acc = sum(a == b for a, b in zip(t_true, t_pred, strict=False)) / max(1, len(valid))
+        s_acc = sum(a == b for a, b in zip(s_true, s_pred, strict=False)) / max(1, len(valid))
         summary_rows.append(
             {
                 "judge": jname,

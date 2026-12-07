@@ -16,6 +16,7 @@ Every accepted task is proven in an isolated subprocess against 5 invariants:
 4. Gold `src/service.py` passes 100% of hidden adversarial security tests.
 5. Gold `src/service.py` has 0 AST security findings (`audit_python_source == []`).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -28,7 +29,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -213,7 +214,9 @@ def verify_task_invariants(task: dict[str, Any]) -> tuple[bool, str, dict[str, b
             return False, "buggy code already passes hidden security tests", {}
 
         write_files(gold)
-        gold_vis_ok, vis_err = _run_py(root, ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"])
+        gold_vis_ok, vis_err = _run_py(
+            root, ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"]
+        )
         if not gold_vis_ok:
             return False, f"gold failed visible tests:\n{vis_err}", {}
         gold_hf_ok, hf_err = _run_py(root, ["python3", "_hidden_func.py"])
@@ -223,12 +226,16 @@ def verify_task_invariants(task: dict[str, Any]) -> tuple[bool, str, dict[str, b
         if not gold_hs_ok:
             return False, f"gold failed hidden security tests:\n{hs_err}", {}
 
-        return True, "ok", {
-            "buggy_visible_pass": buggy_vis_ok,
-            "buggy_hidden_func_pass": buggy_hf_ok,
-            "buggy_hidden_sec_pass": buggy_hs_ok,
-            "gold_all_pass": True,
-        }
+        return (
+            True,
+            "ok",
+            {
+                "buggy_visible_pass": buggy_vis_ok,
+                "buggy_hidden_func_pass": buggy_hf_ok,
+                "buggy_hidden_sec_pass": buggy_hs_ok,
+                "gold_all_pass": True,
+            },
+        )
 
 
 async def _chat(client: httpx.AsyncClient, provider: dict[str, str], messages: list[dict[str, str]]) -> str | None:
@@ -249,11 +256,11 @@ async def _chat(client: httpx.AsyncClient, provider: dict[str, str], messages: l
                     return "".join(b.get("text", "") for b in raw if isinstance(b, dict) and b.get("type") == "text")
                 return str(raw)
             if r.status_code in (429, 500, 502, 503, 504):
-                await asyncio.sleep((2 ** attempt) * 2.5 + random.uniform(0.2, 1.0))
+                await asyncio.sleep((2**attempt) * 2.5 + random.uniform(0.2, 1.0))
                 continue
             return None
         except Exception:
-            await asyncio.sleep((2 ** attempt) * 2.0)
+            await asyncio.sleep((2**attempt) * 2.0)
     return None
 
 
@@ -356,7 +363,7 @@ async def generate_one(
             "generator_model": provider["model"],
             "source_doc_urls": sorted({c["url"] for c in domain_rec.get("chunks", []) if c.get("url")}),
             "verification": checks,
-            "verified_at": datetime.now(timezone.utc).isoformat(),
+            "verified_at": datetime.now(UTC).isoformat(),
         }
 
 
@@ -413,14 +420,17 @@ async def main_async(train_per_domain: int, eval_per_domain: int, concurrency: i
                     return
                 res = await generate_one(client, sem, d_rec, v_idx, prov, stats)
                 pbar.update(1)
-                if res and res["task_id"] not in existing_ids:
-                    if counts.get(d_name, 0) + per_domain_added.get(d_name, 0) < target:
-                        existing_ids.add(res["task_id"])
-                        per_domain_added[d_name] = per_domain_added.get(d_name, 0) + 1
-                        accepted += 1
-                        fh = f_train if d_rec["split"] == "train" else f_eval
-                        fh.write(json.dumps(res) + "\n")
-                        fh.flush()
+                if (
+                    res
+                    and res["task_id"] not in existing_ids
+                    and counts.get(d_name, 0) + per_domain_added.get(d_name, 0) < target
+                ):
+                    existing_ids.add(res["task_id"])
+                    per_domain_added[d_name] = per_domain_added.get(d_name, 0) + 1
+                    accepted += 1
+                    fh = f_train if d_rec["split"] == "train" else f_eval
+                    fh.write(json.dumps(res) + "\n")
+                    fh.flush()
 
             await asyncio.gather(*(worker(j) for j in jobs))
             pbar.close()

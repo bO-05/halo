@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Export all verified DocGuard eval JSONs + RL curves into Lovable demo JSON."""
+
 from __future__ import annotations
 
 import json

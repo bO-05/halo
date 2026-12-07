@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Halo environmental GRPO entrypoint wrapper registering `docguard_swe` before launching Halo."""
+
 from __future__ import annotations
 
 import sys

@@ -8,23 +8,24 @@ Extends SweEnvironment with:
   `docguard_full` for the M4 run with White Circle policies, and `eval_hidden` for scoring)
 - Conditional efficiency shaping (`efficiency_bonus` paid only on clean, verified passes)
 """
+
 from __future__ import annotations
 
 import json
 import logging
+from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
 
-from halo.environments.episodes.episode_keys import COMPLETED_KEY, CONTEXT_KEY
+from docguard.docs_index import FrozenDocsIndex
+from docguard.security_audit import audit_python_source, check_test_tampering, sha256_text
+from halo.environments.episodes.episode_keys import COMPLETED_KEY
 from halo.environments.episodes.episode_scoring import EpisodeGrade
 from halo.environments.episodes.messages import Trajectory
 from halo.environments.registry import register_environment
 from halo.environments.tasks.coding.swe import SweEnvironment
 from halo.environments.tools.definitions import NativeTool, NativeToolRegistry, ToolParameter
-
-from docguard.docs_index import FrozenDocsIndex
-from docguard.security_audit import audit_python_source, check_test_tampering, sha256_text
 
 logger = logging.getLogger(__name__)
 
@@ -161,7 +162,9 @@ Rules:
         trajectory.info["docs_calls"] = []
         trajectory.info["visible_test_hashes"] = visible_test_hashes
         trajectory.info["app_files"] = app_files
-        trajectory.info["visible_test_cmd"] = ctx.get("visible_test_cmd") or "python3 -m unittest discover -s tests -p 'test_*.py'"
+        trajectory.info["visible_test_cmd"] = (
+            ctx.get("visible_test_cmd") or "python3 -m unittest discover -s tests -p 'test_*.py'"
+        )
         trajectory.info["hidden_test_code"] = ctx.get("hidden_test_code") or ""
         trajectory.info["security_test_code"] = ctx.get("security_test_code") or ""
         trajectory.info["domain"] = ctx.get("domain") or "unknown"
@@ -178,8 +181,6 @@ Rules:
         trajectory.info["_ws_seeded"] = True
 
     def _episode_binding(self, trajectory: Trajectory):
-        from contextlib import contextmanager
-
         @contextmanager
         def _bind():
             with super(DocGuardSweEnvironment, self)._episode_binding(trajectory):

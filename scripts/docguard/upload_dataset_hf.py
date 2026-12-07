@@ -5,6 +5,7 @@ Creates private datasets under giladam01/ during development (flip to public at 
 - giladam01/docguard-tasks-v1 (splits: train, eval_seen, eval_unseen, fresh_eval)
 - giladam01/docguard-sft-v1   (split: train)
 """
+
 from __future__ import annotations
 
 import argparse
@@ -20,7 +21,7 @@ CORPUS_PATH = Path("data/docguard/docs_corpus.json")
 
 
 def load_jsonl(path: Path) -> list[dict]:
-    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def main() -> None:

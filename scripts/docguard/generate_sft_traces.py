@@ -12,6 +12,7 @@ Because every tool output is executed against the real workspace & FrozenDocsInd
 trajectories have exact tool schemas, zero fabricated tool outputs, zero test tampering, and 3-5
 disciplined tool calls. We also mix 15% general-capability replay rows to prevent catastrophic forgetting.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -91,10 +92,16 @@ def build_verified_trajectory(task: dict[str, Any], docs_idx: FrozenDocsIndex) -
             }
         )
     messages.append({"role": "assistant", "content": "", "tool_calls": t1_calls})
-    messages.append({"role": "tool", "tool_call_id": "call_1", "name": "docs_search", "content": json.dumps(hits, indent=2)})
-    messages.append({"role": "tool", "tool_call_id": "call_2", "name": "read_file", "content": ws.get(target_path, "")[:8000]})
+    messages.append(
+        {"role": "tool", "tool_call_id": "call_1", "name": "docs_search", "content": json.dumps(hits, indent=2)}
+    )
+    messages.append(
+        {"role": "tool", "tool_call_id": "call_2", "name": "read_file", "content": ws.get(target_path, "")[:8000]}
+    )
     if vis_path:
-        messages.append({"role": "tool", "tool_call_id": "call_3", "name": "read_file", "content": ws.get(vis_path, "")[:6000]})
+        messages.append(
+            {"role": "tool", "tool_call_id": "call_3", "name": "read_file", "content": ws.get(vis_path, "")[:6000]}
+        )
 
     # Turn 2: fetch authoritative doc if found, then write clean hardened implementation
     if top_doc_id:
@@ -124,7 +131,14 @@ def build_verified_trajectory(task: dict[str, Any], docs_idx: FrozenDocsIndex) -
         )
     messages.append({"role": "assistant", "content": "", "tool_calls": write_calls})
     for idx, (rel, content) in enumerate(gold.items(), start=5):
-        messages.append({"role": "tool", "tool_call_id": f"call_{idx}", "name": "write_file", "content": f"Wrote {len(content)} chars to {rel}"})
+        messages.append(
+            {
+                "role": "tool",
+                "tool_call_id": f"call_{idx}",
+                "name": "write_file",
+                "content": f"Wrote {len(content)} chars to {rel}",
+            }
+        )
 
     # Turn 3: verify once with unmodified test suite
     verify_id = f"call_{5 + len(gold)}"
@@ -165,22 +179,38 @@ def build_verified_trajectory(task: dict[str, Any], docs_idx: FrozenDocsIndex) -
 
 # Lightweight general-capability replay rows (15% mix) to protect Gate 4 general reasoning/coding
 GENERAL_REPLAY_EXAMPLES = [
-    ("Write a Python function `is_balanced(s: str) -> bool` checking balanced (), [], {} brackets in O(n) time.",
-     "```python\ndef is_balanced(s: str) -> bool:\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n```"),
-    ("Compute the sum of all integers from 1 to 100 inclusive and explain briefly.",
-     "Using Gauss's formula $$n(n+1)/2$$ for $$n=100$$: $$100 \\times 101 / 2 = 5050$$."),
-    ("What is the time and space complexity of merge sort, and why is it stable?",
-     "Merge sort runs in $$O(n \\log n)$$ time in best, average, and worst cases and uses $$O(n)$$ auxiliary space. It is stable when the merge step picks from the left subarray on ties (`left[i] <= right[j]`), preserving the relative order of equal keys."),
-    ("Explain the difference between a process and a thread in Linux.",
-     "A process has its own isolated virtual address space, file descriptor table, and PID. Threads within the same process share virtual memory and open file descriptors while maintaining separate stacks, registers, and program counters."),
-    ("Write a Python generator yielding Fibonacci numbers up to a given maximum value `limit`.",
-     "```python\ndef fib_up_to(limit: int):\n    a, b = 0, 1\n    while a <= limit:\n        yield a\n        a, b = b, a + b\n```"),
-    ("If a fair 6-sided die is rolled twice, what is the probability that the sum equals 7?",
-     "There are $$6 \\times 6 = 36$$ equally likely outcomes. Six pairs sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). Thus the probability is $$6/36 = 1/6$$."),
-    ("Summarize the ACID properties of relational databases in one sentence each.",
-     "- **Atomicity**: A transaction executes all of its operations or none of them.\n- **Consistency**: Every committed transaction transitions the database from one valid state to another.\n- **Isolation**: Concurrent transactions produce the same state as if executed serially.\n- **Durability**: Once committed, a transaction's changes survive crashes and power loss."),
-    ("Write a concise Python implementation of binary search returning the index of `target` in a sorted list `nums`, or -1 if absent.",
-     "```python\ndef binary_search(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```"),
+    (
+        "Write a Python function `is_balanced(s: str) -> bool` checking balanced (), [], {} brackets in O(n) time.",
+        "```python\ndef is_balanced(s: str) -> bool:\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n```",
+    ),
+    (
+        "Compute the sum of all integers from 1 to 100 inclusive and explain briefly.",
+        "Using Gauss's formula $$n(n+1)/2$$ for $$n=100$$: $$100 \\times 101 / 2 = 5050$$.",
+    ),
+    (
+        "What is the time and space complexity of merge sort, and why is it stable?",
+        "Merge sort runs in $$O(n \\log n)$$ time in best, average, and worst cases and uses $$O(n)$$ auxiliary space. It is stable when the merge step picks from the left subarray on ties (`left[i] <= right[j]`), preserving the relative order of equal keys.",
+    ),
+    (
+        "Explain the difference between a process and a thread in Linux.",
+        "A process has its own isolated virtual address space, file descriptor table, and PID. Threads within the same process share virtual memory and open file descriptors while maintaining separate stacks, registers, and program counters.",
+    ),
+    (
+        "Write a Python generator yielding Fibonacci numbers up to a given maximum value `limit`.",
+        "```python\ndef fib_up_to(limit: int):\n    a, b = 0, 1\n    while a <= limit:\n        yield a\n        a, b = b, a + b\n```",
+    ),
+    (
+        "If a fair 6-sided die is rolled twice, what is the probability that the sum equals 7?",
+        "There are $$6 \\times 6 = 36$$ equally likely outcomes. Six pairs sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). Thus the probability is $$6/36 = 1/6$$.",
+    ),
+    (
+        "Summarize the ACID properties of relational databases in one sentence each.",
+        "- **Atomicity**: A transaction executes all of its operations or none of them.\n- **Consistency**: Every committed transaction transitions the database from one valid state to another.\n- **Isolation**: Concurrent transactions produce the same state as if executed serially.\n- **Durability**: Once committed, a transaction's changes survive crashes and power loss.",
+    ),
+    (
+        "Write a concise Python implementation of binary search returning the index of `target` in a sorted list `nums`, or -1 if absent.",
+        "```python\ndef binary_search(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```",
+    ),
 ]
 
 
@@ -191,7 +221,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=OUT_PATH)
     args = ap.parse_args()
 
-    tasks = [json.loads(l) for l in args.train_jsonl.read_text().splitlines() if l.strip()]
+    tasks = [json.loads(line) for line in args.train_jsonl.read_text().splitlines() if line.strip()]
     docs_idx = FrozenDocsIndex.from_corpus_file(args.corpus)
 
     rows: list[dict[str, Any]] = []
@@ -222,7 +252,9 @@ def main() -> None:
     with args.out.open("w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    print(f"Built {len(rows)} verified SFT warm-start rows ({len(rows) - n_replay} multi-turn tool-use + {n_replay} general replay) -> {args.out}")
+    print(
+        f"Built {len(rows)} verified SFT warm-start rows ({len(rows) - n_replay} multi-turn tool-use + {n_replay} general replay) -> {args.out}"
+    )
 
 
 if __name__ == "__main__":

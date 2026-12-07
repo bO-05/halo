@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Parse live Halo HF Jobs training logs and write per-step RL metrics to a local JSON file (merged by run and step)."""
+
 from __future__ import annotations
 
 import argparse
@@ -8,7 +9,6 @@ import json
 import re
 import subprocess
 from pathlib import Path
-
 
 DICT_LINE_RE = re.compile(r"(\{'loss': .*?\})\s*$")
 
@@ -38,8 +38,8 @@ def parse_rl_steps(raw_logs: str, run_name: str, job_id: str) -> list[dict]:
             continue
         step += 1
 
-        def f(k: str, default: float = 0.0) -> float:
-            v = d.get(k, default)
+        def f(k: str, default: float = 0.0, _metrics: dict = d) -> float:
+            v = _metrics.get(k, default)
             try:
                 return float(v)
             except Exception:
@@ -83,7 +83,12 @@ def write_rows(rows: list[dict], out_path: Path) -> dict:
         merged[(r["run_name"], int(r["step"]))] = r
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps([merged[k] for k in sorted(merged)], indent=2))
-    return {"status": "written" if added else "up_to_date", "rows_added": added, "rows_total": len(merged), "path": str(out_path)}
+    return {
+        "status": "written" if added else "up_to_date",
+        "rows_added": added,
+        "rows_total": len(merged),
+        "path": str(out_path),
+    }
 
 
 def main() -> None:

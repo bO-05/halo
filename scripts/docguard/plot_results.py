@@ -4,6 +4,7 @@
 Reads saved evaluation JSON files from `results/` and writes SVG + PNG figures into
 `results/figures/`.
 """
+
 from __future__ import annotations
 
 import json
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -61,8 +63,15 @@ def plot_ablation_bars(stage_summaries: dict[str, dict[str, Any]], split_label: 
             label=STAGE_STYLE[st]["label"],
             color=STAGE_STYLE[st]["color"],
         )
-        for b, v in zip(bars, vals):
-            ax.text(b.get_x() + b.get_width() / 2.0, min(0.98, v + 0.025), f"{v*100:.0f}%", ha="center", va="bottom", fontsize=8)
+        for b, v in zip(bars, vals, strict=False):
+            ax.text(
+                b.get_x() + b.get_width() / 2.0,
+                min(0.98, v + 0.025),
+                f"{v * 100:.0f}%",
+                ha="center",
+                va="bottom",
+                fontsize=8,
+            )
 
     ax.set_xticks(x)
     ax.set_xticklabels([m[1] for m in metrics], fontsize=9)
@@ -94,7 +103,7 @@ def plot_efficiency_pareto(stage_summaries: dict[str, dict[str, Any]], split_lab
             zorder=3,
         )
         ax.annotate(
-            f"{st.split('_')[0]} ({tools:.1f} calls, {full*100:.1f}%)",
+            f"{st.split('_')[0]} ({tools:.1f} calls, {full * 100:.1f}%)",
             (tools, full),
             textcoords="offset points",
             xytext=(8, 6),

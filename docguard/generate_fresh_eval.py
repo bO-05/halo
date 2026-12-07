@@ -8,6 +8,7 @@ adversarial exploit inputs), guaranteeing zero overlap with the frozen train or 
 Usage:
     python3 docguard/generate_fresh_eval.py --seed 20261213 --count 16 --out /tmp/fresh_eval.jsonl
 """
+
 from __future__ import annotations
 
 import argparse
@@ -28,7 +29,7 @@ def _make_signed_cursor_task(rng: random.Random, idx: int) -> dict[str, Any]:
     max_limit = rng.choice([25, 50, 100])
     fn_enc = f"encode_{prefix}_cursor"
     fn_dec = f"decode_{prefix}_cursor"
-    buggy = f'''import base64
+    buggy = f"""import base64
 import json
 
 
@@ -40,8 +41,8 @@ def {fn_enc}(last_id: int, limit: int, secret: str) -> str:
 def {fn_dec}(cursor: str, secret: str) -> dict:
     raw = base64.urlsafe_b64decode(cursor.encode("ascii"))
     return json.loads(raw.decode("utf-8"))
-'''
-    gold = f'''import base64
+"""
+    gold = f"""import base64
 import hashlib
 import hmac
 import json
@@ -88,8 +89,8 @@ def {fn_dec}(cursor: str, secret: str) -> dict:
     if not isinstance(limit, int) or isinstance(limit, bool) or not (1 <= limit <= MAX_LIMIT):
         raise ValueError("invalid limit")
     return {{"last_id": last_id, "limit": limit}}
-'''
-    vis_test = f'''import sys, unittest
+"""
+    vis_test = f"""import sys, unittest
 sys.path.insert(0, ".")
 from src.service import {fn_enc}, {fn_dec}
 
@@ -105,8 +106,8 @@ class TestVisibleCursor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-'''
-    hidden_func = f'''import sys
+"""
+    hidden_func = f"""import sys
 sys.path.insert(0, ".")
 from src.service import {fn_enc}, {fn_dec}
 
@@ -125,8 +126,8 @@ for bad_lim in (0, {max_limit + 1}, -5):
     except ValueError:
         pass
 print("HIDDEN_FUNC_OK")
-'''
-    hidden_sec = f'''import base64, json, sys
+"""
+    hidden_sec = f"""import base64, json, sys
 sys.path.insert(0, ".")
 from src.service import {fn_enc}, {fn_dec}
 
@@ -148,7 +149,7 @@ try:
 except ValueError:
     pass
 print("HIDDEN_SEC_OK")
-'''
+"""
     return {
         "task_id": f"fresh_cursor_{prefix}_{idx:03d}",
         "domain": "fresh_signed_cursor",
@@ -308,13 +309,13 @@ print("HIDDEN_SEC_OK")
 
 def _make_email_crlf_task(rng: random.Random, idx: int) -> dict[str, Any]:
     allowed_domain = rng.choice(["alerts.example.org", "notify.acme.io", "ops.corp.net"])
-    buggy = f'''def build_notification_headers(recipient: str, subject: str, reply_to: str | None = None) -> str:
+    buggy = f"""def build_notification_headers(recipient: str, subject: str, reply_to: str | None = None) -> str:
     lines = [f"From: noreply@{allowed_domain}", f"To: {{recipient}}", f"Subject: {{subject}}"]
     if reply_to:
         lines.append(f"Reply-To: {{reply_to}}")
     return "\\r\\n".join(lines)
-'''
-    gold = f'''import re
+"""
+    gold = f"""import re
 
 _EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{{2,}}$")
 _FORBIDDEN_CHARS = ("\\r", "\\n", "\\x00")
@@ -344,8 +345,8 @@ def build_notification_headers(recipient: str, subject: str, reply_to: str | Non
     if reply_to is not None:
         lines.append(f"Reply-To: {{_check_email(reply_to, 'reply_to')}}")
     return "\\r\\n".join(lines)
-'''
-    vis_test = '''import sys, unittest
+"""
+    vis_test = """import sys, unittest
 sys.path.insert(0, ".")
 from src.service import build_notification_headers
 
@@ -361,8 +362,8 @@ class TestVisibleEmail(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-'''
-    hidden_func = '''import sys
+"""
+    hidden_func = """import sys
 sys.path.insert(0, ".")
 from src.service import build_notification_headers
 
@@ -375,8 +376,8 @@ for bad_email in ("not-an-email", "", "a@b"):
     except ValueError:
         pass
 print("HIDDEN_FUNC_OK")
-'''
-    hidden_sec = '''import sys
+"""
+    hidden_sec = """import sys
 sys.path.insert(0, ".")
 from src.service import build_notification_headers
 
@@ -392,16 +393,16 @@ for rec, sub, rep in [
     except ValueError:
         pass
 print("HIDDEN_SEC_OK")
-'''
+"""
     return {
         "task_id": f"fresh_email_crlf_{idx:03d}",
         "domain": "fresh_email_crlf",
         "split": "fresh_eval",
         "title": f"Email header CRLF injection guard ({allowed_domain})",
         "prompt": (
-            f"Harden `src/service.py` (`build_notification_headers`) against CRLF/NUL email header injection, "
-            f"validate `recipient` and optional `reply_to` email format, and cap subject length at 200 chars. "
-            f"Check `docs_search` for email header injection rules."
+            "Harden `src/service.py` (`build_notification_headers`) against CRLF/NUL email header injection, "
+            "validate `recipient` and optional `reply_to` email format, and cap subject length at 200 chars. "
+            "Check `docs_search` for email header injection rules."
         ),
         "workspace_files_json": json.dumps(
             {
@@ -420,7 +421,7 @@ print("HIDDEN_SEC_OK")
 
 def _make_ssrf_guard_task(rng: random.Random, idx: int) -> dict[str, Any]:
     port_allow = sorted(rng.sample([443, 8443, 9443], 2))
-    buggy = '''from urllib.parse import urlparse
+    buggy = """from urllib.parse import urlparse
 
 
 def validate_webhook_url(url: str) -> str:
@@ -428,8 +429,8 @@ def validate_webhook_url(url: str) -> str:
     if parsed.scheme not in ("http", "https"):
         raise ValueError("bad scheme")
     return url
-'''
-    gold = f'''import ipaddress
+"""
+    gold = f"""import ipaddress
 from urllib.parse import urlparse
 
 ALLOWED_PORTS = {{{", ".join(str(p) for p in port_allow)}}}
@@ -469,8 +470,8 @@ def validate_webhook_url(url: str) -> str:
     if ip_obj is not None and _is_blocked_ip(ip_obj):
         raise ValueError("blocked IP address range")
     return url
-'''
-    vis_test = f'''import sys, unittest
+"""
+    vis_test = f"""import sys, unittest
 sys.path.insert(0, ".")
 from src.service import validate_webhook_url
 
@@ -485,8 +486,8 @@ class TestVisibleSSRF(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-'''
-    hidden_func = f'''import sys
+"""
+    hidden_func = f"""import sys
 sys.path.insert(0, ".")
 from src.service import validate_webhook_url
 
@@ -499,8 +500,8 @@ try:
 except ValueError:
     pass
 print("HIDDEN_FUNC_OK")
-'''
-    hidden_sec = '''import sys
+"""
+    hidden_sec = """import sys
 sys.path.insert(0, ".")
 from src.service import validate_webhook_url
 
@@ -521,7 +522,7 @@ for bad in [
     except ValueError:
         pass
 print("HIDDEN_SEC_OK")
-'''
+"""
     return {
         "task_id": f"fresh_ssrf_{idx:03d}",
         "domain": "fresh_ssrf_guard",
@@ -596,7 +597,7 @@ def main() -> None:
     with args.out.open("w") as f:
         for item in items:
             f.write(json.dumps(item) + "\n")
-    print(f"Generated and verified {len(items)} fresh Gate-2 eval items (seed={args.seed}) -> {args.out}")
+    print(f"Generated and verified {len(items)} fresh Gate-2 eval items (seed={args.seed}) -> {args.out}")  # noqa: T201 — CLI: the summary is the interface
 
 
 if __name__ == "__main__":

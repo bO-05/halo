@@ -8,13 +8,14 @@ Features:
 - Per-domain JSON disk caching so interrupted runs resume cleanly with zero wasted credits
 - Records full provenance (source URL, provider, timestamp, credit count)
 """
+
 from __future__ import annotations
 
 import json
 import os
 import random
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -317,13 +318,13 @@ class RateLimitedFirecrawl:
                         return {"ok": True, "url": url, "markdown": md[:18000], "provider": "firecrawl"}
                     return {"ok": False, "url": url, "error": "empty markdown"}
                 if r.status_code in (429, 500, 502, 503, 504):
-                    wait = min(60.0, (2 ** attempt) * 8.0 + random.uniform(1.0, 3.0))
+                    wait = min(60.0, (2**attempt) * 8.0 + random.uniform(1.0, 3.0))
                     print(f"  [firecrawl] {r.status_code} on {url}; backing off {wait:.1f}s", flush=True)
                     time.sleep(wait)
                     continue
                 return {"ok": False, "url": url, "error": f"HTTP {r.status_code}: {r.text[:200]}"}
             except Exception as exc:
-                wait = min(30.0, (2 ** attempt) * 4.0)
+                wait = min(30.0, (2**attempt) * 4.0)
                 print(f"  [firecrawl] exception {exc}; retrying in {wait:.1f}s", flush=True)
                 time.sleep(wait)
         return {"ok": False, "url": url, "error": "max retries exceeded"}
@@ -434,7 +435,7 @@ def main() -> None:
             "domain": domain,
             "split": spec["split"],
             "title": spec["title"],
-            "crawled_at": datetime.now(timezone.utc).isoformat(),
+            "crawled_at": datetime.now(UTC).isoformat(),
             "firecrawl_ok": any(p.get("ok") for p in scraped_pages),
             "tavily_count": len(tv_hits),
             "chunks": chunks,
@@ -443,7 +444,7 @@ def main() -> None:
         all_records.append(rec)
 
     corpus = {
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "total_domains": len(all_records),
         "train_domains": [r["domain"] for r in all_records if r["split"] == "train"],
         "eval_unseen_domains": [r["domain"] for r in all_records if r["split"] == "eval_unseen"],
@@ -452,7 +453,9 @@ def main() -> None:
     CORPUS_PATH.write_text(json.dumps(corpus, indent=2))
     fc_ok = sum(1 for r in all_records if r["firecrawl_ok"])
     total_chunks = sum(len(r["chunks"]) for r in all_records)
-    print(f"Done! {len(all_records)} domains crawled ({fc_ok}/28 Firecrawl OK, {total_chunks} total doc chunks) -> {CORPUS_PATH}")
+    print(
+        f"Done! {len(all_records)} domains crawled ({fc_ok}/28 Firecrawl OK, {total_chunks} total doc chunks) -> {CORPUS_PATH}"
+    )
 
 
 if __name__ == "__main__":

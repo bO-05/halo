@@ -1,4 +1,5 @@
 """Lightweight, zero-dependency deterministic BM25 search over the frozen Firecrawl/Tavily docs corpus."""
+
 from __future__ import annotations
 
 import json
@@ -36,7 +37,7 @@ class FrozenDocsIndex:
         self._avgdl = sum(self._doc_lens) / self._n
 
     @classmethod
-    def from_corpus_file(cls, path: str | Path, domains: list[str] | None = None) -> "FrozenDocsIndex":
+    def from_corpus_file(cls, path: str | Path, domains: list[str] | None = None) -> FrozenDocsIndex:
         data = json.loads(Path(path).read_text())
         chunks: list[dict[str, str]] = []
         domain_map: dict[str, Any] = data.get("domains", {})
