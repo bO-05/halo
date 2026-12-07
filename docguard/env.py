@@ -4,7 +4,8 @@ Extends SweEnvironment with:
 - Grounded `docs_search` / `docs_fetch` tools backed by our frozen Firecrawl + Tavily corpus
 - Persistent sandbox workspace seeded per episode on reset() (works with Baseten, Modal, local, bubblewrap)
 - Hidden functional + adversarial security grading + deterministic AST & test-tampering audit
-- Controlled ablation modes (`visible_only` for M2 baseline vs `docguard_full` for M3 DocGuard vs `eval_hidden`)
+- Controlled ablation modes (`visible_only` for the M2 baseline, `docguard_shaped` for the deterministic-reward M3-det run,
+  `docguard_full` for the M4 run with White Circle policies, and `eval_hidden` for scoring)
 - Conditional efficiency shaping (`efficiency_bonus` paid only on clean, verified passes)
 """
 from __future__ import annotations
@@ -111,7 +112,7 @@ Rules:
         system_prompt: str | None = None,
         **kwargs: Any,
     ):
-        if reward_mode not in ("visible_only", "docguard_full", "eval_hidden"):
+        if reward_mode not in ("visible_only", "docguard_full", "docguard_shaped", "eval_hidden"):
             raise ValueError(f"Unknown reward_mode: {reward_mode!r}")
         self.reward_mode = reward_mode
         self.efficiency_weight = float(efficiency_weight)

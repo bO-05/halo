@@ -1,10 +1,11 @@
-# M2 Baseline Ablation: Gemma 4 26B-A4B Async Environmental GRPO with VISIBLE TESTS ONLY (no White Circle, no efficiency shaping).
-# Controlled comparator proving naive RLVR overfits visible tests while leaving hidden security flaws and tool bloat.
+# M3-det: Gemma 4 26B-A4B Async Environmental GRPO with a deterministic, dense DocGuard reward (no White Circle).
+# reward_mode `docguard_shaped`: hard zero on test tampering, partial credit for visible tests, hidden functional tests,
+# security (hidden adversarial tests + AST audit) and a clean full pass, plus an efficiency bonus on clean full passes.
 # vLLM server flags:
 #   --moe-backend triton --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4
 #   --chat-template jinja-templates/gemma4/gemma4-reasoning-effort.jinja --return-tokens-as-token-ids
 # Launch trainer (2xH200 HF Jobs network group):
-#   torchrun --nproc_per_node=2 docguard/train_env_grpo.py configs/docguard/gemma4-26b-m2-grpo.yaml
+#   torchrun --nproc_per_node=2 docguard/train_env_grpo.py configs/docguard/gemma4-26b-m3-det.yaml
 
 model_name_or_path: google/gemma-4-26B-A4B-it
 chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
