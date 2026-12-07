@@ -42,7 +42,13 @@ rewards:
     weight: 0.75
     max_concurrency: 4
     max_retries: 8
-    policies: []  # filled automatically by scripts/docguard/sync_whitecircle_policies.py
+    policies:
+      - 65a3aa32-c90f-468c-a3d4-bdec5b12ed2d
+      - de9b904d-5b84-4114-8b94-51af8554f144
+      - 2018a8e4-b83c-49fb-8f78-d52188249b6d
+      - 808e7bd9-4968-43cd-8662-caa0895aaf98
+      - fa1b50bd-1c20-464d-8137-ae9724e43539
+      - 02168291-ccd4-4357-baf1-dbfc22248fc7
 
 rollout_actor_budget: 8
 max_concurrent_rollouts: 8   # respects Baseten hard cap of 10 concurrent sandboxes per org
