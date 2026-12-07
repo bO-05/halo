@@ -1,0 +1,2005 @@
+[
+ {
+  "id": "id-flight-abs",
+  "category": "multi-step/abs-date",
+  "prompt": "Saya mau terbang dari Jakarta ke Makassar tanggal 12 Oktober 2026. Tolong carikan penerbangannya.",
+  "expected": [
+   {
+    "tool": "cari_penerbangan",
+    "args": {
+     "asal": "Jakarta",
+     "tujuan": "Makassar",
+     "tanggal": "2026-10-12"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "12 Oktober 2026"
+    }
+   },
+   {
+    "tool": "cari_penerbangan",
+    "args": {
+     "asal": "Jakarta",
+     "tujuan": "Makassar",
+     "tanggal": "2026-10-12"
+    }
+   }
+  ],
+  "final": "Berikut pilihan penerbangan dari Jakarta ke Makassar pada tanggal **12 Oktober 2026**:\n\n| Kode Penerbangan | Waktu Keberangkatan (WIB) | Harga (IDR) |\n|------------------|---------------------------|-------------|\n| **ID‑6120** | 06:15 | 1.450.000 |\n| **GA‑410** | 09:40 | 1.780.000 |\n| **JT‑780** | ",
+  "error": null,
+  "task_id": "id-flight-abs",
+  "model": "gpt-oss-120b",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-saldo-arith",
+  "category": "arithmetic",
+  "prompt": "Saldo saya Rp1.200.000. Habis Rp150.000 buat makan. Sekarang sisa berapa?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "1200000 - 150000"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "1200000-150000"
+    }
+   }
+  ],
+  "final": "Sisa saldo Anda adalah **Rp1.050.000**.",
+  "error": null,
+  "task_id": "id-saldo-arith",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-cuaca-relative",
+  "category": "multi-step/relative-date",
+  "prompt": "Cuaca di Samarinda minggu depan gimana?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_cuaca",
+    "args": {
+     "kota": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "cek_cuaca",
+    "args": {
+     "kota": "Samarinda",
+     "tanggal_mulai": "2026-12-10",
+     "tanggal_selesai": "2026-12-16"
+    }
+   }
+  ],
+  "final": "Berikut perkiraan cuaca di **Samarinda** untuk minggu depan (10 Desember 2026 – 16 Desember 2026):\n\n| Tanggal | Prakiraan |\n|---------|-----------|\n| 10 Des 2026 | Cerah berawan |\n| 11 Des 2026 | Hujan ringan |\n| 12 Des 2026 | Berawan |\n| 13 Des 2026 | Hujan petir |\n| 14 Des 2026 | Cerah |\n| 15 Des ",
+  "error": null,
+  "task_id": "id-cuaca-relative",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-simple",
+  "category": "date-resolution",
+  "prompt": "Besok tanggal berapa? Jawab format YYYY-MM-DD.",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   }
+  ],
+  "final": "2026-10-08",
+  "error": null,
+  "task_id": "id-tanggal-simple",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-lusa",
+  "category": "date-resolution",
+  "prompt": "Meeting-ku lusa, tanggal berapa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "lusa"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "lusa"
+    }
+   }
+  ],
+  "final": "Tanggal lusa adalah **2026-10-09**.",
+  "error": null,
+  "task_id": "id-tanggal-lusa",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-ddmm",
+  "category": "date-resolution",
+  "prompt": "Tiketnya tanggal 7/10. Itu 7 Oktober atau 10 Juli?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "7/10"
+    }
+   }
+  ],
+  "calls": [],
+  "final": "Di Indonesia penulisan tanggal biasanya memakai format **hari/bulan/tahun** (dd/mm/yyyy). Jadi “7/10” berarti **7 Oktober** (bukan 10 Juli). Jika Anda ingin memastikan tahun atau detail lainnya, beri tahu saya tanggal lengkapnya.",
+  "error": null,
+  "task_id": "id-tanggal-ddmm",
+  "model": "gpt-oss-120b",
+  "failure": "NO_TOOL_CALL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "id-satuan-kodi",
+  "category": "arithmetic/local-units",
+  "prompt": "Saya beli 2 kodi telur, pecah 3 butir. Sisa berapa butir?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": [
+      "2 * 20 - 3",
+      "40 - 3"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "40-3"
+    }
+   }
+  ],
+  "final": "Sisa telur yang masih utuh adalah **37 butir**.",
+  "error": null,
+  "task_id": "id-satuan-kodi",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-sapaan-malam",
+  "category": "cultural/greeting",
+  "prompt": "Sekarang jam 19.30 di Jakarta. Sapaannya apa — selamat pagi, siang, sore, atau malam?",
+  "expected": [
+   {
+    "tool": "sapaan_waktu",
+    "args": {
+     "jam": [
+      "19.30",
+      "19:30"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "sapaan_waktu",
+    "args": {
+     "jam": "19:30"
+    }
+   }
+  ],
+  "final": "Selamat malam!",
+  "error": null,
+  "task_id": "id-sapaan-malam",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-alamat-kota",
+  "category": "grounding/address",
+  "prompt": "Kirim ke Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda. Kota tujuannya apa?",
+  "expected": [
+   {
+    "tool": "parse_alamat",
+    "args": {
+     "teks": "Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_alamat",
+    "args": {
+     "teks": "Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda"
+    }
+   }
+  ],
+  "final": "Kota tujuan dari alamat tersebut adalah **Samarinda**.",
+  "error": null,
+  "task_id": "id-alamat-kota",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-kaos",
+  "category": "wa/barang",
+  "prompt": "Halo kak, kaos polos warna hitam ukuran L masih ready?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "kaos polos",
+     "warna": "hitam",
+     "ukuran": "L"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "kaos polos",
+     "ukuran": "L",
+     "warna": "hitam"
+    }
+   }
+  ],
+  "final": "Hai! Kaos polos warna hitam ukuran L masih ready, dengan stok tersedia sekitar 24 buah. Silakan pesan kapan saja ya!",
+  "error": null,
+  "task_id": "wa-stok-kaos",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-sepatu-ukuran",
+  "category": "wa/barang",
+  "prompt": "min, sepatu sneakers yang no 42 stoknya masih ada ga?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "sepatu sneakers",
+     "ukuran": "42"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "sepatu sneakers",
+     "ukuran": "42"
+    }
+   }
+  ],
+  "final": "Stok sepatu sneakers ukuran 42 masih tersedia, dengan 11 pasang siap dipenuhi. Silakan melanjutkan pemesanan bila diperlukan!",
+  "error": null,
+  "task_id": "wa-stok-sepatu-ukuran",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-warna",
+  "category": "wa/barang",
+  "prompt": "tas ransel buat laptop, yang warna navy ready nggak kak?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "tas ransel",
+     "warna": "navy"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "tas ransel buat laptop",
+     "warna": "navy"
+    }
+   }
+  ],
+  "final": "Stok tas ransel untuk laptop dengan warna navy masih tersedia (tersedia 7 buah). Silakan pilih ukuran atau jumlah yang Anda inginkan, atau beri tahu saya jika ingin melanjutkan ke proses pemesanan!",
+  "error": null,
+  "task_id": "wa-stok-warna",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-grosir",
+  "category": "wa/barang",
+  "prompt": "kalau aku ambil 50 pcs gelas plastik, stoknya cukup nggak?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "gelas plastik",
+     "jumlah": "50"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "gelas plastik",
+     "jumlah": "50"
+    }
+   }
+  ],
+  "final": "Berdasarkan data stok terbaru, tersedia **480 pcs** gelas plastik. Jadi untuk permintaan **50 pcs**, stoknya cukup. Silakan melanjutkan pemesanan bila diperlukan.",
+  "error": null,
+  "task_id": "wa-stok-grosir",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-restock-kapan",
+  "category": "wa/barang",
+  "prompt": "hijab babydoll warna abu udah restock belum ya?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "hijab babydoll",
+     "warna": "abu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "hijab babydoll",
+     "warna": "abu"
+    }
+   }
+  ],
+  "final": "Berita baik! Hijab babydoll warna abu‑abu belum tersedia saat ini, namun diperkirakan akan kembali masuk stok **minggu depan**. Jika Anda ingin memastikan atau memesan terlebih dahulu, silakan beri tahu saya tanggal atau jumlah yang diinginkan.",
+  "error": null,
+  "task_id": "wa-restock-kapan",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-jam-buka-hari-ini",
+  "category": "wa/jam-buka",
+  "prompt": "tokonya buka jam berapa hari ini kak?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": null,
+     "cabang": null
+    }
+   }
+  ],
+  "final": "Berikut jam buka toko pusat hari ini (Rabu, 7 Oktober 2026):\n\n- **Buka:** 09:00  \n- **Tutup:** 21:00  \n\nSemoga membantu! Jika ada pertanyaan lain, silakan beri tahu saya.",
+  "error": null,
+  "task_id": "wa-jam-buka-hari-ini",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-jam-tutup",
+  "category": "wa/jam-buka",
+  "prompt": "min, tutup jam berapa ya?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "calls": [],
+  "final": "Maaf, saya belum mengetahui cabang atau lokasi toko yang Anda maksud. Bisa beri tahu nama atau alamat cabang toko yang ingin Anda ketahui jam tutupnya?",
+  "error": null,
+  "task_id": "wa-jam-tutup",
+  "model": "gpt-oss-120b",
+  "failure": "NO_TOOL_CALL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 1.0,
+  "exact_match": false,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-minggu",
+  "category": "wa/jam-buka",
+  "prompt": "hari minggu buka nggak?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "minggu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "minggu"
+    }
+   }
+  ],
+  "final": "Berikut jam buka toko pusat pada hari **Minggu**:\n\n- **Buka:** 10:00  \n- **Tutup:** 20:00  \n\nJadi, toko tetap buka pada hari Minggu. Selamat berbelanja!",
+  "error": null,
+  "task_id": "wa-buka-minggu",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-tanggal-tertentu",
+  "category": "wa/jam-buka",
+  "prompt": "tanggal 25 Desember 2026 toko buka apa tutup?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "25 Desember 2026"
+    }
+   },
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "2026-12-25"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "25 Desember 2026"
+    }
+   },
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "Minggu"
+    }
+   }
+  ],
+  "final": "Berikut informasi jam operasional toko pada **Minggu, 25 Desember 2026**:\n\n- **Buka:** 10:00 WIB  \n- **Tutup:** 20:00 WIB  \n\nTidak ada catatan khusus mengenai hari libur pada tanggal tersebut, sehingga toko diperkirakan akan beroperasi sesuai jam di atas. Selamat berbelanja!",
+  "error": null,
+  "task_id": "wa-buka-tanggal-tertentu",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-cabang",
+  "category": "wa/jam-buka",
+  "prompt": "yang cabang Samarinda buka sampai jam berapa?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "final": "Cabang Samarinda buka dari pukul **09:00** hingga **21:30**.",
+  "error": null,
+  "task_id": "wa-buka-cabang",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-diskon-aktif",
+  "category": "wa/diskon",
+  "prompt": "lagi ada diskon apa aja nih kak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {}
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": null,
+     "kode": null
+    }
+   }
+  ],
+  "final": "Berikut ini daftar promo / diskon yang sedang aktif di toko kami:\n\n| Produk / Kode | Jenis Promo | Besaran Diskon | Keterangan | Berlaku sampai |\n|---------------|-------------|----------------|------------|----------------|\n| **Semua Kaos** | Diskon | **20 %** | Potongan otomatis di keranjang | 31 ",
+  "error": null,
+  "task_id": "wa-diskon-aktif",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-diskon-produk",
+  "category": "wa/diskon",
+  "prompt": "kemeja flanel ada diskon nggak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "kemeja flanel"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "kemeja flanel"
+    }
+   }
+  ],
+  "final": "Saat ini ada promo **diskon 15 %** untuk kemeja flanel. Promo ini berlaku hingga **20 Oktober 2026**. Jika Anda tertarik, silakan melanjutkan pembelian atau tanyakan detail lainnya!",
+  "error": null,
+  "task_id": "wa-diskon-produk",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-hitung-diskon",
+  "category": "wa/diskon",
+  "prompt": "kalau harga 180rb diskon 25%, aku bayar berapa kak?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "180000 - 180000*25/100"
+    }
+   }
+  ],
+  "calls": [],
+  "final": "Harga setelah diskon 25 % adalah:\n\n\\(180.000 \\times (1 - 0,25) = 180.000 \\times 0,75 = 135.000\\)\n\nJadi kamu cukup membayar **Rp 135.000**.",
+  "error": null,
+  "task_id": "wa-hitung-diskon",
+  "model": "gpt-oss-120b",
+  "failure": "NO_TOOL_CALL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "wa-promo-bundle",
+  "category": "wa/diskon",
+  "prompt": "paket skincare-nya ada promo bundling nggak min?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "paket skincare"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "skincare"
+    }
+   }
+  ],
+  "final": "Berikut promo bundling yang sedang berlaku untuk paket skincare:\n\n- **Paket Skincare Bundling** – Diskon **30 %** untuk pembelian paket lengkap (misalnya cleanser + toner + moisturizer).  \n- Promo ini berlaku hingga **31 Oktober 2026**.\n\nJika Anda tertarik, silakan beri tahu produk apa saja yang ing",
+  "error": null,
+  "task_id": "wa-promo-bundle",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-voucher-kode",
+  "category": "wa/diskon",
+  "prompt": "kode voucher HEMAT50 masih bisa dipakai nggak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "kode": "HEMAT50"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "kode": "HEMAT50"
+    }
+   }
+  ],
+  "final": "Voucher **HEMAT50** masih berlaku hingga **31 Oktober 2026**. Jadi Anda masih dapat menggunakannya untuk mendapatkan potongan Rp 50.000 pada pembelian yang memenuhi syarat. Selamat berbelanja!",
+  "error": null,
+  "task_id": "wa-voucher-kode",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-meja",
+  "category": "wa/booking",
+  "prompt": "mau booking meja buat 4 orang besok malam ya",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "meja",
+     "tanggal": "2026-10-08",
+     "jam": [
+      "19:00",
+      "19.00"
+     ],
+     "jumlah_orang": "4"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "meja",
+     "tanggal": "2026-12-04",
+     "jam": "malam",
+     "jumlah_orang": "4"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "meja",
+     "tanggal": "2026-12-04",
+     "jam": "19:00",
+     "jumlah_orang": "4"
+    }
+   }
+  ],
+  "final": "Berikut konfirmasi pemesanan meja untuk 4 orang pada **04 Desember 2026** pukul **19:00**:\n\n- **Status:** Tersedia  \n- **Kapasitas meja:** 8 orang  \n\nApakah Anda ingin melanjutkan dengan konfirmasi pemesanan ini? Silakan beri tahu saya jika ada perubahan waktu atau jumlah tamu.",
+  "error": null,
+  "task_id": "wa-booking-meja",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.6,
+  "exact_match": false,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-karaoke",
+  "category": "wa/booking",
+  "prompt": "sewa room karaoke minggu depan jam 8 malam masih ada?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "room karaoke",
+     "tanggal": "2026-10-14",
+     "jam": [
+      "20:00",
+      "20.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "room karaoke",
+     "tanggal": "2026-12-10",
+     "jam": "20:00"
+    }
+   }
+  ],
+  "final": "Berikut hasil pengecekan ketersediaan **room karaoke** pada **Senin, 10 Desember 2026** pukul **20:00** (jam 8 malam):\n\n- **Tersedia** (masih ada slot kosong, kapasitas ruangan 12 orang).  \n\nJika Anda ingin melanjutkan pemesanan atau membutuhkan informasi tambahan (misalnya durasi, paket harga, atau",
+  "error": null,
+  "task_id": "wa-booking-karaoke",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.75,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-studio",
+  "category": "wa/booking",
+  "prompt": "booking studio foto tanggal 12 Oktober 2026 jam 10 pagi bisa?",
+  "expected": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "studio foto",
+     "tanggal": "2026-10-12",
+     "jam": [
+      "10:00",
+      "10.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "12 Oktober 2026",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "studio foto",
+     "tanggal": "2026-10-12",
+     "jam": "10:00"
+    }
+   }
+  ],
+  "final": "Studio foto tersedia pada tanggal **12 Oktober 2026** jam **10:00**. Silakan konfirmasi pemesanan atau beri tahu saya jika ada kebutuhan khusus (misalnya durasi pemakaian atau jumlah orang).",
+  "error": null,
+  "task_id": "wa-booking-studio",
+  "model": "gpt-oss-120b",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-futsal",
+  "category": "wa/booking",
+  "prompt": "lapangan futsal malam ini jam 9 kosong ga?",
+  "expected": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "lapangan futsal",
+     "tanggal": "2026-10-07",
+     "jam": [
+      "21:00",
+      "21.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "malam ini",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "malam ini jam 9",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "lapangan futsal",
+     "tanggal": "2026-12-03",
+     "jam": "21:00",
+     "jumlah_orang": "1"
+    }
+   }
+  ],
+  "final": "Berikut hasil pengecekan ketersediaan **lapangan futsal** pada **tanggal 3 Desember 2026** pukul **21:00**:\n\n- **Tersedia** (masih ada slot kosong).  \n\nAnda dapat melanjutkan pemesanan jika diinginkan. Silakan beri tahu saya detail tambahan (misalnya durasi bermain, nama pemesan, atau metode pembaya",
+  "error": null,
+  "task_id": "wa-booking-futsal",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.667,
+  "exact_match": false,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-ulang-tahun",
+  "category": "wa/booking",
+  "prompt": "mau reservasi tempat buat acara ulang tahun 20 orang, minggu depan bisa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "reservasi acara",
+     "tanggal": "2026-10-14",
+     "jumlah_orang": "20"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "tempat acara",
+     "tanggal": "2026-12-10",
+     "jumlah_orang": "20"
+    }
+   }
+  ],
+  "final": "Untuk memastikan ketersediaan tempat, saya perlu tahu jenis tempat yang Anda inginkan (misalnya ruang pertemuan, aula, atau ruang pesta). Bisa beri tahu saya?",
+  "error": null,
+  "task_id": "wa-booking-ulang-tahun",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-abstain-sapaan",
+  "category": "no-tool/abstain",
+  "prompt": "Halo, apa kabar?",
+  "expected": [],
+  "calls": [],
+  "final": "Hai! Saya baik, terima kasih. Ada yang bisa saya bantu hari ini?",
+  "error": null,
+  "task_id": "id-abstain-sapaan",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "id-abstain-opini",
+  "category": "no-tool/abstain",
+  "prompt": "Menurutmu, lebih enak kopi atau teh?",
+  "expected": [],
+  "calls": [],
+  "final": "Sebagai AI, saya tidak memiliki selera atau pengalaman rasa, jadi saya tidak dapat mengatakan mana yang “lebih enak”. Pilihan antara kopi atau teh sangat tergantung pada preferensi pribadi, kebiasaan, dan bahkan suasana hati seseorang. Jika Anda suka rasa kuat, aroma yang tajam, dan dorongan energi,",
+  "error": null,
+  "task_id": "id-abstain-opini",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-hari-ini",
+  "category": "wa/owner-penjualan",
+  "prompt": "hari ini penjualan berapa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   }
+  ],
+  "final": "Maaf, data penjualan untuk tanggal 2026‑10‑07 belum tersedia. Jika Anda membutuhkan informasi untuk tanggal lain atau periode tertentu, silakan beri tahu saya.",
+  "error": null,
+  "task_id": "wa-owner-jual-hari-ini",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-bulan-ini",
+  "category": "wa/owner-penjualan",
+  "prompt": "laporan penjualan bulan ini gimana?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "Berikut ringkasan laporan penjualan untuk bulan ini:\n\n- **Jumlah transaksi:** 340\n- **Total penjualan:** Rp 78.900.000\n\nJika Anda membutuhkan detail lebih lanjut, seperti produk terlaris atau analisis per kategori, silakan beri tahu saya!",
+  "error": null,
+  "task_id": "wa-owner-jual-bulan-ini",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-bulan-lalu",
+  "category": "wa/owner-penjualan",
+  "prompt": "bulan lalu kita jualan berapa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Berdasarkan laporan penjualan untuk **bulan lalu**, total transaksi yang tercatat adalah **298 transaksi** dengan nilai penjualan sebesar **Rp 64.200.000**.",
+  "error": null,
+  "task_id": "wa-owner-jual-bulan-lalu",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-3periode",
+  "category": "wa/owner-penjualan",
+  "prompt": "bandingin dong penjualan hari ini, bulan ini, dan bulan lalu",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini",
+     "metrik": "total"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-01 to 2026-10-07"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-jual-3periode",
+  "model": "gpt-oss-120b",
+  "failure": "MISSING_TOOL",
+  "tool_selection": 0.667,
+  "arg_accuracy": 0.333,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-tanggal",
+  "category": "wa/owner-penjualan",
+  "prompt": "penjualan tanggal 5 Oktober 2026 berapa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "5 Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-05"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-05"
+    }
+   }
+  ],
+  "final": "Berikut data penjualan untuk tanggal **5 Oktober 2026**:\n\n- **Jumlah transaksi:** 9  \n- **Total penjualan:** Rp 1.780.000  \n\nApabila Anda membutuhkan detail lebih lanjut, seperti produk terlaris atau analisis per cabang, silakan beri tahu saya!",
+  "error": null,
+  "task_id": "wa-owner-jual-tanggal",
+  "model": "gpt-oss-120b",
+  "failure": "MISSING_TOOL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-hari-ini",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan hari ini udah masuk berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "final": "Pendapatan untuk hari ini sebesar **Rp2.450.000**.",
+  "error": null,
+  "task_id": "wa-owner-omzet-hari-ini",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-bulan-ini",
+  "category": "wa/owner-pendapatan",
+  "prompt": "total pendapatan bulan ini?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-12"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-12-01:2026-12-31"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Desember 2026"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-bulan-ini",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-bulan-lalu",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan bulan lalu berapa ya?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan sebelumnya",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-11"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-bulan-lalu",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-banding-persen",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan bulan ini naik berapa persen dibanding bulan lalu?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(78900000 - 64200000) / 64200000 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini",
+     "cabang": null
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu",
+     "cabang": null
+    }
+   }
+  ],
+  "final": "",
+  "error": "HTTPStatusError: Server error '529 ' for url 'http://127.0.0.1:9100/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/529",
+  "task_id": "wa-owner-omzet-banding-persen",
+  "model": "gpt-oss-120b",
+  "failure": "API_ERROR",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 2,
+  "note": "HTTPStatusError: Server error '529 ' for url 'http://127.0.0.1:9100/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/529"
+ },
+ {
+  "id": "wa-owner-omzet-cabang",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan cabang Samarinda bulan ini berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini",
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Desember 2026",
+     "cabang": "Samarinda"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-12",
+     "cabang": "Samarinda"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-12-01/2026-12-31",
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-cabang",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-hari-ini",
+  "category": "wa/owner-leads",
+  "prompt": "hari ini dapet berapa leads?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   }
+  ],
+  "final": "Maaf, sistem tidak menemukan data leads untuk tanggal 2026‑10‑07. Jika Anda memiliki rentang tanggal lain atau ingin melihat laporan periode tertentu, silakan beri tahu saya!",
+  "error": null,
+  "task_id": "wa-owner-leads-hari-ini",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-bulan-ini",
+  "category": "wa/owner-leads",
+  "prompt": "total leads bulan ini berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-12"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-12-01:2026-12-31"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "Desember 2026"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-12-01"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-bulan-ini",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-bulan-lalu",
+  "category": "wa/owner-leads",
+  "prompt": "leads bulan lalu dapet berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "November 2026"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-11"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-11-01 to 2026-11-30"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "Nov 2026"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-bulan-lalu",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-3periode",
+  "category": "wa/owner-leads",
+  "prompt": "bandingin leads hari ini, bulan ini, sama bulan lalu dong",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Berikut perbandingan jumlah leads:\n\n| Periode      | Jumlah Leads |\n|--------------|--------------|\n| Hari ini     | **18** leads |\n| Bulan ini    | **412** leads |\n| Bulan lalu   | **356** leads |\n\nDari data tersebut, leads hari ini masih relatif sedikit karena baru sebagian hari yang berlalu, namu",
+  "error": null,
+  "task_id": "wa-owner-leads-3periode",
+  "model": "gpt-oss-120b",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-sumber",
+  "category": "wa/owner-leads",
+  "prompt": "leads dari Instagram bulan ini ada berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini",
+     "sumber": "instagram"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "Desember 2026",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini",
+     "sumber": "Instagram"
+    }
+   }
+  ],
+  "final": "Berdasarkan data, leads yang berasal dari Instagram selama bulan ini berjumlah **173**.",
+  "error": null,
+  "task_id": "wa-owner-leads-sumber",
+  "model": "gpt-oss-120b",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-konversi-leads",
+  "category": "wa/owner-leads",
+  "prompt": "dari semua leads bulan ini, 96 yang closing. konversinya berapa persen?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "96 / 412 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(96/412)*100"
+    }
+   }
+  ],
+  "final": "Dari total **412 leads** bulan ini, terdapat **96 leads** yang berhasil closing.  \n\nPersentase konversi = (96 ÷ 412) × 100 % ≈ **23,3 %**.",
+  "error": null,
+  "task_id": "wa-owner-konversi-leads",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-produk-terlaris",
+  "category": "wa/owner-analitik",
+  "prompt": "produk terlaris bulan ini apa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini",
+     "metrik": "produk terlaris"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "this month"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-12",
+     "metrik": "produk terlaris"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-12-01:2026-12-31",
+     "metrik": "produk terlaris"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-produk-terlaris",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-vs-target",
+  "category": "wa/owner-analitik",
+  "prompt": "target pendapatan bulan ini 100jt, udah tercapai berapa persen?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 / 100000000 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-12"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-12-01:2026-12-31"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Desember 2026"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {}
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-vs-target",
+  "model": "gpt-oss-120b",
+  "failure": "MISSING_TOOL",
+  "tool_selection": 0.5,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-laba-kotor",
+  "category": "wa/owner-analitik",
+  "prompt": "modal bulan ini 30jt. laba kotor berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 - 30000000"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "1 Desember 2026"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "31 Desember 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-12-01/2026-12-31"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-laba-kotor",
+  "model": "gpt-oss-120b",
+  "failure": "WRONG_TOOL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-tren-penjualan",
+  "category": "wa/owner-analitik",
+  "prompt": "tren penjualan 2 bulan terakhir gimana?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2 bulan terakhir",
+     "metrik": null
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "2 bulan terakhir",
+     "acuan": "2026-12-03"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-03 to 2026-12-02",
+     "metrik": null
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-03/2026-12-02",
+     "metrik": null
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-tren-penjualan",
+  "model": "gpt-oss-120b",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ }
+]

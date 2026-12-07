@@ -59,7 +59,8 @@ def when2call_phase(a, name, out_dir):
     def one(d):
         fns = [json.loads(t) if isinstance(t, str) else t for t in d["tools"]]
         tools = [{"type": "function", "function": {"name": _safe(f["name"]), "description": f.get("description", "")[:1000], "parameters": _fix(f.get("parameters") or {"type": "object", "properties": {}})}} for f in fns]
-        body = {"model": name, "temperature": 0, "max_tokens": 600, "messages": [{"role": "user", "content": d["question"]}], "tools": tools, "tool_choice": "auto"}
+        body = {"model": name, "temperature": 0, "max_tokens": 600, "messages": [{"role": "user", "content": d["question"]}]}
+        if tools: body.update(tools=tools, tool_choice="auto")   # some servers reject an empty tools array
         try: m = _post(a.base_url, body)
         except Exception as e: return {"id": d["id"], "error": f"API_ERROR {e}"[:200]}
         calls = [c["function"]["name"] for c in (m.get("tool_calls") or [])]

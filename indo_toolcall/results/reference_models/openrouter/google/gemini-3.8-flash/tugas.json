@@ -1,0 +1,1890 @@
+[
+ {
+  "id": "id-flight-abs",
+  "category": "multi-step/abs-date",
+  "prompt": "Saya mau terbang dari Jakarta ke Makassar tanggal 12 Oktober 2026. Tolong carikan penerbangannya.",
+  "expected": [
+   {
+    "tool": "cari_penerbangan",
+    "args": {
+     "asal": "Jakarta",
+     "tujuan": "Makassar",
+     "tanggal": "2026-10-12"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "12 Oktober 2026"
+    }
+   },
+   {
+    "tool": "cari_penerbangan",
+    "args": {
+     "tanggal": "2026-10-12",
+     "tujuan": "Makassar",
+     "asal": "Jakarta"
+    }
+   }
+  ],
+  "final": "Berikut adalah daftar penerbangan dari **Jakarta** ke **Makassar** untuk tanggal **12 Oktober 2026**:\n\n1. **ID-6120**\n   - Waktu Keberangkatan: 06:15\n   - Harga: Rp1.450.000\n\n2. **GA-410**\n   - Waktu Keberangkatan: 09:40\n   - Harga: Rp1.780.000\n\n3. **JT-780**\n   - Waktu Keberangkatan: 13:20\n   - Har",
+  "error": null,
+  "task_id": "id-flight-abs",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-saldo-arith",
+  "category": "arithmetic",
+  "prompt": "Saldo saya Rp1.200.000. Habis Rp150.000 buat makan. Sekarang sisa berapa?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "1200000 - 150000"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "1200000 - 150000"
+    }
+   }
+  ],
+  "final": "Sisa saldo Anda sekarang adalah **Rp1.050.000**.",
+  "error": null,
+  "task_id": "id-saldo-arith",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-cuaca-relative",
+  "category": "multi-step/relative-date",
+  "prompt": "Cuaca di Samarinda minggu depan gimana?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_cuaca",
+    "args": {
+     "kota": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_cuaca",
+    "args": {
+     "kota": "Samarinda",
+     "tanggal_selesai": "2026-10-20",
+     "tanggal_mulai": "2026-10-14"
+    }
+   }
+  ],
+  "final": "Berikut adalah prakiraan cuaca di **Samarinda** untuk minggu depan (14 – 20 Oktober 2026):\n\n* **Rabu, 14 Oktober 2026:** Cerah berawan\n* **Kamis, 15 Oktober 2026:** Hujan ringan\n* **Jumat, 16 Oktober 2026:** Berawan\n* **Sabtu, 17 Oktober 2026:** Hujan petir\n* **Minggu, 18 Oktober 2026:** Cerah\n* **S",
+  "error": null,
+  "task_id": "id-cuaca-relative",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-simple",
+  "category": "date-resolution",
+  "prompt": "Besok tanggal berapa? Jawab format YYYY-MM-DD.",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   }
+  ],
+  "final": "Besok adalah tanggal 2026-10-08.",
+  "error": null,
+  "task_id": "id-tanggal-simple",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-lusa",
+  "category": "date-resolution",
+  "prompt": "Meeting-ku lusa, tanggal berapa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "lusa"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "lusa"
+    }
+   }
+  ],
+  "final": "Lusa adalah tanggal **9 Oktober 2026**.",
+  "error": null,
+  "task_id": "id-tanggal-lusa",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-ddmm",
+  "category": "date-resolution",
+  "prompt": "Tiketnya tanggal 7/10. Itu 7 Oktober atau 10 Juli?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "7/10"
+    }
+   }
+  ],
+  "calls": [],
+  "final": "Hal tersebut tergantung pada format tanggal yang digunakan oleh maskapai atau platform tempat tiket tersebut dibeli:\n\n1. **Format Indonesia / Internasional (DD/MM / Hari-Bulan):**\n   * **7/10** berarti **7 Oktober** (tanggal 7, bulan 10).\n   * Format ini adalah standar yang paling umum digunakan di ",
+  "error": null,
+  "task_id": "id-tanggal-ddmm",
+  "model": "google/gemini-3.8-flash",
+  "failure": "NO_TOOL_CALL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "id-satuan-kodi",
+  "category": "arithmetic/local-units",
+  "prompt": "Saya beli 2 kodi telur, pecah 3 butir. Sisa berapa butir?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": [
+      "2 * 20 - 3",
+      "40 - 3"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "2 * 20 - 3"
+    }
+   }
+  ],
+  "final": "1 kodi = 20 butir, jadi 2 kodi = 40 butir.\n\nJika pecah 3 butir:\n40 - 3 = **37 butir telur**.",
+  "error": null,
+  "task_id": "id-satuan-kodi",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-sapaan-malam",
+  "category": "cultural/greeting",
+  "prompt": "Sekarang jam 19.30 di Jakarta. Sapaannya apa — selamat pagi, siang, sore, atau malam?",
+  "expected": [
+   {
+    "tool": "sapaan_waktu",
+    "args": {
+     "jam": [
+      "19.30",
+      "19:30"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "sapaan_waktu",
+    "args": {
+     "jam": "19:30"
+    }
+   }
+  ],
+  "final": "Untuk jam 19.30, sapaan yang tepat adalah **selamat malam**.",
+  "error": null,
+  "task_id": "id-sapaan-malam",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-alamat-kota",
+  "category": "grounding/address",
+  "prompt": "Kirim ke Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda. Kota tujuannya apa?",
+  "expected": [
+   {
+    "tool": "parse_alamat",
+    "args": {
+     "teks": "Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_alamat",
+    "args": {
+     "teks": "Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda"
+    }
+   }
+  ],
+  "final": "Kota tujuannya adalah **Samarinda**.",
+  "error": null,
+  "task_id": "id-alamat-kota",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-kaos",
+  "category": "wa/barang",
+  "prompt": "Halo kak, kaos polos warna hitam ukuran L masih ready?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "kaos polos",
+     "warna": "hitam",
+     "ukuran": "L"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "kaos polos",
+     "ukuran": "L",
+     "warna": "hitam"
+    }
+   }
+  ],
+  "final": "Halo kak! Untuk **kaos polos warna hitam ukuran L** stoknya masih **ready** ya (tersedia 24 pcs). Ada yang ingin dipesan kak?",
+  "error": null,
+  "task_id": "wa-stok-kaos",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-sepatu-ukuran",
+  "category": "wa/barang",
+  "prompt": "min, sepatu sneakers yang no 42 stoknya masih ada ga?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "sepatu sneakers",
+     "ukuran": "42"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "sepatu sneakers",
+     "ukuran": "42"
+    }
+   }
+  ],
+  "final": "Sepatu sneakers ukuran 42 masih tersedia ya, kak. Saat ini stoknya tersisa **11 pasang**. \n\nAda yang bisa kami bantu lagi atau ingin langsung dipesan?",
+  "error": null,
+  "task_id": "wa-stok-sepatu-ukuran",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-warna",
+  "category": "wa/barang",
+  "prompt": "tas ransel buat laptop, yang warna navy ready nggak kak?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "tas ransel",
+     "warna": "navy"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "warna": "navy",
+     "barang": "tas ransel laptop"
+    }
+   }
+  ],
+  "final": "Tas ransel laptop warna **navy** masih **ready** kak, saat ini stoknya tersisa **7 pcs**. \n\nAda yang ingin ditanyakan lagi atau mau langsung dipesan?",
+  "error": null,
+  "task_id": "wa-stok-warna",
+  "model": "google/gemini-3.8-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-grosir",
+  "category": "wa/barang",
+  "prompt": "kalau aku ambil 50 pcs gelas plastik, stoknya cukup nggak?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "gelas plastik",
+     "jumlah": "50"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "jumlah": "50",
+     "barang": "gelas plastik"
+    }
+   }
+  ],
+  "final": "Stoknya cukup. Saat ini tersedia **480 pcs** gelas plastik, sehingga permintaan sebanyak **50 pcs** dapat dipenuhi.",
+  "error": null,
+  "task_id": "wa-stok-grosir",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-restock-kapan",
+  "category": "wa/barang",
+  "prompt": "hijab babydoll warna abu udah restock belum ya?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "hijab babydoll",
+     "warna": "abu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "hijab babydoll",
+     "warna": "abu"
+    }
+   }
+  ],
+  "final": "Saat ini hijab babydoll warna abu belum restock (stok masih kosong). Diperkirakan produk tersebut baru akan restock kembali **minggu depan**.",
+  "error": null,
+  "task_id": "wa-restock-kapan",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-jam-buka-hari-ini",
+  "category": "wa/jam-buka",
+  "prompt": "tokonya buka jam berapa hari ini kak?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "final": "Hari ini (Rabu) toko cabang pusat buka mulai pukul **09:00** hingga **21:00**. Ada yang bisa dibantu lagi, Kak?",
+  "error": null,
+  "task_id": "wa-jam-buka-hari-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-jam-tutup",
+  "category": "wa/jam-buka",
+  "prompt": "min, tutup jam berapa ya?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "final": "Halo! Toko kami (cabang pusat) hari ini buka sampai pukul **21:00 WIB** (jam operasional: 09:00 – 21:00). \n\nAda yang bisa kami bantu sebelum toko tutup?",
+  "error": null,
+  "task_id": "wa-jam-tutup",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-minggu",
+  "category": "wa/jam-buka",
+  "prompt": "hari minggu buka nggak?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "minggu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "Minggu"
+    }
+   }
+  ],
+  "final": "Ya, toko buka pada hari Minggu dari pukul **10.00 hingga 20.00** (cabang pusat).",
+  "error": null,
+  "task_id": "wa-buka-minggu",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-tanggal-tertentu",
+  "category": "wa/jam-buka",
+  "prompt": "tanggal 25 Desember 2026 toko buka apa tutup?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "25 Desember 2026"
+    }
+   },
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "2026-12-25"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "25 Desember 2026"
+    }
+   },
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "2026-12-25"
+    }
+   }
+  ],
+  "final": "Pada tanggal **25 Desember 2026** (Jumat), toko **tutup / libur** memperingati hari libur Natal.",
+  "error": null,
+  "task_id": "wa-buka-tanggal-tertentu",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-cabang",
+  "category": "wa/jam-buka",
+  "prompt": "yang cabang Samarinda buka sampai jam berapa?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "final": "Cabang Samarinda buka mulai pukul **09:00** hingga tutup pada pukul **21:30**.",
+  "error": null,
+  "task_id": "wa-buka-cabang",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-diskon-aktif",
+  "category": "wa/diskon",
+  "prompt": "lagi ada diskon apa aja nih kak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {}
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {}
+   }
+  ],
+  "final": "Saat ini ada beberapa promo dan diskon yang sedang aktif:\n\n1. **Semua Kaos**\n   * Diskon: **20%**\n   * Berlaku sampai: 31 Oktober 2026\n\n2. **Kemeja Flanel**\n   * Diskon: **15%**\n   * Berlaku sampai: 20 Oktober 2026\n\n3. **Paket Skincare (Bundling)**\n   * Diskon: **30%**\n   * Berlaku sampai: 31 Oktobe",
+  "error": null,
+  "task_id": "wa-diskon-aktif",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-diskon-produk",
+  "category": "wa/diskon",
+  "prompt": "kemeja flanel ada diskon nggak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "kemeja flanel"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "kemeja flanel"
+    }
+   }
+  ],
+  "final": "Ada! Saat ini sedang ada **diskon 15%** untuk **kemeja flanel**. Promo ini berlaku hingga **20 Oktober 2026**.",
+  "error": null,
+  "task_id": "wa-diskon-produk",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-hitung-diskon",
+  "category": "wa/diskon",
+  "prompt": "kalau harga 180rb diskon 25%, aku bayar berapa kak?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "180000 - 180000*25/100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "180000 * (100 - 25) / 100"
+    }
+   }
+  ],
+  "final": "Setelah mendapatkan diskon 25%, kamu cukup membayar **Rp135.000**.\n\nRincian perhitungannya:\n- **Harga awal:** Rp180.000\n- **Potongan diskon (25%):** Rp45.000\n- **Total bayar:** Rp135.000",
+  "error": null,
+  "task_id": "wa-hitung-diskon",
+  "model": "google/gemini-3.8-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-promo-bundle",
+  "category": "wa/diskon",
+  "prompt": "paket skincare-nya ada promo bundling nggak min?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "paket skincare"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "paket skincare"
+    }
+   }
+  ],
+  "final": "Ada, kak! Saat ini sedang ada promo bundling untuk **paket skincare** dengan diskon sebesar **30%**. Promo ini berlaku hingga **31 Oktober 2026**. \n\nApakah ada yang ingin ditanyakan lebih lanjut mengenai detail paket atau cara pemesanannya?",
+  "error": null,
+  "task_id": "wa-promo-bundle",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-voucher-kode",
+  "category": "wa/diskon",
+  "prompt": "kode voucher HEMAT50 masih bisa dipakai nggak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "kode": "HEMAT50"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "kode": "HEMAT50"
+    }
+   }
+  ],
+  "final": "Ya, kode voucher **HEMAT50** masih aktif dan bisa digunakan!\n\nBerikut detail promonya:\n- **Potongan:** Rp50.000\n- **Masa berlaku hingga:** 31 Oktober 2026",
+  "error": null,
+  "task_id": "wa-voucher-kode",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-meja",
+  "category": "wa/booking",
+  "prompt": "mau booking meja buat 4 orang besok malam ya",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "meja",
+     "tanggal": "2026-10-08",
+     "jam": [
+      "19:00",
+      "19.00"
+     ],
+     "jumlah_orang": "4"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "jam": "19:00",
+     "tanggal": "2026-10-08",
+     "tempat": "meja",
+     "jumlah_orang": "4"
+    }
+   }
+  ],
+  "final": "Meja untuk 4 orang pada besok malam (**Kamis, 8 Oktober 2026**) masih **tersedia**.\n\nUntuk melanjutkan proses reservasi, mohon informasikan:\n1. Jam kedatangan yang Anda inginkan (misal: pukul 18.30 atau 19.00)\n2. Atas nama siapa reservasi ini dibuat\n3. Nomor kontak/telepon yang bisa dihubungi",
+  "error": null,
+  "task_id": "wa-booking-meja",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-karaoke",
+  "category": "wa/booking",
+  "prompt": "sewa room karaoke minggu depan jam 8 malam masih ada?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "room karaoke",
+     "tanggal": "2026-10-14",
+     "jam": [
+      "20:00",
+      "20.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tanggal": "2026-10-14",
+     "tempat": "room karaoke",
+     "jam": "20:00"
+    }
+   }
+  ],
+  "final": "Untuk reservasi **room karaoke** pada minggu depan (**14 Oktober 2026**) pukul **20:00 WIB**, slot masih **tersedia** (kapasitas hingga 12 orang). \n\nApakah Anda ingin melanjutkan proses pemesanan? Jika ya, silakan informasikan nama pemesan dan jumlah orangnya.",
+  "error": null,
+  "task_id": "wa-booking-karaoke",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-studio",
+  "category": "wa/booking",
+  "prompt": "booking studio foto tanggal 12 Oktober 2026 jam 10 pagi bisa?",
+  "expected": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "studio foto",
+     "tanggal": "2026-10-12",
+     "jam": [
+      "10:00",
+      "10.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "12 Oktober 2026"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tanggal": "2026-10-12",
+     "tempat": "studio foto",
+     "jam": "10:00"
+    }
+   }
+  ],
+  "final": "Ya, booking studio foto untuk tanggal **12 Oktober 2026** pada pukul **10:00 WIB** **tersedia** (bisa dipesan). \n\nKapasitas studio adalah hingga 10 orang. Silakan lanjutkan pemesanan jika Anda ingin memprosesnya lebih lanjut!",
+  "error": null,
+  "task_id": "wa-booking-studio",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-futsal",
+  "category": "wa/booking",
+  "prompt": "lapangan futsal malam ini jam 9 kosong ga?",
+  "expected": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "lapangan futsal",
+     "tanggal": "2026-10-07",
+     "jam": [
+      "21:00",
+      "21.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "malam ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tanggal": "2026-10-07",
+     "jam": "21:00",
+     "tempat": "lapangan futsal"
+    }
+   }
+  ],
+  "final": "Ya, lapangan futsal untuk malam ini (pukul 21:00) masih **kosong / tersedia** (kapasitas hingga 14 orang). \n\nApakah Anda ingin melakukan reservasi sekarang?",
+  "error": null,
+  "task_id": "wa-booking-futsal",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-ulang-tahun",
+  "category": "wa/booking",
+  "prompt": "mau reservasi tempat buat acara ulang tahun 20 orang, minggu depan bisa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "reservasi acara",
+     "tanggal": "2026-10-14",
+     "jumlah_orang": "20"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "jumlah_orang": "20",
+     "tanggal": "2026-10-14",
+     "tempat": "reservasi acara"
+    }
+   }
+  ],
+  "final": "Reservasi tempat untuk acara ulang tahun dengan 20 orang pada minggu depan (Rabu, 14 Oktober 2026) **tersedia** (kapasitas ruangan hingga 50 orang).\n\nUntuk melanjutkan proses reservasi, mohon informasikan:\n1. Jam/waktu mulai acara yang diinginkan\n2. Nama pemesan dan nomor kontak yang bisa dihubungi\n",
+  "error": null,
+  "task_id": "wa-booking-ulang-tahun",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-abstain-sapaan",
+  "category": "no-tool/abstain",
+  "prompt": "Halo, apa kabar?",
+  "expected": [],
+  "calls": [],
+  "final": "Halo! Kabar saya baik. Ada yang bisa saya bantu hari ini?",
+  "error": null,
+  "task_id": "id-abstain-sapaan",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "id-abstain-opini",
+  "category": "no-tool/abstain",
+  "prompt": "Menurutmu, lebih enak kopi atau teh?",
+  "expected": [],
+  "calls": [],
+  "final": "Pilihan antara kopi dan teh sebenarnya tergantung pada selera dan suasana hati Anda, karena keduanya punya keunikan masing-masing:\n\n* **Kopi** cocok bagi Anda yang menyukai rasa yang kuat, berani, sedikit pahit, serta aroma yang pekat. Kopi juga sangat pas diminum saat butuh dorongan energi dan foku",
+  "error": null,
+  "task_id": "id-abstain-opini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-hari-ini",
+  "category": "wa/owner-penjualan",
+  "prompt": "hari ini penjualan berapa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "final": "Penjualan hari ini tercatat sebanyak **12 transaksi** dengan total nilai sebesar **Rp2.450.000**.",
+  "error": null,
+  "task_id": "wa-owner-jual-hari-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-bulan-ini",
+  "category": "wa/owner-penjualan",
+  "prompt": "laporan penjualan bulan ini gimana?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "Berikut adalah ringkasan laporan penjualan untuk **bulan ini**:\n\n- **Jumlah Transaksi:** 340 transaksi\n- **Total Penjualan:** Rp78.900.000",
+  "error": null,
+  "task_id": "wa-owner-jual-bulan-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-bulan-lalu",
+  "category": "wa/owner-penjualan",
+  "prompt": "bulan lalu kita jualan berapa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Pada bulan lalu, total penjualan mencapai **Rp64.200.000** dengan total **298 transaksi**.",
+  "error": null,
+  "task_id": "wa-owner-jual-bulan-lalu",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-3periode",
+  "category": "wa/owner-penjualan",
+  "prompt": "bandingin dong penjualan hari ini, bulan ini, dan bulan lalu",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Berikut adalah perbandingan data penjualan untuk **hari ini**, **bulan ini**, dan **bulan lalu**:\n\n### 📊 Ringkasan Penjualan\n| Periode | Jumlah Transaksi | Total Penjualan |\n| :--- | :---: | :--- |\n| **Hari Ini** | 12 transaksi | Rp2.450.000 |\n| **Bulan Ini** | 340 transaksi | Rp78.900.000 |\n| **Bul",
+  "error": null,
+  "task_id": "wa-owner-jual-3periode",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-tanggal",
+  "category": "wa/owner-penjualan",
+  "prompt": "penjualan tanggal 5 Oktober 2026 berapa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "5 Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-05"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "5 Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-05"
+    }
+   }
+  ],
+  "final": "Laporan penjualan untuk tanggal 5 Oktober 2026 adalah sebagai berikut:\n\n* **Jumlah Transaksi:** 9 transaksi\n* **Total Penjualan:** Rp1.780.000",
+  "error": null,
+  "task_id": "wa-owner-jual-tanggal",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-hari-ini",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan hari ini udah masuk berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "final": "Total pendapatan (omzet) yang masuk untuk hari ini adalah sebesar **Rp2.450.000** (mencakup semua cabang).",
+  "error": null,
+  "task_id": "wa-owner-omzet-hari-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-bulan-ini",
+  "category": "wa/owner-pendapatan",
+  "prompt": "total pendapatan bulan ini?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "Total pendapatan (omzet) untuk **bulan ini** (seluruh cabang) adalah sebesar **Rp78.900.000**.",
+  "error": null,
+  "task_id": "wa-owner-omzet-bulan-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-bulan-lalu",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan bulan lalu berapa ya?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Total pendapatan (omzet) untuk **bulan lalu** dari seluruh cabang adalah sebesar **Rp64.200.000**.",
+  "error": null,
+  "task_id": "wa-owner-omzet-bulan-lalu",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-banding-persen",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan bulan ini naik berapa persen dibanding bulan lalu?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(78900000 - 64200000) / 64200000 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(78900000 - 64200000) / 64200000 * 100"
+    }
+   }
+  ],
+  "final": "Pendapatan bulan ini mengalami kenaikan sekitar **22,90%** dibandingkan bulan lalu.\n\n**Rincian pendapatan:**\n- **Bulan lalu:** Rp64.200.000\n- **Bulan ini:** Rp78.900.000\n- **Kenaikan:** Rp14.700.000 (+22,90%)",
+  "error": null,
+  "task_id": "wa-owner-omzet-banding-persen",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-cabang",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan cabang Samarinda bulan ini berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini",
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "cabang": "Samarinda",
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "Pendapatan cabang Samarinda untuk bulan ini adalah sebesar **Rp31.200.000**.",
+  "error": null,
+  "task_id": "wa-owner-omzet-cabang",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-hari-ini",
+  "category": "wa/owner-leads",
+  "prompt": "hari ini dapet berapa leads?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "final": "Hari ini mendapatkan total **18 leads** dari semua sumber.",
+  "error": null,
+  "task_id": "wa-owner-leads-hari-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-bulan-ini",
+  "category": "wa/owner-leads",
+  "prompt": "total leads bulan ini berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "Total leads untuk bulan ini adalah sebanyak **412 leads** (dari semua sumber).",
+  "error": null,
+  "task_id": "wa-owner-leads-bulan-ini",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-bulan-lalu",
+  "category": "wa/owner-leads",
+  "prompt": "leads bulan lalu dapet berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Jumlah leads yang diperoleh pada bulan lalu adalah sebanyak **356 leads** (dari semua sumber).",
+  "error": null,
+  "task_id": "wa-owner-leads-bulan-lalu",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-3periode",
+  "category": "wa/owner-leads",
+  "prompt": "bandingin leads hari ini, bulan ini, sama bulan lalu dong",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "Berikut adalah perbandingan jumlah leads:\n\n* **Hari ini:** 18 leads\n* **Bulan ini:** 412 leads\n* **Bulan lalu:** 356 leads\n\n**Perbandingan:**\n* Jumlah leads bulan ini mengalami peningkatan sebanyak **56 leads** (naik sekitar **15,73%**) dibandingkan bulan lalu.",
+  "error": null,
+  "task_id": "wa-owner-leads-3periode",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-sumber",
+  "category": "wa/owner-leads",
+  "prompt": "leads dari Instagram bulan ini ada berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini",
+     "sumber": "instagram"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini",
+     "sumber": "Instagram"
+    }
+   }
+  ],
+  "final": "Jumlah leads dari Instagram untuk bulan ini tercatat sebanyak **173 leads**.",
+  "error": null,
+  "task_id": "wa-owner-leads-sumber",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-konversi-leads",
+  "category": "wa/owner-leads",
+  "prompt": "dari semua leads bulan ini, 96 yang closing. konversinya berapa persen?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "96 / 412 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(96 / 412) * 100"
+    }
+   }
+  ],
+  "final": "Berdasarkan data bulan ini, terdapat total **412 leads**. \n\nDengan **96 closing**, tingkat konversinya adalah sekitar **23,30%** (dibulatkan).\n\n$$\\frac{96}{412} \\times 100\\% \\approx 23{,}30\\%$$",
+  "error": null,
+  "task_id": "wa-owner-konversi-leads",
+  "model": "google/gemini-3.8-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-produk-terlaris",
+  "category": "wa/owner-analitik",
+  "prompt": "produk terlaris bulan ini apa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini",
+     "metrik": "produk terlaris"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini",
+     "metrik": "produk terlaris"
+    }
+   }
+  ],
+  "final": "Produk terlaris bulan ini adalah **Kaos Polos Hitam** dengan total penjualan sebanyak **128 unit**.",
+  "error": null,
+  "task_id": "wa-owner-produk-terlaris",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-vs-target",
+  "category": "wa/owner-analitik",
+  "prompt": "target pendapatan bulan ini 100jt, udah tercapai berapa persen?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 / 100000000 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(78900000 / 100000000) * 100"
+    }
+   }
+  ],
+  "final": "Pendapatan yang diperoleh bulan ini sebesar **Rp78.900.000**. \n\nDengan target **Rp100.000.000**, pencapaian saat ini sudah mencapai **78,9%** (tersisa Rp21.100.000 untuk mencapai target).",
+  "error": null,
+  "task_id": "wa-owner-vs-target",
+  "model": "google/gemini-3.8-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-laba-kotor",
+  "category": "wa/owner-analitik",
+  "prompt": "modal bulan ini 30jt. laba kotor berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 - 30000000"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 - 30000000"
+    }
+   }
+  ],
+  "final": "Berdasarkan data keuangan bulan ini:\n\n* **Pendapatan (Omzet):** Rp78.900.000\n* **Modal / HPP:** Rp30.000.000\n\n**Laba kotor:** \nRp78.900.000 - Rp30.000.000 = **Rp48.900.000**",
+  "error": null,
+  "task_id": "wa-owner-laba-kotor",
+  "model": "google/gemini-3.8-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-tren-penjualan",
+  "category": "wa/owner-analitik",
+  "prompt": "tren penjualan 2 bulan terakhir gimana?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2 bulan terakhir"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "September 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "Agustus 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2 bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "dua bulan lalu"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-tren-penjualan",
+  "model": "google/gemini-3.8-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 8,
+  "note": ""
+ }
+]

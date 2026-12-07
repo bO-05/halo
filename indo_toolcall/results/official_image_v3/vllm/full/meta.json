@@ -1,0 +1,1 @@
+{"eval_data": "/repo/indo_toolcall/heval/eval_v1.jsonl", "seeds": [0, 1, 2], "limit": 0, "models": "base,tuned", "wall_s": 500}

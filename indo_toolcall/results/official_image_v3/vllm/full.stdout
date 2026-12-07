@@ -1,0 +1,141 @@
+backend=vllm model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/sft-qwen3-4b-id-toolcall-lora-v3/checkpoint-784 out=/mnt/halo/hal8/vllm_v3/full
+server up after 156 s
+[base] heval (0s)
+  heval_seed0.jsonl: 50/406
+  heval_seed0.jsonl: 100/406
+  heval_seed0.jsonl: 150/406
+  heval_seed0.jsonl: 200/406
+  heval_seed0.jsonl: 250/406
+  heval_seed0.jsonl: 300/406
+  heval_seed0.jsonl: 350/406
+  heval_seed0.jsonl: 400/406
+  heval_seed0.jsonl: 406/406
+  heval_seed1.jsonl: 50/406
+  heval_seed1.jsonl: 100/406
+  heval_seed1.jsonl: 150/406
+  heval_seed1.jsonl: 200/406
+  heval_seed1.jsonl: 250/406
+  heval_seed1.jsonl: 300/406
+  heval_seed1.jsonl: 350/406
+  heval_seed1.jsonl: 400/406
+  heval_seed1.jsonl: 406/406
+  heval_seed2.jsonl: 50/406
+  heval_seed2.jsonl: 100/406
+  heval_seed2.jsonl: 150/406
+  heval_seed2.jsonl: 200/406
+  heval_seed2.jsonl: 250/406
+  heval_seed2.jsonl: 300/406
+  heval_seed2.jsonl: 350/406
+  heval_seed2.jsonl: 400/406
+  heval_seed2.jsonl: 406/406
+[base] regression (100s)
+[base] tugas (100s)
+[base] bfcl (123s)
+  bfcl.jsonl: 100/1000
+  bfcl.jsonl: 200/1000
+  bfcl.jsonl: 300/1000
+  bfcl.jsonl: 400/1000
+  bfcl.jsonl: 500/1000
+  bfcl.jsonl: 600/1000
+  bfcl.jsonl: 700/1000
+  bfcl.jsonl: 800/1000
+  bfcl.jsonl: 900/1000
+  bfcl.jsonl: 1000/1000
+[base] mmlu (162s)
+  mmlu.jsonl: 100/300
+  mmlu.jsonl: 200/300
+  mmlu.jsonl: 300/300
+[base] gsm8k (164s)
+  gsm8k.jsonl: 100/150
+  gsm8k.jsonl: 150/150
+[base] ifeval (181s)
+  ifeval.jsonl: 100/387
+  ifeval.jsonl: 200/387
+  ifeval.jsonl: 300/387
+  ifeval.jsonl: 387/387
+[base] when2call (235s)
+  when2call.jsonl: 100/300
+  when2call.jsonl: 200/300
+  when2call.jsonl: 300/300
+[tuned] heval (247s)
+  heval_seed0.jsonl: 50/406
+  heval_seed0.jsonl: 100/406
+  heval_seed0.jsonl: 150/406
+  heval_seed0.jsonl: 200/406
+  heval_seed0.jsonl: 250/406
+  heval_seed0.jsonl: 300/406
+  heval_seed0.jsonl: 350/406
+  heval_seed0.jsonl: 400/406
+  heval_seed0.jsonl: 406/406
+  heval_seed1.jsonl: 50/406
+  heval_seed1.jsonl: 100/406
+  heval_seed1.jsonl: 150/406
+  heval_seed1.jsonl: 200/406
+  heval_seed1.jsonl: 250/406
+  heval_seed1.jsonl: 300/406
+  heval_seed1.jsonl: 350/406
+  heval_seed1.jsonl: 400/406
+  heval_seed1.jsonl: 406/406
+  heval_seed2.jsonl: 50/406
+  heval_seed2.jsonl: 100/406
+  heval_seed2.jsonl: 150/406
+  heval_seed2.jsonl: 200/406
+  heval_seed2.jsonl: 250/406
+  heval_seed2.jsonl: 300/406
+  heval_seed2.jsonl: 350/406
+  heval_seed2.jsonl: 400/406
+  heval_seed2.jsonl: 406/406
+[tuned] regression (325s)
+[tuned] tugas (326s)
+[tuned] bfcl (348s)
+  bfcl.jsonl: 100/1000
+  bfcl.jsonl: 200/1000
+  bfcl.jsonl: 300/1000
+  bfcl.jsonl: 400/1000
+  bfcl.jsonl: 500/1000
+  bfcl.jsonl: 600/1000
+  bfcl.jsonl: 700/1000
+  bfcl.jsonl: 800/1000
+  bfcl.jsonl: 900/1000
+  bfcl.jsonl: 1000/1000
+[tuned] mmlu (410s)
+  mmlu.jsonl: 100/300
+  mmlu.jsonl: 200/300
+  mmlu.jsonl: 300/300
+[tuned] gsm8k (413s)
+  gsm8k.jsonl: 100/150
+  gsm8k.jsonl: 150/150
+[tuned] ifeval (436s)
+  ifeval.jsonl: 100/387
+  ifeval.jsonl: 200/387
+  ifeval.jsonl: 300/387
+  ifeval.jsonl: 387/387
+[tuned] when2call (485s)
+  when2call.jsonl: 100/300
+  when2call.jsonl: 200/300
+  when2call.jsonl: 300/300
+suite done in 500s -> /mnt/halo/hal8/vllm_v3/full
+HEVAL task success % (mean±sd over seeds)
+  id_single   base: 54.4±0.3  tuned: 99.1±0.0
+  id_multi    base: 40.0±0.0  tuned: 98.3±0.0
+  id_abstain  base: 98.6±2.4  tuned: 95.8±0.0
+  en          base: 76.8±0.9  tuned:100.0±0.0
+  general     base: 85.2±1.6  tuned:100.0±0.0
+  ALL         base: 61.2±0.4  tuned: 99.0±0.0
+TUGAS (EM / tool_selection / arg_accuracy)
+  base: 62.7 / 74.8 / 69.2   n=51  {'OK': 32, 'MISSING_TOOL': 8, 'NO_TOOL_CALL': 7, 'BAD_ARGS': 4}
+  tuned: 64.7 / 79.7 / 72.2   n=51  {'OK': 33, 'MISSING_TOOL': 10, 'NO_TOOL_CALL': 2, 'BAD_ARGS': 5, 'WRONG_TOOL': 1}
+BFCL v4 subset (200/category, AST match; irrelevance = no call)
+  simple_python      base: 97.5  tuned: 97.0
+  multiple           base: 93.5  tuned: 94.0
+  parallel           base: 93.5  tuned: 94.0
+  parallel_multiple  base: 89.0  tuned: 88.5
+  irrelevance        base: 89.0  tuned: 86.0
+  AST_mean           base: 93.4  tuned: 93.4
+REGRESSION {'base': {'mmlu300': 72.3, 'gsm8k150': 93.3, 'reg24': {'pass': 23, 'n': 24}}, 'tuned': {'mmlu300': 72.3, 'gsm8k150': 94.0, 'reg24': {'pass': 24, 'n': 24}}}
+IFEVAL subset (prompt strict / loose, instruction strict / loose)
+  base: 84.2 / 87.6 / 88.9 / 91.2   n=387
+  tuned: 83.2 / 84.8 / 87.8 / 88.9   n=387
+WHEN2CALL (call/no-call acc, tool hallucination on no-call items (lower is better), call rate, target tool)
+  base: 60.1 / 59.6 / 96.0 / 91.0   n=283
+  tuned: 56.9 / 65.0 / 97.0 / 93.0   n=283

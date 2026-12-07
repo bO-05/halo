@@ -1,0 +1,45 @@
+backend=hf model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/sft-qwen3-4b-id-toolcall-lora-v3/checkpoint-784 out=/mnt/halo/hal8/hopper_v3/hf_smoke
+server up after 33 s
+[base] heval (0s)
+  heval_seed0.jsonl: 40/40
+[base] regression (52s)
+[base] bfcl (61s)
+  bfcl.jsonl: 100/200
+  bfcl.jsonl: 200/200
+[base] ifeval (257s)
+  ifeval.jsonl: 40/40
+[base] when2call (438s)
+  when2call.jsonl: 40/40
+[tuned] heval (531s)
+  heval_seed0.jsonl: 40/40
+[tuned] regression (576s)
+[tuned] bfcl (584s)
+  bfcl.jsonl: 100/200
+  bfcl.jsonl: 200/200
+[tuned] ifeval (748s)
+  ifeval.jsonl: 40/40
+[tuned] when2call (893s)
+  when2call.jsonl: 40/40
+suite done in 917s -> /mnt/halo/hal8/hopper_v3/hf_smoke
+HEVAL task success % (mean±sd over seeds)
+  id_single   base: 65.0±0.0  tuned:100.0±0.0
+  id_multi    
+  id_abstain  
+  en          
+  general     
+  ALL         base: 65.0±0.0  tuned:100.0±0.0
+TUGAS (EM / tool_selection / arg_accuracy)
+BFCL v4 subset (200/category, AST match; irrelevance = no call)
+  simple_python      base: 97.5  tuned: 97.5
+  multiple           base: 95.0  tuned: 87.5
+  parallel           base: 92.5  tuned: 95.0
+  parallel_multiple  base: 87.5  tuned: 90.0
+  irrelevance        base: 80.0  tuned: 85.0
+  AST_mean           base: 93.1  tuned: 92.5
+REGRESSION {'base': {'mmlu300': None, 'gsm8k150': None, 'reg24': {'pass': 23, 'n': 24}}, 'tuned': {'mmlu300': None, 'gsm8k150': None, 'reg24': {'pass': 24, 'n': 24}}}
+IFEVAL subset (prompt strict / loose, instruction strict / loose)
+  base: 95.0 / 95.0 / 96.6 / 96.6   n=40
+  tuned: 85.0 / 85.0 / 89.7 / 89.7   n=40
+WHEN2CALL (call/no-call acc, tool hallucination on no-call items (lower is better), call rate, target tool)
+  base: 75.0 / 25.0 / 0.0 / 0.0   n=40
+  tuned: 62.5 / 37.5 / 0.0 / 0.0   n=40

@@ -1,0 +1,3 @@
+openai/gpt-4.1-mini: tuned wins 39, ties 50, base wins 31  (n=120); on checker-split items the judge sides with the checker 37/60
+anthropic/claude-haiku-4.5: tuned wins 42, ties 62, base wins 16  (n=120); on checker-split items the judge sides with the checker 37/60
+wrote ../panel_v3_or/judge_panel.jsonl

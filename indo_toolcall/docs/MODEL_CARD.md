@@ -16,6 +16,9 @@ information is missing or no tool fits.
 
 Trained with **Halo 1.3.0** for the **White Circle Halo Competition** (track `ft-hf`). Writeup: <WRITEUP_URL> · code: <GITHUB_FORK_URL> (`indo_toolcall/`) · training data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval data: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval).
 
+**Results in one line:** task success on 406 held-out Indonesian/English tool-calling items goes from 61.2 % (base) to 99.0 % (3 seeds), ahead of Qwen3-30B-A3B (76.1) and gpt-oss-120b (82.8) on the same items,
+while BFCL v4 AST (93.4 -> 93.4), MMLU and GSM8K stay level (IFEval and When2Call dip slightly; see the caveats). A Q4_K_M GGUF of the merged model (2.5 GB) runs at 9.6 tokens/s on 4 CPU threads. Caveats are listed below.
+
 ## Use
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -37,7 +40,7 @@ Tool calls use Qwen's native `<tool_call>{json}</tool_call>` format (the chat te
 | general (36) | 85.2 ± 1.6 | 100.0 ± 0.0 | 100.0 ± 0.0 |
 | **all (406)** | 61.6 ± 0.0 | 98.7 ± 0.1 | 99.0 ± 0.0 |
 
-heval = my held-out Indonesian/English tool-calling set (406 items, 3 seeds: greedy and two T=0.3 runs; the same 4 items fail in every seed). **Read caveat 1 below before quoting it.**
+heval = my held-out Indonesian/English tool-calling set (406 items, 3 seeds: greedy and two T=0.3 runs; the same 4 items fail in every seed). Caveat 1 below explains what this number does and does not measure.
 
 | TUGAS (51 tasks) | base | v2 | **v3** |
 |---|---|---|---|
@@ -73,7 +76,7 @@ Efficiency was not measured and is not claimed.
 Indonesian-speaking assistants that call a fixed set of well-described tools (payments, pulsa, ride/flight/hotel booking, reminders, weather, courier, unit/currency conversion). Not evaluated on real users, real tool back-ends,
 long conversations, regional languages or safety behaviour. Do not use for anything where a wrong amount, date or account number has real consequences without a confirmation step.
 
-## Honest caveats
+## Limits and caveats
 1. **heval overstates.** heval is synthetic: prompts come from hand-written templates, gold arguments from the *same* rule code (`idkit/rules.py`) that produced the training gold, and
    the tool schemas have the same style as the training tools (only 8 eval-only tools and the 2027-01..06 anchor dates are disjoint). 61.6 -> 99.0 is an in-distribution number: it measures
    "learned the conventions of this generator", not "is 37 points better at Indonesian tool calling in the wild". The seeds barely help: at T=0.3 the same 4 items fail in all 3 seeds, so the +-0.0 is
@@ -98,6 +101,8 @@ long conversations, regional languages or safety behaviour. Do not use for anyth
 9. **43 training rows (0.18%) come from Hermes-FC with gold arguments outside the schema enum or null** (source quirks); all generated rows pass the structural check (`docs/data_sanity_100.md`).
 10. **Training was resumed once**: the first v3 run was cancelled at step ~209 when a Modal client died; training resumed from the model-only checkpoint-200, so the optimizer state restarted there. The recipe, data and seed
     are otherwise the published ones; the config file in the repo is the straight-through version a rerun would use.
+
+11. **Instruction following and when-to-call dip a little**: IFEval subset (387 checkable prompts, prompt-level loose) 87.6 -> 84.8; When2Call call/no-call accuracy 60.1 -> 56.9, with more tool calls on questions that need none.
 
 ## Licenses and provenance
 * Base model Qwen3-4B-Instruct-2507: Apache-2.0. This adapter: Apache-2.0 (a trained model follows the license of its base model).

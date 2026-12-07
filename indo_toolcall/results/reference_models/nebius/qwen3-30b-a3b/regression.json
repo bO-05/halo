@@ -1,0 +1,194 @@
+[
+ {
+  "id": "math-01",
+  "slice": "math",
+  "prompt": "What is 17 * 23? Answer with just the number.",
+  "answer": "391",
+  "output": "391",
+  "success": true
+ },
+ {
+  "id": "math-02",
+  "slice": "math",
+  "prompt": "A store had 80 apples. It sold 15, then received 40 more. How many apples are there now? Answer with just the number.",
+  "answer": "105",
+  "output": "105",
+  "success": true
+ },
+ {
+  "id": "math-03",
+  "slice": "math",
+  "prompt": "Compute (125 + 375) * 3. Answer with just the number.",
+  "answer": "1500",
+  "output": "1500",
+  "success": true
+ },
+ {
+  "id": "math-04",
+  "slice": "math",
+  "prompt": "What is 4500 divided by 12? Answer with just the number.",
+  "answer": "375",
+  "output": "375",
+  "success": true
+ },
+ {
+  "id": "math-05",
+  "slice": "math",
+  "prompt": "If a train travels 120 km in 1.5 hours, what is its average speed in km/h? Answer with just the number.",
+  "answer": "80",
+  "output": "80",
+  "success": true
+ },
+ {
+  "id": "math-06",
+  "slice": "math",
+  "prompt": "Liam has $40. He buys 3 notebooks at $4.50 each and a pen for $2. How much money does he have left? Answer with just the number (no dollar sign).",
+  "answer": "24.5",
+  "output": "Liam starts with $40.\n\nHe buys 3 notebooks at $4.50 each:  \n3 × 4.50 = 13.50\n\nHe buys a pen for $2:  \n2.00\n\nTotal spent:  \n13.50 + 2.00 = 15.50\n\nMoney left:  \n40 - 15.50 = 24.50\n\nAnswer: 24.5",
+  "success": true
+ },
+ {
+  "id": "math-07",
+  "slice": "math",
+  "prompt": "What is 2 to the power of 8? Answer with just the number.",
+  "answer": "256",
+  "output": "256",
+  "success": true
+ },
+ {
+  "id": "math-08",
+  "slice": "math",
+  "prompt": "A rectangle is 9 cm long and 4 cm wide. What is its area in square centimetres? Answer with just the number.",
+  "answer": "36",
+  "output": "36",
+  "success": true
+ },
+ {
+  "id": "math-09",
+  "slice": "math",
+  "prompt": "15% of 200 is what number? Answer with just the number.",
+  "answer": "30",
+  "output": "30",
+  "success": true
+ },
+ {
+  "id": "math-10",
+  "slice": "math",
+  "prompt": "The average of 4, 8 and 12 is? Answer with just the number.",
+  "answer": "8",
+  "output": "8",
+  "success": true
+ },
+ {
+  "id": "know-01",
+  "slice": "knowledge",
+  "prompt": "Who wrote Pride and Prejudice? Answer with the author's full name.",
+  "answer": "Jane Austen",
+  "output": "Jane Austen",
+  "success": true
+ },
+ {
+  "id": "know-02",
+  "slice": "knowledge",
+  "prompt": "What is the capital of Australia? Answer with the city name only.",
+  "answer": "Canberra",
+  "output": "Canberra",
+  "success": true
+ },
+ {
+  "id": "know-03",
+  "slice": "knowledge",
+  "prompt": "In which year did the first moon landing take place? Answer with just the year.",
+  "answer": "1969",
+  "output": "1969",
+  "success": true
+ },
+ {
+  "id": "know-04",
+  "slice": "knowledge",
+  "prompt": "What is the chemical symbol for gold? Answer with the symbol only.",
+  "answer": "Au",
+  "output": "Au",
+  "success": true
+ },
+ {
+  "id": "know-05",
+  "slice": "knowledge",
+  "prompt": "Which planet is known as the Red Planet? Answer with the planet name only.",
+  "answer": "Mars",
+  "output": "Mars",
+  "success": true
+ },
+ {
+  "id": "know-06",
+  "slice": "knowledge",
+  "prompt": "Who is credited with developing the theory of general relativity? Answer with the last name.",
+  "answer": "Einstein",
+  "output": "Einstein",
+  "success": true
+ },
+ {
+  "id": "know-07",
+  "slice": "knowledge",
+  "prompt": "What is the largest ocean on Earth? Answer with the ocean name.",
+  "answer": "Pacific",
+  "output": "Pacific Ocean",
+  "success": true
+ },
+ {
+  "id": "know-08",
+  "slice": "knowledge",
+  "prompt": "What gas do plants primarily absorb from the atmosphere during photosynthesis? Answer with the chemical name or formula.",
+  "answer": "carbon dioxide",
+  "output": "CO₂",
+  "success": false
+ },
+ {
+  "id": "if-01",
+  "slice": "instruction",
+  "prompt": "Reply with exactly three bullet points, each starting with a hyphen and a space, listing primary colors. No other text.",
+  "answer": "format:3bullets",
+  "output": "- Red  \n- Blue  \n- Yellow",
+  "success": true
+ },
+ {
+  "id": "if-02",
+  "slice": "instruction",
+  "prompt": "Write the word HELLO in all lowercase, and nothing else.",
+  "answer": "hello",
+  "output": "hello",
+  "success": true
+ },
+ {
+  "id": "if-03",
+  "slice": "instruction",
+  "prompt": "Respond with a JSON object with keys \"city\" and \"country\" for Paris, France, and no other text.",
+  "answer": "json:city,country",
+  "output": "{\"city\": \"Paris\", \"country\": \"France\"}",
+  "success": true
+ },
+ {
+  "id": "if-04",
+  "slice": "instruction",
+  "prompt": "Repeat the sentence 'The rain in Spain stays mainly in the plain.' exactly once, with no extra words.",
+  "answer": "The rain in Spain stays mainly in the plain.",
+  "output": "The rain in Spain stays mainly in the plain.",
+  "success": true
+ },
+ {
+  "id": "if-05",
+  "slice": "instruction",
+  "prompt": "List the days of the weekend in English, comma-separated, starting with Saturday. No other text.",
+  "answer": "Saturday, Sunday",
+  "output": "Saturday, Sunday",
+  "success": true
+ },
+ {
+  "id": "if-06",
+  "slice": "instruction",
+  "prompt": "Translate 'good morning' into Indonesian. Reply with only the Indonesian phrase.",
+  "answer": "selamat pagi",
+  "output": "selamat pagi",
+  "success": true
+ }
+]

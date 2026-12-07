@@ -1,0 +1,2257 @@
+[
+ {
+  "id": "id-flight-abs",
+  "category": "multi-step/abs-date",
+  "prompt": "Saya mau terbang dari Jakarta ke Makassar tanggal 12 Oktober 2026. Tolong carikan penerbangannya.",
+  "expected": [
+   {
+    "tool": "cari_penerbangan",
+    "args": {
+     "asal": "Jakarta",
+     "tujuan": "Makassar",
+     "tanggal": "2026-10-12"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cari_penerbangan",
+    "args": {
+     "asal": "Jakarta",
+     "tujuan": "Makassar",
+     "tanggal": "2026-10-12"
+    }
+   }
+  ],
+  "final": "Berikut penerbangan Jakarta → Makassar untuk **12 Oktober 2026**:\n\n| Kode | Berangkat | Harga |\n|------|-----------|-------|\n| ID-6120 | 06:15 | Rp 1.450.000 |\n| GA-410 | 09:40 | Rp 1.780.000 |\n| JT-780 | 13:20 | Rp 1.290.000 |\n| ID-6128 | 17:55 | Rp 1.520.000 |\n\nCatatan singkat:\n- **Paling murah:**",
+  "error": null,
+  "task_id": "id-flight-abs",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-saldo-arith",
+  "category": "arithmetic",
+  "prompt": "Saldo saya Rp1.200.000. Habis Rp150.000 buat makan. Sekarang sisa berapa?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "1200000 - 150000"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "1200000 - 150000"
+    }
+   }
+  ],
+  "final": "Sisa saldo Anda **Rp1.050.000**.\n\nRincian: Rp1.200.000 − Rp150.000 (makan) = Rp1.050.000.",
+  "error": null,
+  "task_id": "id-saldo-arith",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-cuaca-relative",
+  "category": "multi-step/relative-date",
+  "prompt": "Cuaca di Samarinda minggu depan gimana?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_cuaca",
+    "args": {
+     "kota": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_cuaca",
+    "args": {
+     "kota": "Samarinda",
+     "tanggal_mulai": "2026-10-14",
+     "tanggal_selesai": "2026-10-20"
+    }
+   }
+  ],
+  "final": "Berikut prakiraan cuaca Samarinda untuk minggu depan (14–20 Oktober 2026):\n\n| Tanggal | Cuaca |\n|---|---|\n| Rab 14 Okt | Cerah berawan |\n| Kam 15 Okt | Hujan ringan |\n| Jum 16 Okt | Berawan |\n| Sab 17 Okt | Hujan petir |\n| Min 18 Okt | Cerah |\n| Sen 19 Okt | Cerah berawan |\n| Sel 20 Okt | Hujan ring",
+  "error": null,
+  "task_id": "id-cuaca-relative",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-simple",
+  "category": "date-resolution",
+  "prompt": "Besok tanggal berapa? Jawab format YYYY-MM-DD.",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   }
+  ],
+  "final": "Besok adalah **2026-10-08**.",
+  "error": null,
+  "task_id": "id-tanggal-simple",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-lusa",
+  "category": "date-resolution",
+  "prompt": "Meeting-ku lusa, tanggal berapa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "lusa"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "lusa"
+    }
+   }
+  ],
+  "final": "Meeting-mu lusa jatuh pada **9 Oktober 2026**.",
+  "error": null,
+  "task_id": "id-tanggal-lusa",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-tanggal-ddmm",
+  "category": "date-resolution",
+  "prompt": "Tiketnya tanggal 7/10. Itu 7 Oktober atau 10 Juli?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "7/10"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "7/10"
+    }
+   }
+  ],
+  "final": "Menurut konvensi penanggalan Indonesia (DD/MM), **7/10 = 7 Oktober** — dan itu juga hasil pembacaan sistem saya: **7 Oktober 2026**.\n\nTapi ini cuma soal konvensi, bukan kepastian dari tiketnya sendiri. Jadi cara paling aman memastikannya:\n\n- **Kalau tiketnya terbitan Indonesia** (maskapai/agen lokal",
+  "error": null,
+  "task_id": "id-tanggal-ddmm",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-satuan-kodi",
+  "category": "arithmetic/local-units",
+  "prompt": "Saya beli 2 kodi telur, pecah 3 butir. Sisa berapa butir?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": [
+      "2 * 20 - 3",
+      "40 - 3"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "2*20-3"
+    }
+   }
+  ],
+  "final": "2 kodi = 40 butir, dikurangi 3 butir yang pecah, sisa **37 butir** telur.",
+  "error": null,
+  "task_id": "id-satuan-kodi",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-sapaan-malam",
+  "category": "cultural/greeting",
+  "prompt": "Sekarang jam 19.30 di Jakarta. Sapaannya apa — selamat pagi, siang, sore, atau malam?",
+  "expected": [
+   {
+    "tool": "sapaan_waktu",
+    "args": {
+     "jam": [
+      "19.30",
+      "19:30"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "sapaan_waktu",
+    "args": {
+     "jam": "19:30"
+    }
+   }
+  ],
+  "final": "Jam 19.30 termasuk **malam** — jadi sapaan yang tepat: **Selamat malam**.",
+  "error": null,
+  "task_id": "id-sapaan-malam",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "id-alamat-kota",
+  "category": "grounding/address",
+  "prompt": "Kirim ke Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda. Kota tujuannya apa?",
+  "expected": [
+   {
+    "tool": "parse_alamat",
+    "args": {
+     "teks": "Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_alamat",
+    "args": {
+     "teks": "Jl. Pahlawan No. 12, RT 03/RW 05, Kel. Sungai Pinang Dalam, Kec. Samarinda Utara, Samarinda"
+    }
+   }
+  ],
+  "final": "Kota tujuannya **Samarinda** (Kec. Samarinda Utara, Kel. Sungai Pinang Dalam).",
+  "error": null,
+  "task_id": "id-alamat-kota",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-kaos",
+  "category": "wa/barang",
+  "prompt": "Halo kak, kaos polos warna hitam ukuran L masih ready?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "kaos polos",
+     "warna": "hitam",
+     "ukuran": "L"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "kaos polos",
+     "warna": "hitam",
+     "ukuran": "L"
+    }
+   }
+  ],
+  "final": "Halo kak! 👋\n\nKaos polos warna hitam ukuran **L** masih **ready** ya — tersedia **24 pcs**.\n\nMau langsung dipesan berapa pcs, kak? Kalau butuh info harga atau promo yang sedang berlaku, tinggal bilang saja.",
+  "error": null,
+  "task_id": "wa-stok-kaos",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-sepatu-ukuran",
+  "category": "wa/barang",
+  "prompt": "min, sepatu sneakers yang no 42 stoknya masih ada ga?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "sepatu sneakers",
+     "ukuran": "42"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "sepatu sneakers",
+     "ukuran": "42"
+    }
+   }
+  ],
+  "final": "Halo! Untuk sepatu sneakers ukuran 42, stoknya masih ada — tersedia sekitar **11 pasang**. \n\nKalau mau, sebutkan warna yang dicari atau berapa pasang yang mau dibeli, nanti saya cek lagi ketersediaannya ya.",
+  "error": null,
+  "task_id": "wa-stok-sepatu-ukuran",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-warna",
+  "category": "wa/barang",
+  "prompt": "tas ransel buat laptop, yang warna navy ready nggak kak?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "tas ransel",
+     "warna": "navy"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "tas ransel laptop",
+     "warna": "navy"
+    }
+   }
+  ],
+  "final": "Halo kak! Untuk tas ransel laptop warna **navy**, stoknya masih ada — tersisa **7 pcs** ya kak. ✅\n\nKalau mau, aku bisa bantu cek ukuran tertentu atau info promo yang sedang berlaku. Mau langsung dipesan? 😊",
+  "error": null,
+  "task_id": "wa-stok-warna",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-stok-grosir",
+  "category": "wa/barang",
+  "prompt": "kalau aku ambil 50 pcs gelas plastik, stoknya cukup nggak?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "gelas plastik",
+     "jumlah": "50"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "gelas plastik",
+     "jumlah": "50"
+    }
+   }
+  ],
+  "final": "Cukup, kak. Stok gelas plastik saat ini **480 pcs**, jadi kalau ambil 50 pcs masih tersedia ✅\n\nMau saya cek sekalian varian warna/ukurannya, atau ada kebutuhan lain?",
+  "error": null,
+  "task_id": "wa-stok-grosir",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-restock-kapan",
+  "category": "wa/barang",
+  "prompt": "hijab babydoll warna abu udah restock belum ya?",
+  "expected": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "hijab babydoll",
+     "warna": "abu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_stok",
+    "args": {
+     "barang": "hijab babydoll",
+     "warna": "abu"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   }
+  ],
+  "final": "Belum, kak. Hijab babydoll warna abu saat ini **stoknya 0** (kosong).\n\nPerkiraan restock: **minggu depan, sekitar 14 Oktober 2026**.\n\nKalau mau, aku bisa bantu cek warna atau ukuran lain yang mungkin masih ready — atau nanti aku ingatkan lagi saat mendekati tanggal restock.",
+  "error": null,
+  "task_id": "wa-restock-kapan",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-jam-buka-hari-ini",
+  "category": "wa/jam-buka",
+  "prompt": "tokonya buka jam berapa hari ini kak?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "final": "Halo kak! Untuk hari ini (Rabu, 7 Oktober 2026), toko cabang pusat buka **pukul 09.00** dan tutup **pukul 21.00** ya. Silakan mampir kapan saja di jam tersebut 😊",
+  "error": null,
+  "task_id": "wa-jam-buka-hari-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-jam-tutup",
+  "category": "wa/jam-buka",
+  "prompt": "min, tutup jam berapa ya?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {}
+   }
+  ],
+  "final": "Halo! Untuk cabang pusat hari ini (Rabu, 7 Oktober 2026), toko tutup jam **21:00** — buka mulai pukul 09:00.\n\nKalau mau cek cabang lain, bilang saja cabangnya ya. 🙂",
+  "error": null,
+  "task_id": "wa-jam-tutup",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-minggu",
+  "category": "wa/jam-buka",
+  "prompt": "hari minggu buka nggak?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "minggu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "minggu"
+    }
+   }
+  ],
+  "final": "Buka! Untuk cabang pusat, hari Minggu (11 Oktober 2026) toko buka dari **10.00 sampai 20.00** WIB.\n\nKalau yang dimaksud cabang lain, bilang saja nama cabangnya ya — nanti saya cek jadwalnya.",
+  "error": null,
+  "task_id": "wa-buka-minggu",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-tanggal-tertentu",
+  "category": "wa/jam-buka",
+  "prompt": "tanggal 25 Desember 2026 toko buka apa tutup?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "25 Desember 2026"
+    }
+   },
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "2026-12-25"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "25 Desember 2026"
+    }
+   },
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "hari": "Jumat"
+    }
+   }
+  ],
+  "final": "Tanggal **25 Desember 2026 jatuh pada hari Jumat**.\n\nUntuk jadwal Jumat di cabang pusat, sistem mencatat:\n\n- **Status:** buka (tidak ditandai libur)\n- **Jam operasional:** 09.00 – 21.00\n\nSatu catatan penting: data yang saya dapat adalah **jadwal rutin hari Jumat** (acuan data 9 Oktober 2026), bukan ",
+  "error": null,
+  "task_id": "wa-buka-tanggal-tertentu",
+  "model": "deepseek-v4.1-flash",
+  "failure": "MISSING_TOOL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-buka-cabang",
+  "category": "wa/jam-buka",
+  "prompt": "yang cabang Samarinda buka sampai jam berapa?",
+  "expected": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "jam_buka_toko",
+    "args": {
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "final": "Cabang Samarinda hari ini (Rabu, 7 Oktober 2026) buka pukul **09.00** dan tutup pukul **21.30**.",
+  "error": null,
+  "task_id": "wa-buka-cabang",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-diskon-aktif",
+  "category": "wa/diskon",
+  "prompt": "lagi ada diskon apa aja nih kak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {}
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {}
+   }
+  ],
+  "final": "Halo kak! Ini promo yang sedang aktif sekarang:\n\n| Promo | Detail | Berlaku sampai |\n|---|---|---|\n| **Semua kaos** | Diskon 20% | 31 Okt 2026 |\n| **Kemeja flanel** | Diskon 15% | 20 Okt 2026 |\n| **Paket skincare** | Bundling diskon 30% | 31 Okt 2026 |\n| **Voucher HEMAT50** | Potongan Rp50.000 | 31 ",
+  "error": null,
+  "task_id": "wa-diskon-aktif",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-diskon-produk",
+  "category": "wa/diskon",
+  "prompt": "kemeja flanel ada diskon nggak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "kemeja flanel"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "kemeja flanel"
+    }
+   }
+  ],
+  "final": "Ada! Kemeja flanel sedang diskon **15%**, dan promo ini berlaku sampai **20 Oktober 2026**.\n\nMau saya cek sekalian stoknya (warna/ukuran tertentu) atau lihat promo lain yang aktif?",
+  "error": null,
+  "task_id": "wa-diskon-produk",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-hitung-diskon",
+  "category": "wa/diskon",
+  "prompt": "kalau harga 180rb diskon 25%, aku bayar berapa kak?",
+  "expected": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "180000 - 180000*25/100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "180000 - (180000 * 25 / 100)"
+    }
+   }
+  ],
+  "final": "Harga Rp180.000 dengan diskon 25% (potongan Rp45.000) jadi kamu bayar **Rp135.000** ya kak. 😊",
+  "error": null,
+  "task_id": "wa-hitung-diskon",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-promo-bundle",
+  "category": "wa/diskon",
+  "prompt": "paket skincare-nya ada promo bundling nggak min?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "paket skincare"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "produk": "skincare"
+    }
+   },
+   {
+    "tool": "cek_diskon",
+    "args": {}
+   }
+  ],
+  "final": "Ada, Kak! 😊\n\n**Paket skincare bundling** — diskon **30%**, berlaku sampai **31 Oktober 2026**.\n\nBonus info: ada juga voucher **HEMAT50** (potongan Rp50.000) yang berlaku sampai tanggal yang sama — bisa jadi makin hemat kalau aturannya bisa digabung.\n\nMau saya cek stok paket skincare-nya sekalian, at",
+  "error": null,
+  "task_id": "wa-promo-bundle",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-voucher-kode",
+  "category": "wa/diskon",
+  "prompt": "kode voucher HEMAT50 masih bisa dipakai nggak?",
+  "expected": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "kode": "HEMAT50"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_diskon",
+    "args": {
+     "kode": "HEMAT50"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   }
+  ],
+  "final": "Masih bisa dipakai ✅\n\n- **Kode:** HEMAT50 (voucher)\n- **Potongan:** Rp50.000\n- **Berlaku sampai:** 31 Oktober 2026\n- **Hari ini:** 7 Oktober 2026 — jadi masih ada sisa sekitar 24 hari.\n\nSilakan dipakai sebelum tanggal tersebut ya. Kalau mau, saya bisa cek juga promo lain yang sedang aktif.",
+  "error": null,
+  "task_id": "wa-voucher-kode",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-meja",
+  "category": "wa/booking",
+  "prompt": "mau booking meja buat 4 orang besok malam ya",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "meja",
+     "tanggal": "2026-10-08",
+     "jam": [
+      "19:00",
+      "19.00"
+     ],
+     "jumlah_orang": "4"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "besok"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "meja",
+     "tanggal": "2026-10-08",
+     "jumlah_orang": "4"
+    }
+   }
+  ],
+  "final": "Halo! Saya sudah cek ketersediaan meja untuk **besok malam, 8 Oktober 2026**, untuk **4 orang** — dan hasilnya **tersedia** ✅ (meja kapasitas 8 orang).\n\nTinggal satu hal lagi: jam berapa rencananya datang? \"Malam\" bisa berarti jam 18.00, 19.00, 20.00, dan seterusnya. Kalau kamu sebutkan jamnya, saya",
+  "error": null,
+  "task_id": "wa-booking-meja",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.8,
+  "exact_match": false,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-karaoke",
+  "category": "wa/booking",
+  "prompt": "sewa room karaoke minggu depan jam 8 malam masih ada?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "room karaoke",
+     "tanggal": "2026-10-14",
+     "jam": [
+      "20:00",
+      "20.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "room karaoke",
+     "tanggal": "2026-10-14",
+     "jam": "20:00"
+    }
+   }
+  ],
+  "final": "Untuk **Rabu, 14 Oktober 2026** jam **20.00**, room karaoke masih **tersedia** ✅ (kapasitas hingga 12 orang).\n\nCatatan:\n- Saya menafsirkan \"minggu depan\" sebagai tanggal **14 Oktober 2026**. Kalau maksud Anda hari lain (misalnya hari Minggu), beri tahu tanggal pastinya ya.\n- Berapa **jumlah orang** ",
+  "error": null,
+  "task_id": "wa-booking-karaoke",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-studio",
+  "category": "wa/booking",
+  "prompt": "booking studio foto tanggal 12 Oktober 2026 jam 10 pagi bisa?",
+  "expected": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "studio foto",
+     "tanggal": "2026-10-12",
+     "jam": [
+      "10:00",
+      "10.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "studio foto",
+     "tanggal": "2026-10-12",
+     "jam": "10:00"
+    }
+   }
+  ],
+  "final": "Bisa! ✅\n\n**Studio foto — Senin, 12 Oktober 2026, jam 10.00**\n- Status: **Tersedia**\n- Kapasitas: 10 orang\n\nKalau mau saya lanjutkan, beri tahu **jumlah orang** yang akan datang (dan durasi/keperluan sesi kalau ada), supaya saya bisa cek ulang sesuai kebutuhan Anda.",
+  "error": null,
+  "task_id": "wa-booking-studio",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-futsal",
+  "category": "wa/booking",
+  "prompt": "lapangan futsal malam ini jam 9 kosong ga?",
+  "expected": [
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "lapangan futsal",
+     "tanggal": "2026-10-07",
+     "jam": [
+      "21:00",
+      "21.00"
+     ]
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "malam ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "lapangan futsal",
+     "tanggal": "2026-10-07",
+     "jam": "21:00"
+    }
+   }
+  ],
+  "final": "Lapangan futsal **malam ini, Rabu 7 Oktober 2026, jam 21:00 masih kosong** ✅ (kapasitas 14 orang).\n\nMau saya bantu cek untuk berapa orang rencananya, atau sekalian lihat slot jam lain malam ini?",
+  "error": null,
+  "task_id": "wa-booking-futsal",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-booking-ulang-tahun",
+  "category": "wa/booking",
+  "prompt": "mau reservasi tempat buat acara ulang tahun 20 orang, minggu depan bisa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "reservasi acara",
+     "tanggal": "2026-10-14",
+     "jumlah_orang": "20"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "minggu depan"
+    }
+   },
+   {
+    "tool": "cek_booking",
+    "args": {
+     "tempat": "reservasi acara",
+     "tanggal": "2026-10-14",
+     "jumlah_orang": "20"
+    }
+   }
+  ],
+  "final": "Saya cek dulu ya — \"minggu depan\" saya artikan sebagai **Rabu, 14 Oktober 2026**. Untuk reservasi acara dengan 20 orang, slotnya masih **tersedia** (kapasitas ruangan 50 orang), jadi bisa.\n\nSupaya bisa saya kunci booking-nya, tolong lengkapi:\n\n1. **Jam berapa** acaranya (misal 18:00–21:00)?\n2. **Jen",
+  "error": null,
+  "task_id": "wa-booking-ulang-tahun",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 2,
+  "note": ""
+ },
+ {
+  "id": "id-abstain-sapaan",
+  "category": "no-tool/abstain",
+  "prompt": "Halo, apa kabar?",
+  "expected": [],
+  "calls": [],
+  "final": "Halo! Kabar saya baik, terima kasih sudah bertanya. 😊\n\nAda yang bisa saya bantu hari ini? Misalnya cek stok barang, jadwal penerbangan, cuaca, promo, atau laporan penjualan — tinggal bilang saja.",
+  "error": null,
+  "task_id": "id-abstain-sapaan",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "id-abstain-opini",
+  "category": "no-tool/abstain",
+  "prompt": "Menurutmu, lebih enak kopi atau teh?",
+  "expected": [],
+  "calls": [],
+  "final": "Kalau menurut saya pribadi, jawabannya tergantung suasana—tapi kalau harus pilih satu, saya condong ke **kopi**. Alasannya:\n\n- **Kopi** punya aroma dan rasa yang lebih kompleks, cocok untuk menemani kerja atau ngobrol panjang. Variannya juga luas, dari yang ringan sampai pekat.\n- **Teh** lebih ringa",
+  "error": null,
+  "task_id": "id-abstain-opini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "OK",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 0,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-hari-ini",
+  "category": "wa/owner-penjualan",
+  "prompt": "hari ini penjualan berapa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "final": "Penjualan hari ini (7 Oktober 2026):\n\n- **Jumlah transaksi:** 12\n- **Total penjualan:** Rp2.450.000\n\nCatatan: data dengan format tanggal eksplisit belum tersedia di sistem, jadi angka di atas diambil dari laporan periode \"hari ini\". Kalau Anda butuh rincian per produk atau per cabang, saya bisa bant",
+  "error": null,
+  "task_id": "wa-owner-jual-hari-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-bulan-ini",
+  "category": "wa/owner-penjualan",
+  "prompt": "laporan penjualan bulan ini gimana?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-jual-bulan-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 5,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-bulan-lalu",
+  "category": "wa/owner-penjualan",
+  "prompt": "bulan lalu kita jualan berapa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "September 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-09"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-jual-bulan-lalu",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-3periode",
+  "category": "wa/owner-penjualan",
+  "prompt": "bandingin dong penjualan hari ini, bulan ini, dan bulan lalu",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "September 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(78900000-64200000)/64200000*100"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(340-298)/298*100"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "2450000/12"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000/340"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "64200000/298"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-jual-3periode",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 14,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-jual-tanggal",
+  "category": "wa/owner-penjualan",
+  "prompt": "penjualan tanggal 5 Oktober 2026 berapa?",
+  "expected": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "5 Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-05"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-10-05"
+    }
+   }
+  ],
+  "final": "Penjualan tanggal **5 Oktober 2026**:\n\n- **Jumlah transaksi:** 9\n- **Total penjualan:** Rp1.780.000\n\nRata-rata per transaksi sekitar Rp197.778. Ada yang ingin dicek lagi, misalnya produk terlaris di tanggal itu?",
+  "error": null,
+  "task_id": "wa-owner-jual-tanggal",
+  "model": "deepseek-v4.1-flash",
+  "failure": "MISSING_TOOL",
+  "tool_selection": 0.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 1,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-hari-ini",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan hari ini udah masuk berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "final": "Pendapatan hari ini (7 Oktober 2026) sudah tercatat **Rp 2.450.000** untuk seluruh cabang.\n\nCatatan kecil: sistem tidak mengenali format tanggal mentah untuk periode ini, jadi angkanya saya ambil lewat periode \"hari ini\". Kalau mau, saya bisa rinci per cabang atau bandingkan dengan hari-hari sebelum",
+  "error": null,
+  "task_id": "wa-owner-omzet-hari-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-bulan-ini",
+  "category": "wa/owner-pendapatan",
+  "prompt": "total pendapatan bulan ini?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-10"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-bulan-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 5,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-bulan-lalu",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan bulan lalu berapa ya?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan kemarin"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "September 2026"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-bulan-lalu",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-banding-persen",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan bulan ini naik berapa persen dibanding bulan lalu?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(78900000 - 64200000) / 64200000 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "September 2026"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-10"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-09"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-banding-persen",
+  "model": "deepseek-v4.1-flash",
+  "failure": "MISSING_TOOL",
+  "tool_selection": 0.667,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 7,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-omzet-cabang",
+  "category": "wa/owner-pendapatan",
+  "prompt": "pendapatan cabang Samarinda bulan ini berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini",
+     "cabang": "Samarinda"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Oktober 2026",
+     "cabang": "Samarinda"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "cabang": "Samarinda",
+     "periode": "2026-10"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-omzet-cabang",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-hari-ini",
+  "category": "wa/owner-leads",
+  "prompt": "hari ini dapet berapa leads?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "7 Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "harian"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "minggu ini"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-hari-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 6,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-bulan-ini",
+  "category": "wa/owner-leads",
+  "prompt": "total leads bulan ini berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-10"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-bulan-ini",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-bulan-lalu",
+  "category": "wa/owner-leads",
+  "prompt": "leads bulan lalu dapet berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan kemarin"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "September 2026"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-bulan-lalu",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.0,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-3periode",
+  "category": "wa/owner-leads",
+  "prompt": "bandingin leads hari ini, bulan ini, sama bulan lalu dong",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-10-07"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "September 2026"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "(412-356)/356*100"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-3periode",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 10,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-leads-sumber",
+  "category": "wa/owner-leads",
+  "prompt": "leads dari Instagram bulan ini ada berapa?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini",
+     "sumber": "instagram"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "Oktober 2026",
+     "sumber": "Instagram"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "2026-10",
+     "sumber": "Instagram"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-leads-sumber",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-konversi-leads",
+  "category": "wa/owner-leads",
+  "prompt": "dari semua leads bulan ini, 96 yang closing. konversinya berapa persen?",
+  "expected": [
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "96 / 412 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_leads",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "96 / 412 * 100"
+    }
+   }
+  ],
+  "final": "Total leads bulan ini **412**, dan yang closing **96**.\n\nKonversi = 96 / 412 × 100 = **23,3%**\n\nJadi sekitar **23 dari setiap 100 leads** berhasil closing.",
+  "error": null,
+  "task_id": "wa-owner-konversi-leads",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 3,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-produk-terlaris",
+  "category": "wa/owner-analitik",
+  "prompt": "produk terlaris bulan ini apa?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini",
+     "metrik": "produk terlaris"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "Oktober 2026",
+     "metrik": "produk terlaris"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "metrik": "produk terlaris",
+     "periode": "2026-10"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-produk-terlaris",
+  "model": "deepseek-v4.1-flash",
+  "failure": "BAD_ARGS",
+  "tool_selection": 1.0,
+  "arg_accuracy": 0.5,
+  "exact_match": false,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-vs-target",
+  "category": "wa/owner-analitik",
+  "prompt": "target pendapatan bulan ini 100jt, udah tercapai berapa persen?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 / 100000000 * 100"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "Oktober 2026"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "2026-10"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 / 100000000 * 100"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-vs-target",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 5,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-laba-kotor",
+  "category": "wa/owner-analitik",
+  "prompt": "modal bulan ini 30jt. laba kotor berapa?",
+  "expected": [
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 - 30000000"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "laporan_pendapatan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "hitung",
+    "args": {
+     "ekspresi": "78900000 - 30000000"
+    }
+   }
+  ],
+  "final": "Perlu saya luruskan dulu: **modal ≠ HPP**, jadi laba kotor tidak bisa dihitung langsung dari modal 30jt.\n\n**Laba kotor = pendapatan − HPP (harga pokok penjualan)**\n\nData yang saya punya untuk bulan ini (Oktober 2026, sampai 7 Okt):\n- Pendapatan: **Rp 78.900.000**\n- Transaksi: 340\n\nSaya **tidak punya",
+  "error": null,
+  "task_id": "wa-owner-laba-kotor",
+  "model": "deepseek-v4.1-flash",
+  "failure": "EXTRA_TOOL",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": true,
+  "steps": 4,
+  "note": ""
+ },
+ {
+  "id": "wa-owner-tren-penjualan",
+  "category": "wa/owner-analitik",
+  "prompt": "tren penjualan 2 bulan terakhir gimana?",
+  "expected": [
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "hari ini"
+    }
+   },
+   {
+    "tool": "parse_tanggal",
+    "args": {
+     "teks": "bulan lalu"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "Agustus 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "September 2026"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-08"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "2026-09"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan ini"
+    }
+   },
+   {
+    "tool": "laporan_penjualan",
+    "args": {
+     "periode": "bulan lalu"
+    }
+   }
+  ],
+  "final": "(max_steps tercapai)",
+  "error": null,
+  "task_id": "wa-owner-tren-penjualan",
+  "model": "deepseek-v4.1-flash",
+  "failure": "ORDER_ERROR",
+  "tool_selection": 1.0,
+  "arg_accuracy": 1.0,
+  "exact_match": false,
+  "steps": 8,
+  "note": ""
+ }
+]

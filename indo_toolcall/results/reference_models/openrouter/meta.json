@@ -1,0 +1,1 @@
+{"eval_data": "/workspace/halo-ft-hf/judgeproof/pkg/indo_toolcall/heval/eval_v1.jsonl", "seeds": [0], "limit": 0, "models": "qwen/qwen3-235b-a22b-2507", "wall_s": 1411}

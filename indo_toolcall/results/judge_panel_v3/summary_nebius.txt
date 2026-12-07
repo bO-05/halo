@@ -1,0 +1,4 @@
+gpt-oss-120b: tuned wins 48, ties 59, base wins 13  (n=120); on checker-split items the judge sides with the checker 46/60
+deepseek-v4.1-flash: tuned wins 71, ties 30, base wins 19  (n=120); on checker-split items the judge sides with the checker 59/60
+qwen3-30b-a3b: tuned wins 34, ties 34, base wins 52  (n=120); on checker-split items the judge sides with the checker 28/60
+wrote ../panel_v3/judge_panel.jsonl

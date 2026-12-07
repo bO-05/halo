@@ -1,0 +1,27 @@
+{
+ "tag": "hopper_v3",
+ "steps": [
+  {
+   "name": "hf_smoke",
+   "argv": [
+    "bash",
+    "indo_toolcall/eval/run_eval.sh",
+    "--adapter",
+    "/mnt/halo/checkpoints/sft-qwen3-4b-id-toolcall-lora-v3/checkpoint-784",
+    "--out",
+    "/mnt/halo/hal8/hopper_v3/hf_smoke",
+    "--seeds",
+    "0",
+    "--limit",
+    "40",
+    "--phases",
+    "heval,regression,bfcl,ifeval,when2call"
+   ],
+   "rc": 0,
+   "wall_min": 15.81,
+   "tail": "backend=hf model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/sft-qwen3-4b-id-toolcall-lora-v3/checkpoint-784 out=/mnt/halo/hal8/hopper_v3/hf_smoke\nserver up after 33 s\n[base] heval (0s)\n  heval_seed0.jsonl: 40/40\n[base] regression (52s)\n[base] bfcl (61s)\n  bfcl.jsonl: 100/200\n  bfcl.jsonl: 200/200\n[base] ifeval (257s)\n  ifeval.jsonl: 40/40\n[base] when2call (438s)\n  when2call.jsonl: 40/40\n[tuned] heval (531s)\n  heval_seed0.jsonl: 40/40\n[tuned] regression (576s)\n[tuned] bfcl (584s)\n  bfcl.jsonl: 100/200\n  bfcl.jsonl: 200/200\n[tuned] ifeval (748s)\n  ifeval.jsonl: 40/40\n[tuned] when2call (893s)\n  when2call.jsonl: 40/40\nsuite done in 917s -> /mnt/halo/hal8/hopper_v3/hf_smoke\nHEVAL task success % (mean\u00b1sd over seeds)\n  id_single   base: 65.0\u00b10.0  tuned:100.0\u00b10.0\n  id_multi    \n  id_abstain  \n  en          \n  general     \n  ALL         base: 65.0\u00b10.0  tuned:100.0\u00b10.0\nTUGAS (EM / tool_selection / arg_accuracy)\nBFCL v4 subset (200/category, AST match; irrelevance = no call)\n  simple_python      base: 97.5  tuned: 97.5\n  multiple           base: 95.0  tuned: 87.5\n  parallel           base: 92.5  tuned: 95.0\n  parallel_multiple  base: 87.5  tuned: 90.0\n  irrelevance        base: 80.0  tuned: 85.0\n  AST_mean           base: 93.1  tuned: 92.5\nREGRESSION {'base': {'mmlu300': None, 'gsm8k150': None, 'reg24': {'pass': 23, 'n': 24}}, 'tuned': {'mmlu300': None, 'gsm8k150': None, 'reg24': {'pass': 24, 'n': 24}}}\nIFEVAL subset (prompt strict / loose, instruction strict / loose)\n  base: 95.0 / 95.0 / 96.6 / 96.6   n=40\n  tuned: 85.0 / 85.0 / 89.7 / 89.7   n=40\nWHEN2CALL (call/no-call acc, tool hallucination on no-call items (lower is better), call rate, target tool)\n  base: 75.0 / 25.0 / 0.0 / 0.0   n=40\n  tuned: 62.5 / 37.5 / 0.0 / 0.0   n=40\n"
+  }
+ ],
+ "wall_min": 15.82,
+ "usd_est": 1.131
+}
