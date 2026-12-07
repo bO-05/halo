@@ -1,0 +1,66 @@
+{
+  "domain": "webhook_hmac_verification",
+  "split": "train",
+  "title": "Webhook HMAC-SHA256 Signature & Replay Window Verification",
+  "crawled_at": "2026-12-05T07:10:49.242556+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "webhook_hmac_verification__doc_0",
+      "domain": "webhook_hmac_verification",
+      "heading": "Navigation",
+      "url": "https://docs.python.org/3.12/library/hmac.html",
+      "content": "- [index](https://docs.python.org/3.12/genindex.html \"General Index\")\n- [modules](https://docs.python.org/3.12/py-modindex.html \"Python Module Index\") \\|\n- [next](https://docs.python.org/3.12/library/secrets.html \"secrets \u2014 Generate secure random numbers for managing secrets\") \\|\n- [previous](https://docs.python.org/3.12/library/hashlib.html \"hashlib \u2014 Secure hashes and message digests\") \\|\n- ![Python logo](https://docs.python.org/3.12/_static/py.svg)\n- [Python](https://www.python.org/) \u00bb\n- German \\| DeutschGreek \\| \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03acEnglishSpanish \\| espa\u00f1olPersian \\| \u0641\u0627\u0631\u0633\u06ccFrench \\| fran\u00e7aisItalian \\| italianoJapanese \\| \u65e5\u672c\u8a9eKorean \\| \ud55c\uad6d\uc5b4Punjabi \\| \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40Polish \\| polskiBrazilian Portuguese \\| Portugu\u00eas brasileiroRomanian \\| Rom\u00e2ne\u0219teRussian \\| \u0420\u0443\u0441\u0441\u043a\u0438\u0439Turkish \\| T\u00fcrk\u00e7eSimplified Chinese \\| \u7b80\u4f53\u4e2d\u6587Traditional Chinese \\| \u7e41\u9ad4\u4e2d\u6587\n\ndev (3.16)3.153.143.133.12.163.113.103.93.83.73.63.53.43.33.23.13.02.72.6\n\n- [3.12.16 Documentation](https://docs.python.org/3.12/index.html) \u00bb\n\n- [The Python Standard Library](https://docs.python.org/3.12/library/index.html) \u00bb\n- [Cryptographic Services](https://docs.python.org/3.12/library/crypto.html) \u00bb\n- [`hmac` \u2014 Keyed-Hashing for Message Authentication](https://docs.python.org/3.12/library/hmac.html)\n- \\|\n\n- Theme\nAutoLightDark \\|"
+    },
+    {
+      "doc_id": "webhook_hmac_verification__doc_1",
+      "domain": "webhook_hmac_verification",
+      "heading": "`hmac` \u2014 Keyed-Hashing for Message Authentication [\u00b6](https://docs.python.org/3.12/library/hmac.html\\#module-hmac \"Link to this heading\")",
+      "url": "https://docs.python.org/3.12/library/hmac.html",
+      "content": "**Source code:** [Lib/hmac.py](https://github.com/python/cpython/tree/3.12/Lib/hmac.py)\n\n* * *\n\nThis module implements the HMAC algorithm as described by [**RFC 2104**](https://datatracker.ietf.org/doc/html/rfc2104.html).\n\nhmac.new( _key_, _msg=None_, _digestmod_) [\u00b6](https://docs.python.org/3.12/library/hmac.html#hmac.new \"Link to this definition\")\n\nReturn a new hmac object. _key_ is a bytes or bytearray object giving the\nsecret key. If _msg_ is present, the method call `update(msg)` is made.\n_digestmod_ is the digest name, digest constructor or module for the HMAC\nobject to use. It may be any name suitable to [`hashlib.new()`](https://docs.python.org/3.12/library/hashlib.html#hashlib.new \"hashlib.new\").\nDespite its argument position, it is required.\n\nChanged in version 3.4: Parameter _key_ can be a bytes or bytearray object.\nParameter _msg_ can be of any type supported by [`hashlib`](https://docs.python.org/3.12/library/hashlib.html#module-hashlib \"hashlib: Secure hash and message digest algorithms.\").\nParameter _digestmod_ can be the name of a hash algorithm.\n\nChanged in version 3.8: The _digestmod_ argument is now required. Pass it as a keyword\nargument to avoid awkwardness when you do not have an initial _msg_.\n\nhmac.digest( _key_, _msg_, _digest_) [\u00b6](https://docs.python.org/3.12/library/hmac.html#hmac.digest \"Link to this definition\")\n\nReturn digest of _msg_ for given secret _key_ and _digest_. The\nfunction is equivalent to `HMAC(key, msg, digest).digest()`, but\nuses an optimized C or inline implementation, which is faster for messages\nthat fit into memory. The parameters _key_, _msg_, and _digest_ have\nthe same meaning as in [`new()`](https://docs.python.org/3.12/library/hmac.html#hmac.new \"hmac.new\").\n\nCPython implementation detail, the optimized C implementation is only used\nwhen _digest_ is a string and name of a digest algorithm, which is\nsupported by OpenSSL.\n\nAdded in version 3.7.\n\nAn HMAC object has the following methods:\n\nHMAC.update( _msg_) [\u00b6](https://docs.python.org/3.12/library/hmac.html#hmac.HMAC.update \"Link to this definition\")\n\nUpdate the hmac object with _msg_. Repeated calls are equivalent to a\nsingle call with the concatenation of all "
+    },
+    {
+      "doc_id": "webhook_hmac_verification__doc_2",
+      "domain": "webhook_hmac_verification",
+      "heading": "Next topic",
+      "url": "https://docs.python.org/3.12/library/hmac.html",
+      "content": "[`secrets` \u2014 Generate secure random numbers for managing secrets](https://docs.python.org/3.12/library/secrets.html \"next chapter\")"
+    },
+    {
+      "doc_id": "webhook_hmac_verification__doc_3",
+      "domain": "webhook_hmac_verification",
+      "heading": "This Page",
+      "url": "https://docs.python.org/3.12/library/hmac.html",
+      "content": "- [Report a Bug](https://docs.python.org/3.12/bugs.html)\n- [Show Source](https://github.com/python/cpython/blob/main/Doc/library/hmac.rst)\n\n\u00ab"
+    },
+    {
+      "doc_id": "webhook_hmac_verification__doc_4",
+      "domain": "webhook_hmac_verification",
+      "heading": "Navigation",
+      "url": "https://docs.python.org/3.12/library/hmac.html",
+      "content": "- [index](https://docs.python.org/3.12/genindex.html \"General Index\")\n- [modules](https://docs.python.org/3.12/py-modindex.html \"Python Module Index\") \\|\n- [next](https://docs.python.org/3.12/library/secrets.html \"secrets \u2014 Generate secure random numbers for managing secrets\") \\|\n- [previous](https://docs.python.org/3.12/library/hashlib.html \"hashlib \u2014 Secure hashes and message digests\") \\|\n- ![Python logo](https://docs.python.org/3.12/_static/py.svg)\n- [Python](https://www.python.org/) \u00bb\n- German \\| DeutschGreek \\| \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03acEnglishSpanish \\| espa\u00f1olPersian \\| \u0641\u0627\u0631\u0633\u06ccFrench \\| fran\u00e7aisItalian \\| italianoJapanese \\| \u65e5\u672c\u8a9eKorean \\| \ud55c\uad6d\uc5b4Punjabi \\| \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40Polish \\| polskiBrazilian Portuguese \\| Portugu\u00eas brasileiroRomanian \\| Rom\u00e2ne\u0219teRussian \\| \u0420\u0443\u0441\u0441\u043a\u0438\u0439Turkish \\| T\u00fcrk\u00e7eSimplified Chinese \\| \u7b80\u4f53\u4e2d\u6587Traditional Chinese \\| \u7e41\u9ad4\u4e2d\u6587\n\ndev (3.16)3.153.143.133.12.163.113.103.93.83.73.63.53.43.33.23.13.02.72.6\n\n- [3.12.16 Documentation](https://docs.python.org/3.12/index.html) \u00bb\n\n- [The Python Standard Library](https://docs.python.org/3.12/library/index.html) \u00bb\n- [Cryptographic Services](https://docs.python.org/3.12/library/crypto.html) \u00bb\n- [`hmac` \u2014 Keyed-Hashing for Message Authentication](https://docs.python.org/3.12/library/hmac.html)\n- \\|\n\n- Theme\nAutoLightDark \\|"
+    },
+    {
+      "doc_id": "webhook_hmac_verification__tv_0",
+      "domain": "webhook_hmac_verification",
+      "heading": "Webhook Signing Best Practices 2026: HMAC & Ephemeral Keys",
+      "url": "https://www.hooklistener.com/learn/webhook-security-fundamentals",
+      "content": "Sign the raw bytes, not parsed JSON. A webhook signature is an HMAC-SHA256 of `timestamp.body`; any JSON re-serialization before verification breaks it.\n Compare in constant time. Use `crypto.timingSafeEqual` (Node.js) or `hmac.compare_digest` (Python), never `==`.\n Reject stale timestamps. A 300-second tolerance is the common default (Stripe's SDKs use it); add a delivery-ID cache to block replays inside that window. [...] ### How do I verify an HMAC webhook signature?\n\nRead the raw request bytes before any JSON parsing, rebuild the string the sender signed (usually timestamp + '.' + body), compute HMAC-SHA256 with your signing secret, and compare the result to the signature header with a constant-time function such as crypto.timingSafeEqual in Node.js or hmac.compare\\_digest in Python. Then reject the request if the timestamp is outside your tolerance window. [...] signing_string, hashlib.sha256).hexdigest() if not hmac.compare_digest(expected, received): return False # 3. Reject replays inside the window. Record the nonce only after the # signature is valid, so forged requests cannot poison the cache. if nonce in seen_nonces: return False seen_nonces.add(nonce, ttl=MAX_AGE_SECONDS) return True"
+    },
+    {
+      "doc_id": "webhook_hmac_verification__tv_1",
+      "domain": "webhook_hmac_verification",
+      "heading": "Python HMAC SHA256: hmac Module Examples | MojoAuth Security Guides",
+      "url": "https://mojoauth.com/security-guides/hmac-sha256-in-python",
+      "content": "`compare_digest` takes time independent of where the strings differ, which blocks timing attacks. It is also case-sensitive: `hmac.compare_digest(sig.hexdigest(), sig.hexdigest().upper())` is `False`, which is why the example lowercases the received hex. In a web framework, pass the raw request body (for example `request.get_data()` in Flask or `await request.body()` in FastAPI), not re-serialized JSON.\n\n## Common mistakes [...] To compute HMAC-SHA256 in Python, use the standard library: `hmac.new(key, message, hashlib.sha256).hexdigest()` returns the 64-character hex signature, and `.digest()` returns the raw 32 bytes. Both key and message must be `bytes`, so call `.encode()` on strings first. Verify a received signature with `hmac.compare_digest(expected, received)`, which compares in constant time. Python 3.7+ also offers the one-shot `hmac.digest(key, msg, \"sha256\")`. No package install is needed. [...] ## Security notes\n\nHMAC-SHA256 is specified in NIST FIPS 198-1 and remains secure; no practical forgery attack is known. It authenticates but does not encrypt, so pair it with encryption, or use AES-GCM, when the message is confidential. Include a timestamp in signed requests and reject old ones to stop replays. HMAC is not for passwords; store those with Argon2id, scrypt or bcrypt."
+    },
+    {
+      "doc_id": "webhook_hmac_verification__tv_2",
+      "domain": "webhook_hmac_verification",
+      "heading": "Webhook HMAC Verification: the Step Most Integrations Skip | Hook0 Documentation",
+      "url": "https://documentation.hook0.com/tutorials/webhook-authentication",
+      "content": "Hook0 signs every delivery with HMAC-SHA256 and sends the result in the `X-Hook0-Signature` header. Verifying it well comes down to five practices: compute the HMAC over the raw request body, never re-serialized JSON; compare signatures in constant time; reject timestamps outside a tolerance window (300 seconds is a sensible default) to block replays; accept both the old and the new secret while you rotate; and never rely on an IP allowlist instead of the signature. [...] if not secret:\n\nreturn False\n\nparts = dict(p.split('=') for p in signature.split(','))\n\nheader_names = parts.get('h', '').split(' ') if parts.get('h') else []\n\nheader_values = '.'.join(headers.get(h, '') for h in header_names)\n\nsigned_data = f\"{parts['t']}.{parts['h']}.{header_values}.{body.decode()}\" if parts.get('h') else f\"{parts['t']}.{body.decode()}\"\n\nexpected = hmac.new(secret.encode(), signed_data.encode(), hashlib.sha256).hexdigest()\n\nreturn hmac.compare_digest(expected, parts['v1'])"
+    }
+  ]
+}

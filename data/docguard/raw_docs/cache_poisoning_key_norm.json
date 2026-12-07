@@ -1,0 +1,73 @@
+{
+  "domain": "cache_poisoning_key_norm",
+  "split": "eval_unseen",
+  "title": "HTTP Cache Key Normalization & Host Header Poisoning Prevention",
+  "crawled_at": "2026-12-05T07:11:32.914961+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "cache_poisoning_key_norm__doc_0",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "HTTP Cache Key Normalization & Host Header Poisoning Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html#rest-security-cheat-sheet)"
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__doc_1",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "content": "[REST](https://en.wikipedia.org/wiki/REST) (or **RE** presentational **S** tate **T** ransfer) is an architectural style first described in [Roy Fielding](https://en.wikipedia.org/wiki/Roy_Fielding)'s Ph.D. dissertation on [Architectural Styles and the Design of Network-based Software Architectures](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm).\n\nIt evolved as Fielding wrote the HTTP/1.1 and URI specs and has been proven to be well-suited for developing distributed hypermedia applications. While REST is more widely applicable, it is most commonly used within the context of communicating with services via HTTP.\n\nThe key abstraction of information in REST is a resource. A REST API resource is identified by a URI, usually a HTTP URL. REST components use connectors to perform actions on a resource by using a representation to capture the current or intended state of the resource and transferring that representation.\n\nThe primary connector types are client and server, secondary connectors include cache, resolver and tunnel.\n\nREST APIs are stateless. Stateful APIs do not adhere to the REST architectural style. State in the REST acronym refers to the state of the resource which the API accesses, not the state of a session within which the API is called. While there may be good reasons for building a stateful API, it is important to realize that managing sessions is complex and difficult to do securely.\n\nStateful services are out of scope of this Cheat Sheet: _Passing state from client to backend, while making the service technically stateless, is an anti-pattern that should also be avoided as it is prone to replay and impersonation attacks._\n\nIn order to implement flows with REST APIs, resources are typically created, read, updated and deleted. For example, an ecommerce site may offer methods to create an empty shopping cart, to add items to the cart and to check out the cart. Each of these REST calls is stateless and the endpoint should check whether the caller is authorized to perform the requested operation.\n\nAnother key feature of REST applications is the use of standard HTTP verbs and error codes in the pursuit or removing unnecessary variation amon"
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__doc_2",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "HTTPS [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html\\#https \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "content": "Secure REST services must only provide HTTPS endpoints. This protects authentication credentials in transit, for example passwords, API keys or JSON Web Tokens. It also allows clients to authenticate the service and guarantees integrity of the transmitted data.\n\nSee the [Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) for additional information.\n\nConsider the use of mutually authenticated client-side certificates to provide additional protection for highly privileged web services."
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__doc_3",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "Access Control [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html\\#access-control \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "content": "Non-public REST services must perform access control at each API endpoint. Web services in monolithic applications implement this by means of user authentication, authorization logic and session management. This has several drawbacks for modern architectures which compose multiple microservices following the RESTful style.\n\n- in order to minimize latency and reduce coupling between services, the access control decision should be taken locally by REST endpoints\n- user authentication should be centralised in a Identity Provider (IdP), which issues access tokens\n\nFor guidance on preventing insecure direct object references (IDOR), see the [Insecure Direct Object Reference Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)."
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__doc_4",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "JWT [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html\\#jwt \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "content": "There seems to be a convergence towards using [JSON Web Tokens](https://tools.ietf.org/html/rfc7519) (JWT) as the format for security tokens. JWTs are JSON data structures containing a set of claims that can be used for access control decisions. A cryptographic signature or message authentication code (MAC) can be used to protect the integrity of the JWT.\n\n- Ensure JWTs are integrity protected by either a signature or a MAC. Do not allow the unsecured JWTs: `{\"alg\":\"none\"}`.\n  - See [here](https://tools.ietf.org/html/rfc7519#section-6.1)\n- In general, signatures should be preferred over MACs for integrity protection of JWTs.\n\nIf MACs are used for integrity protection, every service that is able to validate JWTs can also create new JWTs using the same key. This means that all services using the same key have to mutually trust each other. Another consequence of this is that a compromise of any service also compromises all other services sharing the same key. See [here](https://tools.ietf.org/html/rfc7515#section-10.5) for additional information.\n\nThe relying party or token consumer validates a JWT by verifying its integrity and claims contained.\n\n- A relying party must verify the integrity of the JWT based on its own configuration or hard-coded logic. It must not rely on the information of the JWT header to select the verification algorithm. See [here](https://www.chosenplaintext.ca/2015/03/31/jwt-algorithm-confusion.html) and [here](https://www.youtube.com/watch?v=bW5pS4e_MX8%3E)\n\nFor JWTs used for API access control, require and validate `iss`, `aud`, and `exp` by default; these claims are mandatory for tokens conforming to [RFC 9068, Section 2.2](https://www.rfc-editor.org/rfc/rfc9068.html#section-2.2). Require and validate any additional claims that the token profile makes mandatory. Check:\n\n- `iss` or issuer - is this a trusted issuer? Is it the expected owner of the signing key?\n- `aud` or audience - is the relying party in the target audience for this JWT?\n- `exp` or expiration time - is the current time before the end of the validity period of this token?\n- `nbf` or not before time - if present, is the current time at or after the start of the token's vali"
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__doc_5",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "API Keys [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html\\#api-keys \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "content": "Public REST services without access control run the risk of being farmed leading to excessive bills for bandwidth or compute cycles. API keys can be used to mitigate this risk. They are also often used by organization to monetize APIs; instead of blocking high-frequency calls, clients are given access in accordance to a purchased access plan.\n\nAPI keys can reduce the impact of denial-of-service attacks. However, when they are issued to third-party clients, they are relatively easy to compromise.\n\n- Require API keys for every request to the protected endpoint.\n- Return `429 Too Many Requests` HTTP response code if requests are coming in too quickly.\n- Revoke the API key if the client violates the usage agreement.\n- Do not rely exclusively on API keys to protect sensitive, critical or high-value resources."
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__tv_0",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "How Cloudflare protects customers from cache poisoning | Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/cache-poisoning-protection",
+      "content": "In order to prevent unnecessary cache sharding, we only include these header values when they differ from what\u2019s in the URL or Host header. For example, if the HTTP Host is `www.example.com`, and X-Forwarded-Host is also `www.example.com`, we will not add the X-Forwarded-Host header to the cache key. Of course, it\u2019s still crucial that applications do not send back data from any other headers!"
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__tv_1",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "Web Cache Poisoning: Attack Techniques and Prevention | ZeriFlow",
+      "url": "https://zeriflow.com/blog/web-cache-poisoning-guide",
+      "content": "If your server legitimately uses a header like `Accept-Language` or `X-Forwarded-Host` to vary the response, you can instruct the cache to include it in the key using the `Vary` header:\n\n`Vary: Accept-Language, X-Forwarded-Host`\n\nThis forces the cache to store separate copies for each unique value of those headers, neutralizing the unkeyed input attack vector for those specific headers.\n\n## Preventing Cache Poisoning: Complete Checklist [...] 1. 1Audit what your origin trusts: Does your application read `X-Forwarded-` headers? Does it trust the `Host` header for URL generation? Every such header is a potential vector.\n\n<!--THE END-->\n\n1. 1Configure your cache's key properly: Review your CDN or reverse proxy configuration to ensure the cache key includes all headers that influence the response.\n\n<!--THE END--> [...] If the origin server uses `X-Forwarded-Host` to construct absolute URLs in the response (for redirects, canonical tags, or JavaScript), but the cache only keys on the URL path, then an attacker can:\n\n1. 1Send a request with a malicious `X-Forwarded-Host: evil.com`\n2. 2The origin generates a response containing `\n3. 3The cache stores this poisoned response keyed to the normal URL\n4. 4Every subsequent user requesting that URL gets the poisoned response with the malicious script"
+    },
+    {
+      "doc_id": "cache_poisoning_key_norm__tv_2",
+      "domain": "cache_poisoning_key_norm",
+      "heading": "Web Cache Poisoning Attacks: Complete Guide to Prevention",
+      "url": "https://denizhalil.com/2026/01/26/web-cache-poisoning-attacks-prevention-guide",
+      "content": "and proxies always retrieve a fresh response, preventing persistent cache poisoning for critical resources. 2. Explicit Cache Key Configuration Cache keys must include all headers that impact how the server generates a response. Audit CDN and proxy configurations to ensure headers like X-Forwarded-Host or Accept-Language are part of cache key construction. For instance, in Cloudflare\u2019s rules editor, you must explicitly require X-Forwarded-Host as part of the cache key for resources that use it. [...] that use it. On Fastly, custom VCL logic can add necessary headers to cache key computations. Set the appropriate Vary headers server-side: Vary: X-Forwarded-Host, Accept-Language This signals to caches which request-header variations must receive unique cached entries, closing common poisoning vectors. 3. Rigorous Input Validation and Output Escaping Validate all incoming header and user data, strictly limiting allowed values, and always escape output before reflecting data in HTTP responses. [...] request headers to include in cache key generation. When a server responds with Vary: X-Forwarded-Host, Accept-Language, it tells the caching system: \u201cThis response varies based on these request headers, so you must treat requests with different values for these headers as different cache entries.\u201d The caching layer must then incorporate these headers into the cache key, preventing a request with X-Forwarded-Host: attacker.com from poisoning the cache for requests with X-Forwarded-Host:"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "domain": "email_header_injection",
+  "split": "eval_unseen",
+  "title": "Email Header & CRLF Injection Prevention",
+  "crawled_at": "2026-12-05T07:11:14.441531+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "email_header_injection__doc_0",
+      "domain": "email_header_injection",
+      "heading": "Email Header & CRLF Injection Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#input-validation-cheat-sheet)"
+    },
+    {
+      "doc_id": "email_header_injection__doc_1",
+      "domain": "email_header_injection",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "content": "Input validation checks whether data meets an application's requirements before the application uses it. It reduces the risk of malformed data, invalid business operations, and excessive resource consumption. [OWASP's Proactive Control C3](https://top10proactive.owasp.org/archive/2024/the-top-10/c3-validate-input-and-handle-exceptions/) distinguishes validation from the additional defenses needed when using that data:\n\n- Use [parameterized queries](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) for SQL and [context-aware output encoding](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding) to prevent cross-site scripting (XSS).\n- Check [authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) separately: a valid account identifier does not mean the caller may access that account."
+    },
+    {
+      "doc_id": "email_header_injection__doc_2",
+      "domain": "email_header_injection",
+      "heading": "Input Validation Strategies [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html\\#input-validation-strategie",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "content": "Validate both **syntax** (the expected type and format) and **semantics** (whether the value makes sense for the operation). For example, a booking needs valid dates and an end date after its start date. [CWE-20](https://cwe.mitre.org/data/definitions/20.html) describes these checks, including consistency between related fields.\n\nDefine rules for each field:\n\n| Input | Rules to enforce |\n| --- | --- |\n| Fixed choices | Exact membership in the allowed set, including values submitted from drop-down menus |\n| Numbers and dates | Expected type, accepted format, and minimum and maximum values |\n| Strings | Length limits and the characters or structure required by the field |\n| Objects | Allowed fields, required fields, and rules for missing or null values |\n| Arrays | Minimum and maximum item counts and validation of every item, including nested objects |"
+    },
+    {
+      "doc_id": "email_header_injection__doc_3",
+      "domain": "email_header_injection",
+      "heading": "Allowlist vs Denylist [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html\\#allowlist-vs-denylist \"Permanent",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "content": "Define what the application accepts and reject values outside those rules. Do not try to recognize every malicious string. Blocking apostrophes, for example, rejects legitimate names without making a database query safe. For free-form comments, an allowlist can permit broad Unicode text while limiting its length; it need not restrict users to letters and digits."
+    },
+    {
+      "doc_id": "email_header_injection__doc_4",
+      "domain": "email_header_injection",
+      "heading": "Parse Safely, Then Validate [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html\\#parse-safely-then-validate",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "content": "Apply request size limits before buffering or parsing input, and configure parser limits such as maximum nesting depth. JSON explicitly supports [implementation limits on size, depth, and numbers](https://www.rfc-editor.org/info/rfc8259/#section-9). A schema check after parsing cannot protect a parser that has already exhausted resources.\n\nUse a maintained parser for the expected format, handle parsing failures, and validate the resulting values before business processing or storage. Configure parsers for untrusted input; see [XML External Entity Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html#general-guidance) and [Deserialization](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html). Converting text to an integer only establishes a type: it does not establish an acceptable quantity.\n\nDecode according to the protocol before checking field rules. Validate the representation that will actually be used, and avoid decoding it again downstream; [CWE-20](https://cwe.mitre.org/data/definitions/20.html) explains how inconsistent decoding can invalidate earlier checks."
+    },
+    {
+      "doc_id": "email_header_injection__doc_5",
+      "domain": "email_header_injection",
+      "heading": "Validate Structured Data [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html\\#validate-structured-data \"Per",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "content": "Use your framework's validators or a schema validator to enforce field rules. For JSON, explicitly configure [required and additional properties](https://json-schema.org/understanding-json-schema/reference/object); listing a property alone neither requires it nor rejects unknown fields. Apply schemas to nested objects and use [item schemas and array length limits](https://json-schema.org/understanding-json-schema/reference/array). Keep business checks, such as date ordering, alongside these structural checks.\n\nReject invalid requests with a clear error; do not continue with partially validated data. Bind only intended input fields to application objects; see [Mass Assignment](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html)."
+    },
+    {
+      "doc_id": "email_header_injection__tv_0",
+      "domain": "email_header_injection",
+      "heading": "Email Injection",
+      "url": "https://www.invicti.com/learn/email-injection",
+      "content": "The attacker inserts a newline (\\r\\n \u2013carriage return and line feed, CRLF) and appends a BCC header containing additional email addresses. The email library converts these addresses into RCPT TO commands and delivers the message not only to the intended recipient but also to these extra addresses. This attack also involves spoofing a replyTo header to make the recipient believe the email came from someone else (blame\\_anna@example.com).\n\n## Potential consequences of an email injection attack [...] Ensure that your code never directly uses content supplied by the user when specifying command parameters for functions used to send email, such as mail() in PHP.\n\n Automatically sanitize user input and remove all newline characters before passing content to mail functions. For input validation, use a whitelist of allowed characters and remove any that are not on the list.\n Encode all data passed to mail functions. This will scramble any CR and LF codes that attackers attempt to inject. [...] Email injection works by inserting newline characters into user input. If the input is not sanitized, a malicious hacker can add email headers or modify the body of the message. By ending their malicious payload with a line that contains only a period, attackers can signal the end of the message, tricking the email server into disregarding any legitimate content that the back-end script is meant to send."
+    },
+    {
+      "doc_id": "email_header_injection__tv_1",
+      "domain": "email_header_injection",
+      "heading": "What is CRLF Injection? Exploitations and Security Tips",
+      "url": "https://www.vaadata.com/en/blog/what-is-crlf-injection-exploitations-and-security-tips",
+      "content": "Through this manipulation, the attacker copies himself into the message (with the Cc header) and also receives the password reset link. The exploitation can be even more discreet by injecting a Bcc field, which remains invisible to the legitimate recipient.\n\nThis vulnerability often originates in SMTP management libraries used by applications. Whether third-party or developed in-house, the risk is the same: the lack of validation and encoding of user input. [...] The remediation remains the same regardless of the vector: ensure that CRLF characters (`r` and `n`) are correctly encoded so that they are never interpreted as line breaks by the server.\n\nCRLF injections perfectly illustrate how something as mundane as a line break can become a real security flaw. Behind this technical detail lie a variety of concrete scenarios: theft of password reset links via SMTP, falsification of application logs, and even triggering of XSS attacks. [...] The legitimate request will be as follows:\n\n`POST /api/authentication/forgot-password HTTP/2 Host: vulnerable.www.vaadata.com {\"login\":\"dummy77@company.nl\"}`\n\nThis request is processed correctly. The SMTP server constructs the email and sends it only to the specified address (`dummy77@company.nl`) with the password reset link.\n\nThe problem arises if CRLF characters are not filtered. An attacker can then inject a new header into the SMTP stream. For example:"
+    },
+    {
+      "doc_id": "email_header_injection__tv_2",
+      "domain": "email_header_injection",
+      "heading": "What Are CRLF Injection Attacks | Invicti",
+      "url": "https://www.acunetix.com/websitesecurity/crlf-injection",
+      "content": "Option 1: Rework your code so that content supplied by the user is never used directly in the HTTP stream.\n Option 2: Strip any newline characters before passing content into the HTTP header.\n Option 3: Encode the data that you pass into HTTP headers. This will effectively scramble the CR and LF codes if the attacker attempts to inject them.\n\n## How to Prevent CRLF Injections [...] |  |  |\n --- |\n| Don\u2019t trust user input | Step 1: Don\u2019t trust user input Rework your code so that content supplied by the user is never used directly in the HTTP stream. |\n| Strip newlines | Step 2: Strip newlines Strip any newline characters before passing content into the HTTP header. |\n| Encode data | Step 3: Encode data Encode the data that you pass into HTTP headers. This will effectively scramble the CR and LF codes if the attacker attempts to inject them. | [...] There are two most common uses of CRLF injection attacks: log poisoning and HTTP response splitting. In the first case, the attacker falsifies log file entries by inserting an end of a line and an extra line. This can be used to hide other attacks or to confuse system administrators. In the second case, CRLF injection is used to add HTTP headers to the HTTP response and, for example, perform an XSS attack that leads to information disclosure. A similar technique, called Email Header Injection,"
+    }
+  ]
+}

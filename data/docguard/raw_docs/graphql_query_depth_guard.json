@@ -1,0 +1,73 @@
+{
+  "domain": "graphql_query_depth_guard",
+  "split": "eval_unseen",
+  "title": "GraphQL Security: Query Depth, Alias & Complexity Limiting",
+  "crawled_at": "2026-12-05T07:11:23.132305+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "graphql_query_depth_guard__doc_0",
+      "domain": "graphql_query_depth_guard",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "[GraphQL](https://graphql.org/) is an open source query language originally developed by Facebook that can be used to build APIs as an alternative to REST and SOAP. It has gained popularity since its inception in 2012 because of the native flexibility it offers to those building and calling the API. There are GraphQL servers and clients implemented in various languages. [Many companies](https://foundation.graphql.org/) use GraphQL including GitHub, Credit Karma, Intuit, and PayPal.\n\nThis Cheat Sheet provides guidance on the various areas that need to be considered when working with GraphQL:\n\n- Apply proper [input validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) checks on all incoming data.\n- Expensive queries will lead to [Denial of Service (DoS)](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html), so add checks to limit or prevent queries that are too expensive.\n- Ensure that the API has proper [access control](https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html) checks.\n- Disable insecure default configurations ( _e.g._ excessive errors, introspection, GraphiQL, etc.)."
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__doc_1",
+      "domain": "graphql_query_depth_guard",
+      "heading": "Common Attacks [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html\\#common-attacks \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "- [Injection](https://github.com/OWASP/API-Security/blob/master/editions/2019/en/0xa8-injection.md)\\- this usually includes but is not limited to:\n  - [SQL](https://owasp.org/www-community/attacks/SQL_Injection) and [NoSQL](https://www.netsparker.com/blog/web-security/what-is-nosql-injection/) injection\n  - [OS Command injection](https://owasp.org/www-community/attacks/Command_Injection)\n  - [SSRF](https://portswigger.net/web-security/ssrf) and [CRLF](https://owasp.org/www-community/vulnerabilities/CRLF_Injection) [injection](https://www.acunetix.com/websitesecurity/crlf-injection/)/ [Request](https://portswigger.net/web-security/request-smuggling) [Smuggling](https://www.pentestpartners.com/security-blog/http-request-smuggling-a-how-to/)\n- [DoS](https://owasp.org/www-community/attacks/Denial_of_Service)\u00a0( [Denial of Service](https://www.cloudflare.com/learning/ddos/glossary/denial-of-service/))\n- Abuse of broken authorization: either [improper](https://github.com/OWASP/API-Security/blob/master/editions/2019/en/0xa1-broken-object-level-authorization.md) or [excessive](https://github.com/OWASP/API-Security/blob/master/editions/2019/en/0xa3-excessive-data-exposure.md) access, including [IDOR](https://portswigger.net/web-security/access-control/idor)\n- Batching Attacks, a GraphQL-specific method of brute force attack\n- Abuse of insecure default configurations"
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__doc_2",
+      "domain": "graphql_query_depth_guard",
+      "heading": "Best Practices and Recommendations [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html\\#best-practices-and-recommend",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "For the original security analysis, see [Doyensec's GraphQL security overview](https://blog.doyensec.com/2018/05/17/graphql-security-overview.html)."
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__doc_3",
+      "domain": "graphql_query_depth_guard",
+      "heading": "Input Validation [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html\\#input-validation \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "Adding strict input validation can help prevent against injection and DoS. The main design for GraphQL is that the user supplies one or more identifiers and the backend has a number of data fetchers making HTTP, DB, or other calls using the given identifiers. This means that user input will be included in HTTP requests, DB queries, or other requests/calls which provides opportunity for injection that could lead to various injection attacks or DoS.\n\nSee the OWASP Cheat Sheets on [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) and general [injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html) for full details to best perform input validation and prevent injection."
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__doc_4",
+      "domain": "graphql_query_depth_guard",
+      "heading": "General Practices [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html\\#general-practices \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "Validate all incoming data to only allow valid values (i.e. allowlist).\n\n- Use specific GraphQL [data types](https://graphql.org/learn/schema/#type-language) such as [scalars](https://graphql.org/learn/schema/#scalar-types) or [enums](https://graphql.org/learn/schema/#enumeration-types). Write custom GraphQL [validators](https://graphql.org/learn/validation/) for more complex validations. [Custom scalars](https://itnext.io/custom-scalars-in-graphql-9c26f43133f3) may also come in handy.\n- Define [schemas for mutations input](https://graphql.org/learn/schema/#input-types).\n- [List allowed characters](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#allowlist-vs-denylist)\\- don't use a denylist\n  - The stricter the list of allowed characters the better. A lot of times a good starting point is only allowing alphanumeric, non-unicode characters because it will disallow many attacks.\n- To properly handle unicode input, use a [single internal character encoding](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#validating-free-form-unicode-text)\n- Gracefully [reject invalid input](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html), being careful not to reveal excessive information about how the API and its validation works."
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__doc_5",
+      "domain": "graphql_query_depth_guard",
+      "heading": "Injection Prevention [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html\\#injection-prevention \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "When handling input meant to be passed to another interpreter ( _e.g._ SQL/NoSQL/ORM, OS, LDAP, XML):\n\n- Always choose libraries/modules/packages offering safe APIs, such as parameterized statements.\n  - Ensure that you follow the documentation so you are properly using the tool\n  - Using ORMs and ODMs are a good option but they must be used properly to avoid flaws such as [ORM injection](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.7-Testing_for_ORM_Injection).\n- If such tools are not available, always escape/encode input data according to best practices of the target interpreter\n  - Choose a well-documented and actively maintained escaping/encoding library. Many languages and frameworks have this functionality built-in.\n\nFor more information see the below pages:\n\n- [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)\n- [NoSQL Injection Prevention](https://www.netsparker.com/blog/web-security/what-is-nosql-injection/)\n- [LDAP Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html)\n- [OS Command Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html)\n- [XML Security](https://cheatsheetseries.owasp.org/cheatsheets/XML_Security_Cheat_Sheet.html) and [XXE Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)"
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__tv_0",
+      "domain": "graphql_query_depth_guard",
+      "heading": "GraphQL Security: Introspection, Query Depth and Batching",
+      "url": "https://nhimg.org/graphql-security-guide",
+      "content": "- Count operations, not HTTP requests. Batching and aliases put many operations in one request, so rate limits and brute-force protection must run on resolver executions and query cost.\n- Bound every query before executing it. Depth, amount, breadth, batch size and cost limits are checked on the parsed document; OWASP ASVS 4.3.1 requires at least one of an allowlist, depth limit, amount limit or cost analysis. [...] - GraphQL query cost analysis is the most complete GraphQL query complexity control: OWASP advises \"enforcing a maximum allowed cost per query\", and graphql.org describes rejecting requests that exceed a maximum cost or charging the cost against a client budget.\n- Timeouts in the application, not just the proxy: OWASP warns that \"infrastructure timeouts are often inaccurate and can be bypassed more easily than application-level ones\". [...] | GraphQL field suggestions | Validation errors suggest similar field names, letting the schema be inferred with introspection off | Disable suggestions where the server allows; mask validation detail outside development | CWE-209 |\n| Deep or recursive queries | Cyclic relationships nest until the server exhausts CPU or memory | Depth limit, with a smaller limit on nested lists | CWE-770 |"
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__tv_1",
+      "domain": "graphql_query_depth_guard",
+      "heading": "Securing GraphQL APIs - A Guide to OWASP GraphQL Security Cheat Sheet",
+      "url": "https://www.aptori.com/blog/securing-graphql-apis-guide-to-owasp-graphql-security-cheat-sheet",
+      "content": "To limit the potential for DoS attacks, consider implementing depth and amount limiting to incoming queries, adding pagination, setting reasonable timeouts at the application layer, infrastructure layer, or both, performing query cost analysis and enforcing a maximum allowed cost per query, enforcing rate limiting on incoming requests per IP or user, and implementing server-side batching and caching. [...] This is a simple example and real-world applications might require more complex access control logic, but this should give you a good starting point.\n\n### Preventing Batching Attacks\n\nGraphQL supports batching requests, which allows for batching attacks, a form of brute force attack specific to GraphQL. To mitigate this attack, add object request rate limiting in code, prevent batching for sensitive objects, and limit the number of queries that can run simultaneously. [...] In this example, the depthLimit function from the graphql-depth-limit package is used as a validation rule for the Apollo Server. The argument to depthLimit is the maximum depth you want to allow for your queries. In this case, the maximum depth is set to 5.\n\nThis means the server will reject any query with a depth greater than 5. This can be useful to prevent overly complex queries that could cause performance issues for your server.\n\n### Implementing Access Control"
+    },
+    {
+      "doc_id": "graphql_query_depth_guard__tv_2",
+      "domain": "graphql_query_depth_guard",
+      "heading": "GraphQL - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
+      "content": "#### Mitigating Batching Attacks\u00b6\n\nIn order to mitigate this type of attack you should put limits on incoming requests at the code level so that they can be applied per request. There are 3 main options:\n\n Add object request rate limiting in code\n Prevent batching for sensitive objects\n Limit the number of queries that can run at one time [...] Skip to content\n\n Introduction\n Common Attacks\n Best Practices and Recommendations \n\n  + Input Validation \n\n    - General Practices\n    - Injection Prevention\n    - Process Validation\n  + DoS Prevention \n\n    - Query Limiting (Depth & Amount)\n    - Timeouts\n    - Query Cost Analysis\n    - Rate Limiting\n    - Server-side Batching and Caching\n    - System Resource Management\n  + Access Control [...] Limiting the number of operations that can be batched and run at once is another option to mitigate GraphQL batching attacks leading to DoS. This is not a silver bullet though and should be used in conjunction with other methods.\n\n### Secure Configurations\u00b6\n\nBy default, most GraphQL implementations have some insecure default configurations which should be changed:"
+    }
+  ]
+}

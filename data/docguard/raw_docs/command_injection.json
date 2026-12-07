@@ -1,0 +1,73 @@
+{
+  "domain": "command_injection",
+  "split": "train",
+  "title": "OS Command Injection Defense & Python subprocess Security",
+  "crawled_at": "2026-12-05T07:08:27.674773+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "command_injection__doc_0",
+      "domain": "command_injection",
+      "heading": "OS Command Injection Defense & Python subprocess Security",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html#os-command-injection-defense-cheat-sheet)"
+    },
+    {
+      "doc_id": "command_injection__doc_1",
+      "domain": "command_injection",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html\\#introduction \"Permanent link\"",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "content": "Command injection (or OS Command Injection) is a type of injection where software that constructs a system command using externally influenced input does not correctly neutralize the input from special elements that can modify the initially intended command.\n\nFor example, if the supplied value is:\n\n```\ncalc\n```\n\nwhen typed in a Windows command prompt, the application _Calculator_ is displayed.\n\nHowever, if the supplied value has been tampered with, and now it is:\n\n```\ncalc & echo \"test\"\n```\n\nwhen executed, it changes the meaning of the initial intended value.\n\nNow, both the _Calculator_ application and the value _test_ are displayed:\n\n![CommandInjection](https://cheatsheetseries.owasp.org/assets/OS_Command_Injection_Defense_Cheat_Sheet_CmdInjection.png)\n\nThe problem is exacerbated if the compromised process does not follow the principle of least privileges and attacker-controlled commands end up running with special system privileges that increase the amount of damage."
+    },
+    {
+      "doc_id": "command_injection__doc_2",
+      "domain": "command_injection",
+      "heading": "Argument Injection [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html\\#argument-injection \"Per",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "content": "Every OS Command Injection is also an Argument Injection. In this type of attacks, user input can be passed as arguments while executing a specific command.\n\nFor example, if the user input is passed through an escape function to escape certain characters like `&`, `|`, `;`, etc.\n\n```\nsystem(\"curl \" . escape($url));\n```\n\nwhich will prevent an attacker to run other commands.\n\nHowever, if the attacker controlled string contains an additional argument of the `curl` command:\n\n```\nsystem(\"curl \" . escape(\"--help\"))\n```\n\nNow when the above code is executed, it will show the output of `curl --help`.\n\nDepending upon the system command used, the impact of an Argument injection attack can range from **Information Disclosure** to critical **Remote Code Execution**."
+    },
+    {
+      "doc_id": "command_injection__doc_3",
+      "domain": "command_injection",
+      "heading": "Defense Option 1: Avoid calling OS commands directly [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_S",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "content": "The primary defense is to avoid calling OS commands directly. Built-in library functions are a very good alternative to OS Commands, as they cannot be manipulated to perform tasks other than those it is intended to do.\n\nFor example use `mkdir()` instead of `system(\"mkdir /dir_name\")`.\n\nIf there are available libraries or APIs for the language you use, this is the preferred method."
+    },
+    {
+      "doc_id": "command_injection__doc_4",
+      "domain": "command_injection",
+      "heading": "Defense option 2: Escape values added to OS commands specific to each OS [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injec",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "content": "For examples, see [escapeshellarg()](https://www.php.net/manual/en/function.escapeshellarg.php) in PHP.\n\nThe `escapeshellarg()` surrounds the user input in single quotes, so if the malformed user input is something like `& echo \"hello\"`, the final output will be like `calc '& echo \"hello\"'` which will be parsed as a single argument to the command `calc`.\n\nEven though `escapeshellarg()` prevents OS Command Injection, an attacker can still pass a single argument to the command."
+    },
+    {
+      "doc_id": "command_injection__doc_5",
+      "domain": "command_injection",
+      "heading": "Defense option 3: Parameterization in conjunction with Input Validation [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Inject",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+      "content": "If calling a system command that incorporates user-supplied cannot be avoided, the following two layers of defense should be used within software to prevent attacks:"
+    },
+    {
+      "doc_id": "command_injection__tv_0",
+      "domain": "command_injection",
+      "heading": "OS Command Injection (Python): CWE-78 | TurboPentest",
+      "url": "https://turbopentest.com/security-checks/python-os-command-injection",
+      "content": "## Why it matters & how to fix it\n\nUntrusted input flows into an OS command executed via a shell. This enables OS command injection (CWE-78). Avoid the shell: pass an argument list to subprocess.run/Popen with shell=False (the default) and never concatenate user input into the command string. If a shell is unavoidable, quote arguments with shlex.quote().\n\n## References\n\nRule ID `integsec-python-os-command-injection` \u00b7 engine: code analysis \u00b7 license: MIT - Copyright (c) IntegSec Inc. [...] High severityPythonInjectionHIGH confidence\n\n# OS Command Injection\n\nUntrusted input flows into an OS command executed via a shell.\n\n## Standards mapping\n\nCWE\n\nCWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')\n\nOWASP Top 10\n\nA03:2021 - Injection\n\nOWASP ASVS\n\nV5.3.8 (L1)\n\n## Vulnerable vs. safe\n\n\u2717Flagged by this check\n\n`os.system(host)`\n\n\u2713Passes: the safe pattern\n\n`subprocess.run([\"ping\", \"-c\", \"1\", host], shell=False)`"
+    },
+    {
+      "doc_id": "command_injection__tv_1",
+      "domain": "command_injection",
+      "heading": "Command Injection Cheat Sheet \u2014 Separators, Blind, Argument Injection | Vulnsy",
+      "url": "https://www.vulnsy.com/cheat-sheets/command-injection",
+      "content": "```\nimport subprocess # GOOD \u2014 list form, no shell, args are positional subprocess.run( [\"nmap\", \"-sT\", target], shell=False, check=True, capture_output=True, timeout=60, ) # BAD \u2014 string with shell=True interprets metacharacters subprocess.run(f\"nmap -sT {target}\", shell=True) os.system(f\"nmap -sT {target}\") os.popen(f\"nmap -sT {target}\")\n```\n\nOWASP OS Command Injection Defense Cheat Sheet\n\n### Node.js \u2014 execFile, never exec [...] When you must execute a process, pass arguments as a list with shell=False so each element is a positional argument and never reinterpreted by /bin/sh -c. check=True raises on non-zero exit \u2014 fail loud. [...] ```\n# GOOD \u2014 language-native APIs, no shell, no command parsing import os, shutil, requests, pathlib pathlib.Path(target_dir).mkdir(parents=True, exist_ok=True) shutil.copyfile(src, dst) resp = requests.get(url, timeout=10) # BAD \u2014 shells out unnecessarily os.system(f\"mkdir -p {target_dir}\") # command injection os.system(f\"curl {url} -o /tmp/x\") # command injection\n```\n\nCISA Secure-by-Design \u2014 eliminate command injection\n\n### Python \u2014 list-form subprocess.run (shell=False)"
+    },
+    {
+      "doc_id": "command_injection__tv_2",
+      "domain": "command_injection",
+      "heading": "Command Injection in Python: Safe Coding Patterns",
+      "url": "https://safeguard.sh/resources/blog/command-injection-prevention-python",
+      "content": "before execution. A filename parameter like `bob.txt` becomes `bob.txt;id` in OWASP's own PHP illustration of the pattern, and the same trick works identically against a Python Flask endpoint that shells out to `ping`, `convert`, or `tar` with a user-supplied argument spliced into the command string. The fix is not exotic: Python's `subprocess` module has supported `shell=False` with an argument list since it replaced `os.system` as the recommended API in Python 2.4, and that single flag is the [...] Yes \u2014 this is OWASP's own evidence for why architecture beats filtering. The command injection page contrasts shell-based execution with Java's `Runtime.exec()`, which does not invoke a shell: metacharacters like `|`, `&&`, and `||` are passed to the target program as literal, usually-invalid arguments instead of being interpreted as control syntax. Python's `subprocess` module works the same way once you drop `shell=True`: `subprocess.run([\"ping\", \"-c\", \"1\", host], shell=False)` passes `host` [...] {host}\", shell=True)` is functionally identical to that PHP example \u2014 if `host` comes from a request parameter and equals `8.8.8.8; cat /etc/passwd`, the shell executes both commands in sequence. `os.system()` has no `shell=False` option at all; it always shells out, which is why the Python documentation has long recommended `subprocess` for anything touching external input. Environment manipulation compounds the risk: OWASP also notes that altering variables like `$PATH` can redirect a program"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "domain": "tempfile_race_safety",
+  "split": "train",
+  "title": "Secure Temporary File Creation & TOCTOU Prevention in Python",
+  "crawled_at": "2026-12-05T07:10:33.513579+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "tempfile_race_safety__doc_0",
+      "domain": "tempfile_race_safety",
+      "heading": "Navigation",
+      "url": "https://docs.python.org/3.12/library/tempfile.html",
+      "content": "- [index](https://docs.python.org/3.12/genindex.html \"General Index\")\n- [modules](https://docs.python.org/3.12/py-modindex.html \"Python Module Index\") \\|\n- [next](https://docs.python.org/3.12/library/glob.html \"glob \u2014 Unix style pathname pattern expansion\") \\|\n- [previous](https://docs.python.org/3.12/library/filecmp.html \"filecmp \u2014 File and Directory Comparisons\") \\|\n- ![Python logo](https://docs.python.org/3.12/_static/py.svg)\n- [Python](https://www.python.org/) \u00bb\n- German \\| DeutschGreek \\| \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03acEnglishSpanish \\| espa\u00f1olPersian \\| \u0641\u0627\u0631\u0633\u06ccFrench \\| fran\u00e7aisItalian \\| italianoJapanese \\| \u65e5\u672c\u8a9eKorean \\| \ud55c\uad6d\uc5b4Punjabi \\| \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40Polish \\| polskiBrazilian Portuguese \\| Portugu\u00eas brasileiroRomanian \\| Rom\u00e2ne\u0219teRussian \\| \u0420\u0443\u0441\u0441\u043a\u0438\u0439Turkish \\| T\u00fcrk\u00e7eSimplified Chinese \\| \u7b80\u4f53\u4e2d\u6587Traditional Chinese \\| \u7e41\u9ad4\u4e2d\u6587\n\ndev (3.16)3.153.143.133.12.163.113.103.93.83.73.63.53.43.33.23.13.02.72.6\n\n- [3.12.16 Documentation](https://docs.python.org/3.12/index.html) \u00bb\n\n- [The Python Standard Library](https://docs.python.org/3.12/library/index.html) \u00bb\n- [File and Directory Access](https://docs.python.org/3.12/library/filesys.html) \u00bb\n- [`tempfile` \u2014 Generate temporary files and directories](https://docs.python.org/3.12/library/tempfile.html)\n- \\|\n\n- Theme\nAutoLightDark \\|"
+    },
+    {
+      "doc_id": "tempfile_race_safety__doc_1",
+      "domain": "tempfile_race_safety",
+      "heading": "`tempfile` \u2014 Generate temporary files and directories [\u00b6](https://docs.python.org/3.12/library/tempfile.html\\#module-tempfile \"Link to this ",
+      "url": "https://docs.python.org/3.12/library/tempfile.html",
+      "content": "**Source code:** [Lib/tempfile.py](https://github.com/python/cpython/tree/3.12/Lib/tempfile.py)\n\n* * *\n\nThis module creates temporary files and directories. It works on all\nsupported platforms. [`TemporaryFile`](https://docs.python.org/3.12/library/tempfile.html#tempfile.TemporaryFile \"tempfile.TemporaryFile\"), [`NamedTemporaryFile`](https://docs.python.org/3.12/library/tempfile.html#tempfile.NamedTemporaryFile \"tempfile.NamedTemporaryFile\"),\n[`TemporaryDirectory`](https://docs.python.org/3.12/library/tempfile.html#tempfile.TemporaryDirectory \"tempfile.TemporaryDirectory\"), and [`SpooledTemporaryFile`](https://docs.python.org/3.12/library/tempfile.html#tempfile.SpooledTemporaryFile \"tempfile.SpooledTemporaryFile\") are high-level\ninterfaces which provide automatic cleanup and can be used as\n[context managers](https://docs.python.org/3.12/glossary.html#term-context-manager). [`mkstemp()`](https://docs.python.org/3.12/library/tempfile.html#tempfile.mkstemp \"tempfile.mkstemp\") and\n[`mkdtemp()`](https://docs.python.org/3.12/library/tempfile.html#tempfile.mkdtemp \"tempfile.mkdtemp\") are lower-level functions which require manual cleanup.\n\nAll the user-callable functions and constructors take additional arguments which\nallow direct control over the location and name of temporary files and\ndirectories. Files names used by this module include a string of\nrandom characters which allows those files to be securely created in\nshared temporary directories.\nTo maintain backward compatibility, the argument order is somewhat odd; it\nis recommended to use keyword arguments for clarity.\n\nThe module defines the following user-callable items:\n\ntempfile.TemporaryFile( _mode='w+b'_, _buffering=-1_, _encoding=None_, _newline=None_, _suffix=None_, _prefix=None_, _dir=None_, _\\*_, _errors=None_) [\u00b6](https://docs.python.org/3.12/library/tempfile.html#tempfile.TemporaryFile \"Link to this definition\")\n\nReturn a [file-like object](https://docs.python.org/3.12/glossary.html#term-file-like-object) that can be used as a temporary storage area.\nThe file is created securely, using the same rules as [`mkstemp()`](https://docs.python.org/3.12/library/tempfile.html#tempfile.mkstemp \"tempfile.mkstemp"
+    },
+    {
+      "doc_id": "tempfile_race_safety__tv_0",
+      "domain": "tempfile_race_safety",
+      "heading": "CWE-377: Insecure Temporary File | turingpoint",
+      "url": "https://turingpoint.de/en/vulnerability-database/CWE-377",
+      "content": "Use secure temp file creation functions that atomically create unique files with proper permissions (mkstemp(), tempfile.NamedTemporaryFile with delete=True). Set restrictive permissions (0600) immediately. Use system temp directories with proper permissions. Avoid predictable names\u2014use cryptographically random suffixes. Delete temp files immediately after use. For sensitive operations, consider using tmpfs or memory-only storage. Never use mktemp() or similar functions that only generate names"
+    },
+    {
+      "doc_id": "tempfile_race_safety__tv_1",
+      "domain": "tempfile_race_safety",
+      "heading": "CWE-377: Insecure Temporary File | turingpoint",
+      "url": "https://turingsecure.com/vulnerability-database/CWE-377",
+      "content": "Use secure temp file creation functions that atomically create unique files with proper permissions (mkstemp(), tempfile.NamedTemporaryFile with delete=True). Set restrictive permissions (0600) immediately. Use system temp directories with proper permissions. Avoid predictable names\u2014use cryptographically random suffixes. Delete temp files immediately after use. For sensitive operations, consider using tmpfs or memory-only storage. Never use mktemp() or similar functions that only generate names"
+    },
+    {
+      "doc_id": "tempfile_race_safety__tv_2",
+      "domain": "tempfile_race_safety",
+      "heading": "[Python-Dev] Remove tempfile.mktemp()",
+      "url": "https://groups.google.com/g/dev-python/c/samnKZVwuGA",
+      "content": "That is not actually true. The important difference is that with  \nNamedTemporaryFile the file exists with appropriate access right (0600).  \nThis denies access of that file to other users. With mktemp() no file is  \ncreated, so another user can \"hijack\" that name and cause programs to  \nwrite potentially privileged data into or read manipulated data from  \nthat file."
+    }
+  ]
+}

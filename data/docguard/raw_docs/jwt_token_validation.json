@@ -1,0 +1,73 @@
+{
+  "domain": "jwt_token_validation",
+  "split": "eval_unseen",
+  "title": "JSON Web Token (JWT) Security & Strict Claim Validation",
+  "crawled_at": "2026-12-05T07:10:57.448655+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "jwt_token_validation__doc_0",
+      "domain": "jwt_token_validation",
+      "heading": "JSON Web Token (JWT) Security & Strict Claim Validation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#json-web-token-cheat-sheet)"
+    },
+    {
+      "doc_id": "jwt_token_validation__doc_1",
+      "domain": "jwt_token_validation",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+      "content": "This cheat sheet provides tips to prevent common security issues when using JSON Web Tokens (JWT).\n\n[**JSON Web Tokens**](https://datatracker.ietf.org/doc/html/rfc7519) (JWT) are security tokens for carrying information ( **claims**), often about a user, an application, etc. ( **subject**). JWTs can provide authenticity of the claims ( **signed JWT**) and/or confidentiality of the claims ( **encrypted JWT**). In addition, JWT defines [standard claims](https://www.iana.org/assignments/jwt/jwt.xhtml).\n\nJWTs are used in a wide range of applications such as:\n\n- In [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) is a JWT used to represent the identity and attributes of the connected user.\n- In [OAuth 2](https://datatracker.ietf.org/doc/html/rfc6749), the access token used to obtain access to a protected resource [can be a JWT](https://datatracker.ietf.org/doc/html/rfc9068).\n- A JWT is often suggested for \u201cstateless\u201d user sessions. However, this usage is [frowned upon](http://cryto.net/~joepie91/blog/2016/06/13/stop-using-jwt-for-sessions/).\n- A [DPoP Proof JWT](https://datatracker.ietf.org/doc/html/rfc9449#name-dpop-proof-jwts) can be used to prove possession of a private key.\n- In [SPIFFE](https://spiffe.io/), a [JWT-SVID](https://github.com/spiffe/spiffe/blob/main/standards/JWT-SVID.md) can be used to authenticate a workload.\n\nIn its most common form (signed JWT), this information is protected by the generating application ( **issuer**) using a signature to ensure it has not been tampered with. This signature prevents attackers, such as a malicious client or user, from forging a token or modifying the claims in an existing token, for example changing the user role from a simple user to an admin or altering the client's login. The JWT can be seen as a protected identity card or certificate about a user, an application, etc. An application ( **presenter**) presents the token to a consuming application ( **audience**) which can verify the token's authenticity and validity and take decisions or actions based on these claims.\n\nJWT can also provide confidentiality of th"
+    },
+    {
+      "doc_id": "jwt_token_validation__doc_2",
+      "domain": "jwt_token_validation",
+      "heading": "Token Structure [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html\\#token-structure \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+      "content": "Signed JWTs have the following structure:\n\n```\n{base64url(json(header))}.{base64url(json(claims))}.{base64url(signature)}\n```\n\nThe following elements are present in signed JWTs:\n\n- **Protected Header:** the JWT header contains some information about the token such as the type of token (IANA media type) and the cryptographic algorithms used to protect the token.\n- **Claims:** the content JWT is a list of claims (usually about the subject). See the [JWT IANA Registry](https://www.iana.org/assignments/jwt/jwt.xhtml) for a list of standard claims.\n- **Signature:** a signature in JWT is either a public-key digital signature (using a public/private key pair) or a MAC (using a shared secret). The signature protects both the protected headers and the claims."
+    },
+    {
+      "doc_id": "jwt_token_validation__doc_3",
+      "domain": "jwt_token_validation",
+      "heading": "Example [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html\\#example \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+      "content": "For example, the following example ( [taken from JWT.IO](https://jwt.io/#token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30)):\n\n```\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30\n```\n\nThe first part ( [**protected header**](https://datatracker.ietf.org/doc/html/rfc7515#section-4)) can be decoded into:\n\n```\n{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\"\n}\n```\n\nThe second part ( [**claims**](https://datatracker.ietf.org/doc/html/rfc7519#section-4)) can be decoded into:\n\n```\n{\n  \"sub\": \"1234567890\",\n  \"name\": \"John Doe\",\n  \"admin\": true,\n  \"iat\": 1516239022\n}\n```\n\nThe last part ( **signature**) guarantees the authenticity of both the header and the claims, either using a public/private key pair (digital signature) or a shared secret (MAC), depending on the `alg` header value. For our example, it is computed as:\n\n```\nbase64url(\n    HMACSHA256(\n        \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\"\n        + \".\"\n        + \"eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0\",\n        key\n    )\n)\n```"
+    },
+    {
+      "doc_id": "jwt_token_validation__doc_4",
+      "domain": "jwt_token_validation",
+      "heading": "Not using JWTs [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html\\#not-using-jwts \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+      "content": "Before using JWTs to solve your problems, you should consider if they are really necessary for your use case.\n\nJWTs are often suggested for \u201cstateless\u201d user sessions. However, if you use JWTs for user sessions, you will need a solution for managing session invalidation. This can be achieved using a deny list of revoked sessions/tokens. If your application implements such a deny list, user sessions won't be completely stateless anymore which might defeat the benefits of stateless sessions. You might want to consider using a plain session system and follow the advices from the dedicated [session management cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)."
+    },
+    {
+      "doc_id": "jwt_token_validation__doc_5",
+      "domain": "jwt_token_validation",
+      "heading": "Public-key Signatures vs. MAC [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html\\#public-key-signatures-vs-m",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+      "content": "A signed JWT can be authenticated using either a digital signature or a MAC:\n\n- **When using a digital signature,** the issuer of the token uses its private key to generate a signature. The audience of the token can use the associated public key to verify the authenticity of the token. Whereas the private key must only be known by the issuer, the public key can be public.\n- **When using a MAC,** a shared secret is shared between the issuer and the audience. The _same_ shared secret is used by the issuer to generate the token and by the audience to verify the authenticity of the token.\n\nThe two approaches differ on how credentials are managed.\n\nWhen using a digital signature:\n\n- The issuer can reuse the same public key for many different audiences.\n- The audience of the token only need public information to validate the token authenticity which removes the risk of secret leakage by the audience.\n- Because the public key does not need to be secret, it can easily be distributed (eg. by publishing it at a public HTTPS URI).\n- This makes key rotation simpler as well.\n- Plan for [signature algorithm changes](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#public-key-signatures) across issuers and verifiers.\n\nWhen using a MAC:\n\n- A different secret must be used for each (issuer, audience) pair. If, for example, the same secret is reused for difference audiences, one audience can forge a token (impersonating the issuer).\n- Secret keys must obviously not be published at a public HTTPS URI. Some solution for secret distribution and rotation must be found.\n- MAC are much faster than digital signatures (but this is usually negligible in practice).\n\nUsing a MAC may be interesting in the following cases:\n\n- The issuer of the token is the sole audience of the token. Even in this case, it might be easier to use digital signature for secret rotation/distribution.\n- The issuer of the token is the audience. In this case, there is no problem of secret rotation/distribution."
+    },
+    {
+      "doc_id": "jwt_token_validation__tv_0",
+      "domain": "jwt_token_validation",
+      "heading": "JWT Attacks | Venedy",
+      "url": "https://venedy.io/en/knowledge/jwt-attacks.html",
+      "content": "- Explicitly enforce the expected algorithm during validation, so that tokens with an unexpected algorithm, such as alg=none or HS256 instead of RS256, are rejected (OWASP, PortSwigger).\n- Choose a strong, unique HMAC secret: at least 64 characters from a secure random source; alternatively use RSA instead of HMAC (OWASP).\n- Set an expiry date (exp) for every issued token (PortSwigger)."
+    },
+    {
+      "doc_id": "jwt_token_validation__tv_1",
+      "domain": "jwt_token_validation",
+      "heading": "JSON Web Token - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
+      "content": "Some JWT libraries, used to accept unsecured JWTs by default (`\"alg\":\"none\"`). In this case, an attacker would be able to forge their own JWTs: depending on the application, they might be able to impersonate arbitrary users, obtains arbitrary authorizations, etc.\n\nThis issue should now be fixed in JWT libraries.\n\nMitigation:\n\n- Make sure that `\"alg\":\"none\"` is not accepted by your JWT parser. It should be disabled by default by recent implementations.\n\n### Key type confusion\u00b6 [...] | Parameter | Semantic | Security impact |\n---\n| `exp` | Expiration | Token validity |\n| `nbf` | Not valid before | Token validity |\n| `status` | Reference to token status list | Token revocation, risk of SSRF |\n| `iss` | Issuer | Scoping of claims (eg. `iss`), risk of untrusted issuer, risk of SSRF |\n| `aud` | Audience | Protection against audience confusion |\n| `sub`, `sub_id` | Subject identifier | Subject/user identification, risk of cross-issuer user impersonation | [...] Some JWT implementations would accept to use a public key intended for public-key digital signature as if it was a secret key used for MAC verification. In this context, an attacker could forge a MAC-based JWT by using the public key of the real issuer as if it was a secret key.\n\nThis threat is also called \u201ckey confusion\u201d or \u201calgorithm confusion\u201d.\n\nExample of legitimate token issuance:\n\n`token = jwt.encode(claims, private_key_bytes, algorithm=\"ES256\")`"
+    },
+    {
+      "doc_id": "jwt_token_validation__tv_2",
+      "domain": "jwt_token_validation",
+      "heading": "JSON Web Token - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#threats-on-jwts",
+      "content": "Some JWT libraries, used to accept unsecured JWTs by default (`\"alg\":\"none\"`). In this case, an attacker would be able to forge their own JWTs: depending on the application, they might be able to impersonate arbitrary users, obtains arbitrary authorizations, etc.\n\nThis issue should now be fixed in JWT libraries.\n\nMitigation:\n\n- Make sure that `\"alg\":\"none\"` is not accepted by your JWT parser. It should be disabled by default by recent implementations.\n\n### Key type confusion\u00b6 [...] | Parameter | Semantic | Security impact |\n---\n| `exp` | Expiration | Token validity |\n| `nbf` | Not valid before | Token validity |\n| `status` | Reference to token status list | Token revocation, risk of SSRF |\n| `iss` | Issuer | Scoping of claims (eg. `iss`), risk of untrusted issuer, risk of SSRF |\n| `aud` | Audience | Protection against audience confusion |\n| `sub`, `sub_id` | Subject identifier | Subject/user identification, risk of cross-issuer user impersonation | [...] Some JWT implementations would accept to use a public key intended for public-key digital signature as if it was a secret key used for MAC verification. In this context, an attacker could forge a MAC-based JWT by using the public key of the real issuer as if it was a secret key.\n\nThis threat is also called \u201ckey confusion\u201d or \u201calgorithm confusion\u201d.\n\nExample of legitimate token issuance:\n\n`token = jwt.encode(claims, private_key_bytes, algorithm=\"ES256\")`"
+    }
+  ]
+}

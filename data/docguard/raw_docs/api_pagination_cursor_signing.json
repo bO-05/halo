@@ -1,0 +1,73 @@
+{
+  "domain": "api_pagination_cursor_signing",
+  "split": "eval_unseen",
+  "title": "Signed Opaque API Pagination Cursors & Tamper Prevention",
+  "crawled_at": "2026-12-05T07:12:02.849243+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "api_pagination_cursor_signing__doc_0",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Signed Opaque API Pagination Cursors & Tamper Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html#query-parameterization-cheat-sheet)"
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__doc_1",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "content": "[SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection) is one of the most dangerous web vulnerabilities. As of the [OWASP Top 10:2025](https://owasp.org/Top10/2025/A05_2025-Injection/), it is categorized under A05:2025-Injection.\n\nIt represents a serious threat because SQL Injection allows evil attacker code to change the structure of a web application's SQL statement in a way that can steal data, modify data, or potentially facilitate command injection to the underlying OS.\n\nSee also the [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)."
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__doc_2",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Parameterized Query Examples [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html\\#parameterized-query",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "content": "SQL Injection is best prevented through the use of [_parameterized queries_](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html). The following chart demonstrates, with real-world code samples, how to build parameterized queries in most of the common web languages. The purpose of these code samples is to demonstrate to the web developer how to avoid SQL Injection when building database queries within a web application.\n\nPlease note, many client side frameworks and libraries offer client side query parameterization. These libraries often just build queries with string concatenation before sending raw queries to a server. Please ensure that query parameterization is done server-side!"
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__doc_3",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Using Java built-in feature [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html\\#using-java-built-in-",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "content": "```\nString custname = request.getParameter(\"customerName\");\nString query = \"SELECT account_balance FROM user_data WHERE user_name = ? \";\nPreparedStatement pstmt = connection.prepareStatement( query );\npstmt.setString( 1, custname);\nResultSet results = pstmt.executeQuery( );\n```"
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__doc_4",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Using Java with JPA/Hibernate [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html\\#using-java-with-jp",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "content": "```\n// HQL\n@Entity // declare as entity;\n@NamedQuery(\n name=\"findByDescription\",\n query=\"FROM Inventory i WHERE i.productDescription = :productDescription\"\n)\npublic class Inventory implements Serializable {\n @Id\n private long id;\n private String productDescription;\n}\n\n// Use case\n// This should REALLY be validated too\nString userSuppliedParameter = request.getParameter(\"Product-Description\");\n// Perform input validation to detect attacks\nList<Inventory> list =\n session.getNamedQuery(\"findByDescription\")\n .setParameter(\"productDescription\", userSuppliedParameter).list();\n\n// Criteria API\n// This should REALLY be validated too\nString userSuppliedParameter = request.getParameter(\"Product-Description\");\n// Perform input validation to detect attacks\nInventory inv = (Inventory) session.createCriteria(Inventory.class).add\n(Restrictions.eq(\"productDescription\", userSuppliedParameter)).uniqueResult();\n```"
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__doc_5",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Using .NET built-in feature [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html\\#using-net-built-in-f",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "content": "```\nString query = \"SELECT account_balance FROM user_data WHERE user_name = ?\";\ntry {\n   OleDbCommand command = new OleDbCommand(query, connection);\n   command.Parameters.Add(new OleDbParameter(\"customerName\", CustomerName.Text));\n   OleDbDataReader reader = command.ExecuteReader();\n   // \u2026\n} catch (OleDbException se) {\n   // error handling\n}\n```"
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__tv_0",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Cursor Pagination API: Opaque, Signed Cursors",
+      "url": "https://sixteenpillars.com/cursor-pagination-for-a-public-api-opaque-cursors-stable-ordering-and-hasne",
+      "content": "An opaque cursor is one the client cannot read or forge. That matters for two reasons. First, it stops consumers hard-coding against your internal keys, so you keep the freedom to change the ordering later. Second, the cursor is untrusted input that flows straight into a WHERE clause; if a caller can hand-craft one, they can probe your data. Base64url-encode the payload so it is opaque to a casual reader, and sign it with an HMAC so tampering is detectable. Signing is cheap and it means [...] SECRET).update(body).digest('base64url'); return `${body}.${sig}`; } // Verify the signature in constant time, then decode. Throws on tampering. export function decodeCursor(token) { const [body, sig] = String(token).split('.'); if (!body || !sig) throw Object.assign(new Error('malformed cursor'), { status: 400 }); const expected = createHmac('sha256', SECRET).update(body).digest(); const given = Buffer.from(sig, 'base64url'); if (expected.length !== given.length || !timingSafeEqual(expected, [...] ``// cursor.js \u2014 opaque, signed cursors for keyset pagination (Node 22) import { createHmac, timingSafeEqual } from 'node:crypto'; const SECRET = process.env.CURSOR_SECRET; // 32+ random bytes from your secrets store if (!SECRET) throw new Error('CURSOR_SECRET is not set'); // Sign a payload and return a base64url token: . export function encodeCursor(payload) { const body = Buffer.from(JSON.stringify(payload)).toString('base64url'); const sig = createHmac('sha256',"
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__tv_1",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "How Do I Implement Cursor-based Pagination? | Prismatic",
+      "url": "https://prismatic.io/blog/how-do-i-implement-cursor-based-pagination",
+      "content": "- Keep tokens opaque without implying secrecy. Base64url-encoded JSON is easy to decode. Use it only for non-sensitive state; use a random server-side token if contents must remain hidden. Sign or authenticate tokens to detect tampering, encrypt sensitive contents, and never treat a cursor as authorization.\n- Bind tokens to query parameters. Reject a cursor reused with different filters or sort order, for example by storing or verifying a canonicalized filter fingerprint."
+    },
+    {
+      "doc_id": "api_pagination_cursor_signing__tv_2",
+      "domain": "api_pagination_cursor_signing",
+      "heading": "Pagination Patterns with Cursor-Based Connections | Cursa",
+      "url": "https://cursa.app/en/page/pagination-patterns-with-cursor-based-connections",
+      "content": "Do not leak internal identifiers unintentionally: Even though base64 is not encryption, it can expose raw IDs or timestamps if clients decode it. If that is sensitive, sign and/or encrypt the cursor. A common approach is to base64-encode JSON and add an HMAC signature, or use an authenticated encryption scheme. The goal is to prevent tampering and reduce information leakage."
+    }
+  ]
+}

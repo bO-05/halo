@@ -1,0 +1,73 @@
+{
+  "domain": "xss_html_encoding",
+  "split": "train",
+  "title": "Cross-Site Scripting Prevention & Context-Aware HTML Encoding",
+  "crawled_at": "2026-12-05T07:08:51.440820+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "xss_html_encoding__doc_0",
+      "domain": "xss_html_encoding",
+      "heading": "Cross-Site Scripting Prevention & Context-Aware HTML Encoding",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#cross-site-scripting-prevention-cheat-sheet)"
+    },
+    {
+      "doc_id": "xss_html_encoding__doc_1",
+      "domain": "xss_html_encoding",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html\\#introduction \"Permanent li",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "content": "This cheat sheet helps developers prevent XSS vulnerabilities.\n\nCross-Site Scripting (XSS) is a misnomer. Originally this term was derived from early versions of the attack that were primarily focused on stealing data cross-site. Since then, the term has widened to include injection of basically any content. XSS attacks are serious and can lead to account impersonation, observing user behavior, loading external content, stealing sensitive data, and more.\n\n**This cheatsheet contains techniques to prevent or limit the impact of XSS. Since no single technique will solve XSS, using the right combination of defensive techniques will be necessary to prevent XSS.**"
+    },
+    {
+      "doc_id": "xss_html_encoding__doc_2",
+      "domain": "xss_html_encoding",
+      "heading": "Framework Security [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html\\#framework-security \"",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "content": "Fortunately, applications built with modern web frameworks have fewer XSS bugs, because these frameworks steer developers towards good security practices and help mitigate XSS by using templating, auto-escaping, and more. However, developers need to know that problems can occur if frameworks are used insecurely, such as:\n\n- _escape hatches_ that frameworks use to directly manipulate the DOM\n- React\u2019s `dangerouslySetInnerHTML` without sanitizing the HTML\n- Unvalidated URL values: [React 19 blocks `javascript:` URLs in `src` and `href`](https://react.dev/blog/2024/04/25/react-19-upgrade-guide#other-breaking-changes), but this does not replace application-specific [URL validation](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#xss-prevention-rules-summary)\n- Angular\u2019s `bypassSecurityTrustAs*` functions\n- Lit's `unsafeHTML` function\n- Polymer's `inner-h-t-m-l` attribute and `htmlLiteral` function\n- Template injection\n- Out of date framework plugins or components\n- and more\n\nWhen you use a modern web framework, you need to know how your framework prevents XSS and where it has gaps. There will be times where you need to do something outside the protection provided by your framework, which means that Output Encoding and HTML Sanitization can be critical. OWASP will be producing framework specific cheatsheets for React, Vue, and Angular."
+    },
+    {
+      "doc_id": "xss_html_encoding__doc_3",
+      "domain": "xss_html_encoding",
+      "heading": "XSS Defense Philosophy [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html\\#xss-defense-phil",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "content": "XSS happens when an application puts untrusted data into a page in a way that lets the browser treat it as code. For example, a user's comment that should appear as plain text instead runs as JavaScript or adds HTML the attacker controls. Untrusted data is anything your application did not create itself, such as form input, URL parameters, data stored by users, and responses from other services.\n\nTo prevent XSS, every place where untrusted data is added to the page needs protection. Coverage is what matters: an application that protects 99 places and misses one is still vulnerable. Many frameworks escape every value they render by default, whether it is trusted or not. We recommend this approach, because it does not depend on deciding correctly which data is untrusted.\n\nThe appropriate protection depends on how the data is used. Prefer safe APIs that treat data as text. When inserting data into a context that interprets syntax, use the appropriate context-specific output encoding. When an application needs to accept user-authored HTML, use a maintained HTML sanitizer. Input validation can enforce expected formats, but it does not replace these protections. Framework security features help prevent XSS, but unsafe APIs and framework bypasses can reintroduce vulnerabilities."
+    },
+    {
+      "doc_id": "xss_html_encoding__doc_4",
+      "domain": "xss_html_encoding",
+      "heading": "Output Encoding [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html\\#output-encoding \"Perman",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "content": "When you need to safely display data exactly as a user types it in, output encoding is recommended. Variables should not be interpreted as code instead of text. This section covers each form of output encoding, where to use it, and when you should not use dynamic variables at all.\n\nFirst, when you wish to display data as the user typed it in, start with your framework\u2019s default output encoding protection. Automatic encoding and escaping functions are built into most frameworks.\n\nIf you\u2019re not using a framework or need to cover gaps in the framework then you should use an output encoding library. Each variable used in the user interface should be passed through an output encoding function. A list of output encoding libraries is included in the appendix.\n\nThere are many different output encoding methods because browsers parse HTML, JS, URLs, and CSS differently. Using the wrong encoding method may introduce weaknesses or harm the functionality of your application."
+    },
+    {
+      "doc_id": "xss_html_encoding__doc_5",
+      "domain": "xss_html_encoding",
+      "heading": "Output Encoding for \u201cHTML Contexts\u201d [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html\\#out",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "content": "\u201cHTML Context\u201d refers to inserting a variable between two basic HTML tags like a `<div>` or `<b>`. For example:\n\n```\n<div> $varUnsafe </div>\n```\n\nAn attacker could modify data that is rendered as `$varUnsafe`. This could lead to an attack being added to a webpage. For example:\n\n```\n<div> <script>alert`1`</script> </div> // Example Attack\n```\n\nIn order to add a variable to a HTML context safely to a web template, use HTML entity encoding for that variable.\n\nHere are some examples of encoded values for specific characters:\n\nWhen displaying text with JavaScript, assign it to the [`textContent` property](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) of an ordinary element such as a `<div>`. This creates a text node without parsing HTML; it does not HTML-encode the value. Pass the original text without pre-encoding it. Do not use it for untrusted script or style content; [`HTMLScriptElement.textContent`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLScriptElement/textContent) sets executable code.\n\n```\n&    &amp;\n<    &lt;\n>    &gt;\n\"    &quot;\n'    &#x27;\n```"
+    },
+    {
+      "doc_id": "xss_html_encoding__tv_0",
+      "domain": "xss_html_encoding",
+      "heading": "XSS Prevention Cheat Sheet: 7 OWASP Rules + Free Encoder",
+      "url": "https://lochbot.com/tools/xss-prevention.html",
+      "content": "The critical insight in XSS prevention is that encoding must match the output context. Data that is safe in an HTML body is not safe in a JavaScript string, URL parameter, or CSS value. Each context has its own encoding rules:\n\nHTML body context: Use HTML entity encoding. Libraries: `he` (Node.js), `html.escape()` (Python), `htmlspecialchars()` (PHP), `StringEscapeUtils.escapeHtml4()` (Java). [...] HTML attribute context: Use attribute encoding with quoted attributes. Never use unquoted attributes with user data.\n\nJavaScript context: Use JavaScript string encoding (`\\xHH`). Prefer JSON.stringify() for embedding data in JavaScript. Never concatenate user data into script blocks.\n\nURL context: Use `encodeURIComponent()` for parameter values. Validate the URL scheme to block `javascript:` and `data:` URIs. [...] Rule 4 \u2014 CSS-encode before inserting into CSS property values. Use the `\\HH` format for any character that is not alphanumeric. Never allow user data in CSS expressions or `url()` values.\n\nRule 5 \u2014 URL-encode before inserting into URL parameter values. Use percent-encoding for all untrusted data in URL parameters. Validate that URLs begin with ` or ` to block `javascript:` and `data:` URLs."
+    },
+    {
+      "doc_id": "xss_html_encoding__tv_1",
+      "domain": "xss_html_encoding",
+      "heading": "https://wiki.owasp.org/images/0/07/Xenotix_XSS_Protection_CheatSheet_For_Developers.pdf",
+      "url": "https://wiki.owasp.org/images/0/07/Xenotix_XSS_Protection_CheatSheet_For_Developers.pdf",
+      "content": "a quoted string. Note that the HTML parser runs before the JavaScript parser. 4.URL Path in the context of HTML Attribute For untrusted URL path string in the context of HTML Attribute, do URL Escape the path and not the full URL. Always quote your attributes, either ( \u2018 or \u201c ) never use backticks ( ` ). Never allow href or src to include schemes like javascript: or data: or their tricky combinations like ( javas&Tab;cript ) Example: 1. l 2. <img src=\"/url_escape(untrusted url path string)\"> 3. [...] and JavaScript For untrusted string in the context of Event Handler Attribute, do JavaScript Escape first and then perform HTML escape since the Browser performs HTML attribute decode before JavaScript string decode. For untrusted string in the context of JavaScript, do JavaScript String Escape. And always quote your attributes, either ( \u2018 or \u201c ) never use backticks ( ` ). Example: 1. //In the context of Event Handler 2. <img src=\"x\" onload=\"jsFunction('html_escape( [...] different context for ensuring XSS Protection. 1.String in the context of HTML For untrusted string in the context of HTML, do HTML escape. Example: 1. <h1> Welcome html_escape(untrusted string) </html> Symbols Encoding & &amp; < &lt; > &gt; \" &quot; ` &#x60; ' &#x27; / &#x2F; 2.String in the context of HTML Attribute For untrusted string in the context of HTML attribute, do HTML escape and always quote your attributes, either ( \u2018 or \u201c ) never use backticks ( ` ). Example: 1. <img src=\"x\""
+    },
+    {
+      "doc_id": "xss_html_encoding__tv_2",
+      "domain": "xss_html_encoding",
+      "heading": "Cross Site Scripting Prevention - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#problem-3-interceptors-not-effective-against-dom-based-xss",
+      "content": "There will be situations where you use a URL in different contexts. The most common one would be adding it to an `href` or `src` attribute of an tag. In these scenarios, you should do URL encoding, followed by HTML attribute encoding.\n\nWhen using JavaScript to construct a URL, use `encodeURIComponent()` to encode each untrusted query parameter value. It encodes a URL component; it does not validate a complete URL."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "domain": "safe_deserialization",
+  "split": "train",
+  "title": "Safe Deserialization & Replacing pickle/eval with Data-Only Parsers",
+  "crawled_at": "2026-12-05T07:09:06.589520+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "safe_deserialization__doc_0",
+      "domain": "safe_deserialization",
+      "heading": "Safe Deserialization & Replacing pickle/eval with Data-Only Parsers",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html#deserialization-cheat-sheet)"
+    },
+    {
+      "doc_id": "safe_deserialization__doc_1",
+      "domain": "safe_deserialization",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "content": "This article is focused on providing clear, actionable guidance for safely deserializing untrusted data in your applications."
+    },
+    {
+      "doc_id": "safe_deserialization__doc_2",
+      "domain": "safe_deserialization",
+      "heading": "What is Deserialization [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html\\#what-is-deserialization \"Perman",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "content": "**Serialization** is the process of turning some object into a data format that can be restored later. People often serialize objects in order to save them for storage, or to send as part of communications.\n\n**Deserialization** is the reverse of that process, taking data structured in some format, and rebuilding it into an object. Today, the most popular data format for serializing data is JSON. Before that, it was XML.\n\nHowever, many programming languages have native ways to serialize objects. These native formats usually offer more features than JSON or XML, including customization of the serialization process.\n\nUnfortunately, the features of these native deserialization mechanisms can sometimes be repurposed for malicious effect when operating on untrusted data. Attacks against deserializers have been found to allow denial-of-service, access control, or remote code execution (RCE) attacks."
+    },
+    {
+      "doc_id": "safe_deserialization__doc_3",
+      "domain": "safe_deserialization",
+      "heading": "Guidance on Deserializing Objects Safely [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html\\#guidance-on-de",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "content": "The following language-specific guidance attempts to enumerate safe methodologies for deserializing data that can't be trusted."
+    },
+    {
+      "doc_id": "safe_deserialization__doc_4",
+      "domain": "safe_deserialization",
+      "heading": "Clear-box Review [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html\\#clear-box-review \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "content": "Check the use of [`unserialize()`](https://www.php.net/manual/en/function.unserialize.php) function and review how the external parameters are accepted. Use a safe, standard data interchange format such as JSON (via `json_decode()` and `json_encode()`) if you need to pass serialized data to the user."
+    },
+    {
+      "doc_id": "safe_deserialization__doc_5",
+      "domain": "safe_deserialization",
+      "heading": "Opaque-box Review [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html\\#opaque-box-review \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "content": "If the traffic data contains the symbol dot `.` at the end, it's very likely that the data was sent in serialization. It will be only true if the data is not being encoded using Base64 or Hexadecimal schemas. If the data is being encoded, then it's best to check if the serialization is likely happening or not by looking at the starting characters of the parameter value. For example if data is Base64 encoded, then it will most likely start with `gASV`."
+    },
+    {
+      "doc_id": "safe_deserialization__tv_0",
+      "domain": "safe_deserialization",
+      "heading": "Python Code Injection: eval, exec & pickle Risks",
+      "url": "https://safeguard.sh/resources/blog/code-injection-prevention-python",
+      "content": "For parsing literal Python data structures \u2014 tuples, lists, dicts, numbers, strings, booleans \u2014 `ast.literal_eval()` does the job `eval()` is usually misused for, because its parser rejects anything that isn't a literal, so `__import__('os')` simply fails to parse rather than running. For structured data exchanged between systems, `json.loads()` is safer still, since JSON has no executable grammar at all. For `exec()`-style plugin or rules-engine use cases, the safer pattern is an explicit [...] Pickle is not a data format like JSON \u2014 it is a serialized stream of opcodes for a stack-based virtual machine, and one of those opcodes, `REDUCE`, calls an arbitrary callable with attacker-supplied arguments during unpickling. That means a crafted pickle can invoke `os.system` or `subprocess.Popen` the moment `pickle.load()` reads it, with no separate \"execute\" step. CWE-502 (Deserialization of Untrusted Data) is the formal classification, and it isn't hypothetical in Python's ecosystem: Trail [...] OWASP attributes code injection to poor handling of untrusted data \u2014 specifically a lack of proper input validation around permitted characters, expected format, and expected volume \u2014 and its risk-factors section states that a successful exploit \"could cover loss of confidentiality, loss of integrity, loss of availability, and/or loss of accountability,\" which is a fair description of what an `eval()`- or pickle-based RCE gets an attacker. OWASP also lists CWE-77 and CWE-78 (command injection)"
+    },
+    {
+      "doc_id": "safe_deserialization__tv_1",
+      "domain": "safe_deserialization",
+      "heading": "agent-master-skills/skills/phy-deserialization-audit/SKILL.md at main \u00b7 LeoYeAI/agent-master-skills \u00b7 GitHub",
+      "url": "https://github.com/LeoYeAI/openclaw-master-skills/blob/main/skills/phy-deserialization-audit/SKILL.md",
+      "content": "\"eval()/exec() with user-controlled input leads to arbitrary code execution.\", \"Remove eval/exec. Use ast.literal_eval() for safe literal evaluation, or a proper parser.\"), (\"SHELVE_OPEN\", re.compile(r'\\bshelve\\.open\\s\\('), HIGH, \"CWE-502\", None, \"shelve uses pickle internally \u2014 path traversal + deserialization risk.\", \"Ensure path is never user-controlled; prefer a proper database or JSON store.\"), ], \".java\": [ (\"OBJECT_INPUT_STREAM\", re.compile(r'\\bnew\\s+ObjectInputStream\\s\\('), CRITICAL, [...] CRITICAL, \"CWE-502\", None, \"jsonpickle.decode() restores full Python object graphs \u2014 arbitrary code execution.\", \"Do not use jsonpickle for untrusted input. Use json.loads() + strict schema.\"), (\"MARSHAL_LOADS\", re.compile(r'\\bmarshal\\.loads?\\s\\('), HIGH, \"CWE-502\", None, \"marshal is not intended for untrusted data and can execute code.\", \"Replace with json.loads() and validate schema.\"), (\"EVAL_EXEC\", re.compile(r'\\b(?:eval|exec)\\s\\('), CRITICAL, \"CWE-95\", None, \"eval()/exec() with"
+    },
+    {
+      "doc_id": "safe_deserialization__tv_2",
+      "domain": "safe_deserialization",
+      "heading": "How to Fix 'Insecure Deserialization' Vulnerabilities",
+      "url": "https://oneuptime.com/blog/post/2026-01-24-insecure-deserialization/view",
+      "content": "| Action | Description | Priority |\n---\n| Avoid native serialization | Never use pickle, ObjectInputStream, unserialize with untrusted data | Critical |\n| Use JSON or Protobuf | Safe formats without code execution | Critical |\n| Validate signatures | HMAC sign all serialized data | Critical |\n| Schema validation | Enforce strict structure and types | High |\n| Input size limits | Prevent DoS via large payloads | High |\n| Type coercion | Convert to known, safe types | High |"
+    }
+  ]
+}

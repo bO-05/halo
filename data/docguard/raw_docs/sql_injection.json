@@ -1,0 +1,73 @@
+{
+  "domain": "sql_injection",
+  "split": "train",
+  "title": "SQL Injection Prevention & Python sqlite3 Parameterization",
+  "crawled_at": "2026-12-05T07:08:19.668080+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "sql_injection__doc_0",
+      "domain": "sql_injection",
+      "heading": "SQL Injection Prevention & Python sqlite3 Parameterization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html#sql-injection-prevention-cheat-sheet)"
+    },
+    {
+      "doc_id": "sql_injection__doc_1",
+      "domain": "sql_injection",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "content": "A SQL injection attack occurs when untrusted data (usually strings) becomes part of a query's SQL syntax, modifying the logic of the SQL request.\n\nThe malicious data can come from various sources such as:\n\n- an HTTP request (for example, from a malicious user);\n- an LDAP directory;\n- an incoming email;\n- a third party REST API service;\n- the database itself.\n\n**Impact:** A successful SQL injection attack can, depending on database features and privileges, read data from the database, modify database data (insert/update/delete), execute administration operations on the database (such as shutdown the DBMS), recover the content of a given file existing on the DBMS file system or write files into the file system, and, in some cases, execute operating system commands.\n\n**Resolution:** define the SQL structure separately from its data values, then bind those values through the database API:\n\n- use parameterized queries for dynamic data values;\n- use fixed application-owned choices for dynamic table names, column names, sort order (`ASC`, `DESC`), etc.\n\nThese controls apply regardless of whether data comes from an HTTP request, another service, or previously stored data.\n\nA related class of vulnerability affects object-relational mapping (ORM) frameworks, such as JPA/Hibernate, which have their own query language (JPQL/HQL). Applications using these frameworks might be vulnerable to injections of these query languages:\n\n- JPQL injections (JPA);\n- HQL injections (Hibernate).\n\nFor other injection types, see the [Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)."
+    },
+    {
+      "doc_id": "sql_injection__doc_2",
+      "domain": "sql_injection",
+      "heading": "Basic SQL injection [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html\\#basic-sql-injection \"Perma",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "content": "A simple SQL injection flaw in Java is shown below. The \"customerName\" parameter is simply concatenated to build the query and an attacker can enter SQL code into that query and the application would take the attacker's code and execute it on the database.\n\n```\n// UNSAFE!\nString query = \"SELECT account_balance FROM user_data WHERE user_name = '\"\n    + request.getParameter(\"customerName\") + \"'\";\nStatement statement = connection.createStatement();\nResultSet results = statement.executeQuery(query);\n```\n\nAs explained below, the recommended safe implementation would use parameterized queries, using `?` as placeholders for the values:\n\n```\nString query = \"SELECT account_balance FROM user_data WHERE user_name = ?\";\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```\n\nAn input such as `tom' or '1'='1` is treated as the literal username to match, not as a condition added to the query. Parameter binding prevents this value from changing SQL syntax; it does not decide whether the caller may access the matching account."
+    },
+    {
+      "doc_id": "sql_injection__doc_3",
+      "domain": "sql_injection",
+      "heading": "SQL injection with Procedure Calls [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html\\#sql-injecti",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "content": "SQL injections can happen as well in procedure calls:\n\n```\n// UNSAFE\nCallableStatement statement = connection.prepareCall(\"{call sp_updateAccountBalance('\" + customerName + \"' , \" + amount + \")}\");\nstatement.execute();\n```\n\nAs below, the recommended implementation uses parameterized queries:\n\n```\nCallableStatement statement = connection.prepareCall(\"{call sp_updateAccountBalance(?,?)}\");\nstatement.setString(1, customerName);\nstatement.setBigDecimal(2, amount);\nstatement.execute();\n```\n\nWhile this prevents injection when calling the procedure, the procedure itself might still be vulnerable to SQL injection, as explained in [SQL Injection inside stored Procedures and Functions](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html#sql-injection-inside-stored-procedures-and-functions)."
+    },
+    {
+      "doc_id": "sql_injection__doc_4",
+      "domain": "sql_injection",
+      "heading": "SQL Injection in ORM Query Languages [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html\\#sql-injec",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "content": "Some ORM frameworks such as [Hibernate](https://hibernate.org/) use dedicated query languages, such as Hibernate Query Language (HQL), which may suffer from the same injection problems ( [HQL Injection](https://cwe.mitre.org/data/definitions/564.html)):\n\n```\n// UNSAFE: HQL injection!\nQuery unsafeHQLQuery = session.createQuery(\"from Inventory where productID='\"+userSuppliedParameter+\"'\");\n```\n\nParameterized queries are the recommended solution here as well:\n\n```\n// Here is a safe version of the same query using named parameters\nQuery safeHQLQuery = session.createQuery(\"from Inventory where productID=:productid\");\nsafeHQLQuery.setParameter(\"productid\", userSuppliedParameter);\n```"
+    },
+    {
+      "doc_id": "sql_injection__doc_5",
+      "domain": "sql_injection",
+      "heading": "SQL Injection inside stored Procedures and Functions [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "content": "**Binding procedure arguments protects the call, not dynamic SQL constructed inside the procedure.**\n\nUse static SQL with parameters, or separately bind data values in internal dynamic queries instead of concatenating them into SQL text. [Microsoft's secure dynamic SQL guidance](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/writing-secure-dynamic-sql?view=sql-server-ver17) calls for reviewing procedures that construct SQL and parameterizing their commands.\n\nFor example, [PostgreSQL documents `EXECUTE ... USING` for binding values](https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN) and `format('%I', ...)` for quoting identifiers. Select identifiers from fixed application-owned mappings. Identifier quoting protects SQL syntax, but does not restrict which tables the application may select."
+    },
+    {
+      "doc_id": "sql_injection__tv_0",
+      "domain": "sql_injection",
+      "heading": "Parameterized Queries: What They Are and How They Stop SQL Injection",
+      "url": "https://blog.securelayer7.net/parameterized-queries",
+      "content": "```\ncreate code image for the ```python import sqlite3 # Connect to the database connection = sqlite3.connect('example.db') cursor = connection.cursor() # User input user_input = \"'; DROP TABLE users;--\" # Vulnerable query (do not use) cursor.execute(f\"SELECT  FROM users WHERE name = '{user_input}'\") # Vulnerable # Secure parameterized query cursor.execute(\"SELECT  FROM users WHERE name = ?\", (user_input,)) # Secure # Closing the connection connection.close() ``` \n``` [...] ### Implementation Example\n\n   Here\u2019s how you can implement a parameterized query in Python with SQLite: [...] They are prepared statements where the SQL structure uses placeholders and user values are bound separately. The database never treats input as part of the query syntax, which stops most SQL injection.\n\nWhat is the difference between parameterized queries and escaping?\n\nEscaping tries to neutralize dangerous characters inside a string-built query. Parameterization removes the problem by sending code and data on separate channels. Prefer parameterization for every dynamic query."
+    },
+    {
+      "doc_id": "sql_injection__tv_1",
+      "domain": "sql_injection",
+      "heading": "I am Raghuveer | SQL Injection: Patterns and Prevention",
+      "url": "https://www.iamraghuveer.com/posts/sql-injection-prevention",
+      "content": "## Conclusion#\n\nSQL injection is prevented by one thing: parameterized queries. Never interpolate user input into SQL strings. Use `%s` or `$1` placeholders with all database drivers. For dynamic column names and ORDER BY, validate against an explicit allowlist. ORMs are safer by default but can still be misused with raw SQL. Add a least-privilege database user as a second line of defense.\n\nsecurity sql backend owasp database [...] \"Invalid order column: {order_by} \") if direction not in VALID_ORDER_DIRECTIONS: raise ValueError(f \"Invalid direction: {direction} \") if not 1<= limit<= 100: raise ValueError(\" Limit must be between 1 and 100 \") # Column names cannot be parameterized \u2014 use allowlist and format query = f \"SELECT  FROM users ORDER BY {order_by}  {direction}  LIMIT %s \" return db. execute(query,(limit,)) ``` |"
+    },
+    {
+      "doc_id": "sql_injection__tv_2",
+      "domain": "sql_injection",
+      "heading": "SQL Injection Prevention - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet",
+      "content": "parameterized queries when including dynamic data in SQL requests;\n for structural parts that cannot be parameterized (table names, column names, sort direction), map user choices to a strict allow-list of fixed, application-owned values.\n\nRelying on manually escaping dynamic inputs is error-prone and is strongly discouraged.\n\n### Parameterized Queries\u00b6 [...] Skip to content\n\n Introduction\n Examples of injections \n\n  + Basic SQL injection\n  + SQL injection with Procedure Calls\n  + SQL Injection in ORM Query Languages\n  + SQL Injection inside stored Procedures and Functions\n Primary Defenses \n\n  + Parameterized Queries\n  + Allow-List Input Validation\n  + Manually escaping (STRONGLY DISCOURAGED)\n Hardening \n\n  + Least Privilege [...] Resolution: define the SQL structure separately from its data values, then bind those values through the database API:\n\n use parameterized queries for dynamic data values;\n use fixed application-owned choices for dynamic table names, column names, sort order (`ASC`, `DESC`), etc.\n\nThese controls apply regardless of whether data comes from an HTTP request, another service, or previously stored data."
+    }
+  ]
+}

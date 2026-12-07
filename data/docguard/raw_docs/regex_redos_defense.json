@@ -1,0 +1,73 @@
+{
+  "domain": "regex_redos_defense",
+  "split": "train",
+  "title": "Regular Expression Denial of Service (ReDoS) Prevention",
+  "crawled_at": "2026-12-05T07:09:53.163581+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "regex_redos_defense__doc_0",
+      "domain": "regex_redos_defense",
+      "heading": "Introduction",
+      "url": "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+      "content": "The **Regular expression Denial of Service (ReDoS)** is a [Denial of\\\\\nService](https://community.owasp.org/attacks/Denial_of_Service) attack, that exploits the fact\nthat most Regular Expression implementations may reach extreme\nsituations that cause them to work very slowly (exponentially related to\ninput size). An attacker can then cause a program using a Regular\nExpression (Regex) to enter these extreme situations and then hang for a very\nlong time."
+    },
+    {
+      "doc_id": "regex_redos_defense__doc_1",
+      "domain": "regex_redos_defense",
+      "heading": "The problematic Regex na\u00efve algorithm",
+      "url": "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+      "content": "The Regex na\u00efve algorithm builds a [Nondeterministic Finite\\\\\nAutomaton\\\\\n(NFA)](https://en.wikipedia.org/wiki/Nondeterministic_finite_state_machine),\nwhich is a finite state machine where for each pair of state and input\nsymbol there may be several possible next states. Then the engine starts\nto make transition until the end of the input. Since there may be\nseveral possible next states, a deterministic algorithm is used. This\nalgorithm tries one by one all the possible paths (if needed) until a\nmatch is found (or all the paths are tried and fail).\n\nFor example, the Regex pattern or quantifier `^(a+)+$` is represented by the following\nNFA:\n\n![Nondeterministic Finite Automaton](https://community.owasp.org/assets/images/attacks/NFA.png)\n\nFor the input `aaaaX` there are 16 possible paths in the above\ngraph. But for `aaaaaaaaaaaaaaaaX` there are 65536 possible paths,\nand the number is double for each additional `a`. This is an extreme\ncase where the na\u00efve algorithm is problematic, because it must pass on\nmany paths to find a **non-matching input**.\n\nThe root-cause of the above example is in a Regex engine feature called **backtracking**.\nSimply, if the input (token) fails to match, the engine goes back to\nprevious positions where it could take a different path.\nThe engine tries this many times until it explores all possible paths.\nIn the above example, this feature create a long running loop\nbecause there were many paths to explore due to inefficient Regex pattern.\n\nNotice, that not all algorithms are na\u00efve, and actually Regex algorithms\ncan be written in an efficient way. Unfortunately, most Regex engines\ntoday try to solve not only \u201cpure\u201d Regexes, but also \u201cexpanded\u201d Regexes\nwith \u201cspecial additions\u201d, such as back-references that cannot be always\nbe solved efficiently (see **Patterns for non-regular languages** in\n[Wiki-Regex](https://en.wikipedia.org/wiki/Regular_expression) for some\nmore details). So even if the Regex is not \u201cexpanded\u201d, a na\u00efve algorithm\nis used."
+    },
+    {
+      "doc_id": "regex_redos_defense__doc_2",
+      "domain": "regex_redos_defense",
+      "heading": "Evil Regex",
+      "url": "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+      "content": "A Regex pattern is called **Evil Regex** if it can get stuck on crafted input.\n\n**Evil Regex contains**:\n\n- Grouping with repetition\n- Inside the repeated group:\n  - Repetition\n  - Alternation with overlapping\n\n**Examples of Evil Regex**:\n\n- `(a+)+$`\n- `([a-zA-Z]+)*$`\n- `(a|aa)+$`\n- `(a|a?)+$`\n\nAll the above are susceptible to the input\n`aaaaaaaaaaaaaaaaaaaaaaaa!` (The minimum input length might change\nslightly, when using faster or slower machines)."
+    },
+    {
+      "doc_id": "regex_redos_defense__doc_3",
+      "domain": "regex_redos_defense",
+      "heading": "Attacks",
+      "url": "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+      "content": "The attacker might use the above knowledge to look for applications that\nuse Regular Expressions, containing an **Evil Regex**, and send a\nwell-crafted input, that will hang the system. Alternatively, if a Regex\nitself is affected by a user input, the attacker can inject an **Evil**\n**Regex**, and make the system vulnerable."
+    },
+    {
+      "doc_id": "regex_redos_defense__doc_4",
+      "domain": "regex_redos_defense",
+      "heading": "Risk Factors",
+      "url": "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+      "content": "The Web is Regex-Based:\n\n![](https://community.owasp.org/assets/images/attacks/RegexBasedWeb.png)\n\nIn every layer of the WEB there are Regular Expressions, that might\ncontain an **Evil Regex**. An attacker can hang a WEB-browser (on a\ncomputer or potentially also on a mobile device), hang a Web Application\nFirewall (WAF), attack a database, and even stack a vulnerable WEB\nserver.\n\nFor example, if a programmer uses a Regex to validate the client side of\na system, and the Regex contains an **Evil Regex**, the attacker can\nassume the same vulnerable Regex is used in the server side, and send a\nwell-crafted input, that stacks the WEB server."
+    },
+    {
+      "doc_id": "regex_redos_defense__doc_5",
+      "domain": "regex_redos_defense",
+      "heading": "Vulnerable Regex in online repositories",
+      "url": "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+      "content": "1. [ReGexLib,id=1757 (email validation)](http://regexlib.com/REDetails.aspx?regexp_id=1757) \\- see\nbold part, which is an **Evil Regex**\n\n`^([a-zA-Z0-9])` **`(([\\-.]|[_]+)?([a-zA-Z0-9]+))*`**`(@){1}[a-z0-9]+[.]{1}(([a-z]{2,3})|([a-z]{2,3}[.]{1}[a-z]{2,3}))$`\n\nInput:\n\n`aaaaaaaaaaaaaaaaaaaaaaaa!`\n\n1. [OWASP Validation Regex Repository](https://wiki.owasp.org/index.php/OWASP_Validation_Regex_Repository), Java\nClassname - see bold part, which is an **Evil Regex**\n\n`^` **`(([a-z])+.)+`**`[A-Z]([a-z])+$`\n\nInput:\n\n`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!`"
+    },
+    {
+      "doc_id": "regex_redos_defense__tv_0",
+      "domain": "regex_redos_defense",
+      "heading": "ReDoS Guide: Prevent Regex Denial of Service",
+      "url": "https://nhimg.org/redos-guide",
+      "content": "| Python | `re` backtracks | Atomic groups `(?>...)` and possessive quantifiers (`+`, `++`) since Python 3.11; RE2 bindings | No built-in match timeout in `re`; enforce limits by input length or by running matches in a separate worker |\n| PHP (PCRE) | Backtracking | `pcre.backtrack_limit` (cited by CWE-1333) | Check the return value: hitting the limit is an error, not \"no match\" | [...] - Cap length first: the OWASP Input Validation Cheat Sheet says to bound input length before matching. Apply the cap per field (an e-mail address does not need more than a few hundred characters), not only per request.\n- Anchor and match the whole value: use `^...$` or an API such as Python's `fullmatch`, which also reduces the search space the engine explores. [...] - Developer-authored patterns on untrusted input: a linear engine where the feature set allows; otherwise rewrite the pattern, add atomic groups or possessive quantifiers, cap input length and set a timeout.\n- Patterns that need backreferences or look-around: keep them off untrusted paths, or parse in code. A timeout plus a length cap is the minimum."
+    },
+    {
+      "doc_id": "regex_redos_defense__tv_1",
+      "domain": "regex_redos_defense",
+      "heading": "ReDoS Explained: What Regular Expression DoS Is and How to Prevent It | Xygeni",
+      "url": "https://xygeni.io?p=73495",
+      "content": "This is the simplest and most reliable mitigation. Set maximum length limits for inputs that pass through regex validation. OWASP highlights length limits as a key part of safe input validation.\n\n### Use safe regex engines where possible\n\nWhen you can choose the engine, prefer one designed to avoid catastrophic backtracking. Google\u2019s RE2 is positioned as a safe alternative to backtracking regex engines.\n\n### Validate inputs with layered checks"
+    },
+    {
+      "doc_id": "regex_redos_defense__tv_2",
+      "domain": "regex_redos_defense",
+      "heading": "Guard against slow regular expressions to prevent ReDoS",
+      "url": "https://www.aikido.dev/code-quality/rules/guard-against-slow-regular-expressions-preventing-redos-attacks",
+      "content": "Linear backtracking occurs when the regex tries alternatives in sequence but doesn't re-evaluate previous choices. The work grows linearly with input size. Catastrophic backtracking happens when nested quantifiers force the engine to try exponentially many combinations. For input of length n, execution time can be O(2^n) or worse. The difference is between milliseconds and minutes for modest input sizes.\n\nCan I use lookaheads and lookbehinds safely? [...] Why it's safe: Removing nested quantifiers eliminates catastrophic backtracking. Single quantifiers like [a-zA-Z0-9\\_\\-\\.]+ execute in linear time. The URL pattern uses non-capturing groups with optional suffix (?:...)? instead of nested repetition, ensuring predictable performance regardless of input length or content.\n\n## Conclusion [...] Use online tools like regex101.com which show execution steps and warn about catastrophic backtracking. Create test inputs with long strings of valid characters followed by characters that force backtracking. For pattern /^(a+)+b$/, test with \"aaaaaaaaaaaaaaa!\" (30+ a's, no b). If execution takes more than milliseconds, the regex is vulnerable. Implement timeouts in production regex operations as defense in depth.\n\nWhat's the difference between catastrophic and linear backtracking?"
+    }
+  ]
+}

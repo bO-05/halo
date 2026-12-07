@@ -1,0 +1,73 @@
+{
+  "domain": "ssrf_protection",
+  "split": "train",
+  "title": "SSRF Prevention & Python ipaddress/urllib Host Validation",
+  "crawled_at": "2026-12-05T07:08:42.773655+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "ssrf_protection__doc_0",
+      "domain": "ssrf_protection",
+      "heading": "SSRF Prevention & Python ipaddress/urllib Host Validation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html#server-side-request-forgery-prevention-cheat-sheet)"
+    },
+    {
+      "doc_id": "ssrf_protection__doc_1",
+      "domain": "ssrf_protection",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html\\#introduction \"Perma",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "content": "The objective of the cheat sheet is to provide advice regarding the protection against [Server Side Request Forgery](https://www.acunetix.com/blog/articles/server-side-request-forgery-vulnerability/) (SSRF) attack.\n\nThis cheat sheet will focus on the defensive point of view and will not explain how to perform this attack. This [talk](https://cheatsheetseries.owasp.org/assets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet_Orange_Tsai_Talk.pdf) from the security researcher [Orange Tsai](https://twitter.com/orange_8361) as well as this [document](https://cheatsheetseries.owasp.org/assets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet_SSRF_Bible.pdf) provide techniques on how to perform this kind of attack."
+    },
+    {
+      "doc_id": "ssrf_protection__doc_2",
+      "domain": "ssrf_protection",
+      "heading": "Context [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html\\#context \"Permanent link\"",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "content": "SSRF is an attack vector that abuses an application to interact with the internal/external network or the machine itself. One of the enablers for this vector is the mishandling of URLs, as showcased in the following examples:\n\n- Image on an external server ( _e.g._ user enters image URL of their avatar for the application to download and use).\n- Server-side rendering of user-influenced content, such as HTML to PDF or image and video conversion, where the engine fetches URLs found in the document (see the [Server-Side Document and Media Rendering Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.html)).\n- Custom [WebHook](https://en.wikipedia.org/wiki/Webhook) (users have to specify Webhook handlers or Callback URLs).\n- Internal requests to interact with another service to serve a specific functionality. Most of the times, user data is sent along to be processed, and if poorly handled, can perform specific injection attacks."
+    },
+    {
+      "doc_id": "ssrf_protection__doc_3",
+      "domain": "ssrf_protection",
+      "heading": "Overview of a SSRF common flow [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html\\#o",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "content": "![SSRF Common Flow](https://cheatsheetseries.owasp.org/assets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet_SSRF_Common_Flow.png)\n\n_Notes:_\n\n- SSRF is not limited to the HTTP protocol. Generally, the first request is HTTP, but in cases where the application itself performs the second request, it could use different protocols ( _e.g._ FTP, SMB, SMTP, etc.) and schemes ( _e.g._`file://`, `phar://`, `gopher://`, `data://`, `dict://`, etc.).\n- If the application is vulnerable to [XML eXternal Entity (XXE) injection](https://portswigger.net/web-security/xxe) then it can be exploited to perform a [SSRF attack](https://portswigger.net/web-security/xxe#exploiting-xxe-to-perform-ssrf-attacks), take a look at the [XXE cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) to learn how to prevent the exposure to XXE."
+    },
+    {
+      "doc_id": "ssrf_protection__doc_4",
+      "domain": "ssrf_protection",
+      "heading": "Cases [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html\\#cases \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "content": "Depending on the application's functionality and requirements, there are two basic cases in which SSRF can happen:\n\n- Application can send request only to **identified and trusted applications**: Case when [allowlist](https://en.wikipedia.org/wiki/Whitelisting) approach is available.\n- Application can send requests to **ANY external IP address or domain name**: Case when [allowlist](https://en.wikipedia.org/wiki/Whitelisting) approach is unavailable.\n\nBecause these two cases are very different, this cheat sheet will describe defenses against them separately."
+    },
+    {
+      "doc_id": "ssrf_protection__doc_5",
+      "domain": "ssrf_protection",
+      "heading": "Case 1: Application can send request only to identified and trusted applications [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Server_S",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "content": "Sometimes, an application needs to perform a request to another application, often located on another network, to perform a specific task. Depending on the business case, user input is required for the functionality to work."
+    },
+    {
+      "doc_id": "ssrf_protection__tv_0",
+      "domain": "ssrf_protection",
+      "heading": "OWASP A10 SSRF: 2026 Cheat Sheet for Developers",
+      "url": "https://www.securecodinghub.com/blog/owasp-ssrf-a10-developer-guide",
+      "content": "An illustrative table of bypass forms (rendered as a code block):\n\n`Target: 127.0.0.1 Decimal:  Hex:  Octal:  IPv6 mapped:  IPv6 loopback:  Target: 169.254.169.254 (AWS metadata) Decimal:  Hex:  Mixed:  URL parser confusion:    (DNS suffix attack) DNS rebinding:  (resolves public during validation, private during fetch)` [...] `import socket import ipaddress import requests from urllib.parse import urlparse ALLOWED_SCHEMES = {'http', 'https'} PRIVATE_NETS = [ ipaddress.ip_network('10.0.0.0/8'), ipaddress.ip_network('172.16.0.0/12'), ipaddress.ip_network('192.168.0.0/16'), ipaddress.ip_network('127.0.0.0/8'), ipaddress.ip_network('169.254.0.0/16'), ipaddress.ip_network('::1/128'), ipaddress.ip_network('fc00::/7'), ipaddress.ip_network('fe80::/10'), ] def safe_fetch(url, allowed_hosts=None): parsed = urlparse(url) if [...] The reason SSRF is an A10-grade vulnerability is the cloud metadata endpoint. AWS, GCP, and Azure expose an endpoint reachable from inside a VM that returns instance information \u2014 name, tags, IAM role, and, critically, temporary credentials for that role. The endpoint lives on a link-local IP (169.254.169.254 on AWS and GCP), unroutable on the public internet but routable from any process on the instance. SSRF gives an attacker a request-issuing primitive on the instance; the metadata endpoint"
+    },
+    {
+      "doc_id": "ssrf_protection__tv_1",
+      "domain": "ssrf_protection",
+      "heading": "SSRF Explained: Attack Examples & Prevention | ProksiAbel O\u00dc",
+      "url": "https://proksiabel.ee/guides/ssrf-explained",
+      "content": "(::ffff:127.0.0.1 -> 127.0.0.1) if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None: addr = addr.ipv4_mapped return ( addr.is_private # RFC 1918 + IPv6 ULA (fc00::/7) or addr.is_loopback # 127.0.0.0/8, ::1 or addr.is_link_local # 169.254.0.0/16, fe80::/10 - covers 169.254.169.254 or addr.is_multicast # 224.0.0.0/4, ff00::/8 or addr.is_unspecified # 0.0.0.0, :: or addr.is_reserved # 240.0.0.0/4 and other special ranges ) class SSRFGuardAdapter(HTTPAdapter): \"\"\"Resolve + [...] `package main import ( \"context\" \"fmt\" \"net\" \"net/http\" \"time\" ) // blocked reports whether ip is loopback, private, link-local, or otherwise // non-routable. The metadata endpoint 169.254.169.254 is link-local and is // covered by IsLinkLocalUnicast. func blocked(ip net.IP) bool { if v4 := ip.To4(); v4 != nil { ip = v4 // normalize IPv4-mapped IPv6 } return !ip.IsGlobalUnicast() || ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsUnspecified() || ip.IsMulticast() } func [...] - Outbound HTTP from the app tier to`169.254.169.254`, `metadata.google.internal`, or any link-local/loopback address. This should never appear in access logs.\n- App-tier connections to RFC 1918 destinations the application has no business calling (metadata, databases, admin panels).\n- Non-HTTP schemes in fetch parameters (`gopher`, `dict`, `file`)."
+    },
+    {
+      "doc_id": "ssrf_protection__tv_2",
+      "domain": "ssrf_protection",
+      "heading": "SSRF Explained: How It Works and How to Prevent It",
+      "url": "https://www.decryptiondigest.com/blog/what-is-ssrf-server-side-request-forgery-how-to-prevent",
+      "content": "SSRF allows attackers to make HTTP requests from your server to internal targets: with the AWS EC2 metadata endpoint at 169.254.169.254 being the most dangerous target because it returns IAM credentials. Three controls prevent SSRF: allowlist-based URL validation (only permit expected domains, resolve hostnames and check resulting IPs), block all requests to private/loopback/link-local IP ranges at the application level, and enforce IMDSv2 on all EC2 instances to protect the metadata endpoint [...] `REJECTED_NETWORKS = [ ipaddress.ip_network('10.0.0.0/8'), # RFC 1918 private ipaddress.ip_network('172.16.0.0/12'), # RFC 1918 private ipaddress.ip_network('192.168.0.0/16'), # RFC 1918 private ipaddress.ip_network('127.0.0.0/8'), # Loopback ipaddress.ip_network('169.254.0.0/16'), # Link-local (includes AWS metadata) ipaddress.ip_network('::1/128'), # IPv6 loopback ipaddress.ip_network('fc00::/7'), # IPv6 unique local ipaddress.ip_network('fe80::/10'), # IPv6 link-local [...] Three controls in combination: validate URLs against an allowlist of permitted domains (and resolve hostnames to check the resulting IP against private ranges to prevent DNS rebinding), block all requests to private/loopback/link-local IP ranges including 169.254.0.0/16 at the application level, and enforce IMDSv2 on EC2 instances to require a session token before metadata can be accessed.\n\n### What is the AWS EC2 metadata service and why is it an SSRF target?"
+    }
+  ]
+}

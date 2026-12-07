@@ -1,0 +1,45 @@
+{
+  "domain": "csv_formula_injection",
+  "split": "train",
+  "title": "CSV / Spreadsheet Formula Injection Prevention",
+  "crawled_at": "2026-12-05T07:10:01.261559+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "csv_formula_injection__doc_0",
+      "domain": "csv_formula_injection",
+      "heading": "CSV Injection",
+      "url": "https://owasp.org/www-community/attacks/CSV_Injection",
+      "content": "**Author:** Timo Goosen, Albinowax\n\n**Contributor(s):** kingthorin, Prasun Srivastav\n\nCSV Injection, also known as Formula Injection, occurs when websites\nembed untrusted input inside CSV files.\n\nWhen a spreadsheet program such as Microsoft Excel or LibreOffice Calc\nis used to open a CSV, any cells starting with `=` will be interpreted\nby the software as a formula. Maliciously crafted formulas can be used\nfor three key attacks:\n\n- Hijacking the user\u2019s computer by exploiting vulnerabilities in the spreadsheet software, such as CVE-2014-3524.\n- Hijacking the user\u2019s computer by exploiting the user\u2019s tendency to ignore security warnings in spreadsheets that they downloaded from their own website.\n- Exfiltrating contents from the spreadsheet, or other open spreadsheets.\n\nThis attack is difficult to mitigate, and explicitly disallowed from\nquite a few bug bounty programs. To remediate it, ensure that no cells\nbegin with any of the following characters:\n\n\u26a0\ufe0f **Important (Microsoft Excel behavior)**\n\nMicrosoft Excel may remove quotes or escape characters from CSV cells\nwhen a file is saved and re-opened. As a result, commonly suggested CSV\ninjection mitigations may fail and previously escaped formulas may become\nactive again.\n\n- Equals to (`=`)\n- Plus (`+`)\n- Minus (`-`)\n- At (`@`)\n- Tab (`0x09`)\n- Carriage return (`0x0D`)\n- Line feed (`0x0A`)\n- Full-width (double-byte) variants of formula-initiating characters such as\n`\uff1d`, `\uff0b`, `\uff0d`, and `\uff20`, which may be interpreted as formulas in some locales\n(e.g., Japanese environments).\n\nKeep in mind that it is not sufficient to make sure that the untrusted user input\ndoes not start with these characters. You also need to take care of the field\nseparator (e.g., `,`, `;`) and quotes (e.g., `\"`, `'`), as attackers could use\nthis to start a new cell and then have the dangerous character in the middle of\nthe user input, but at the beginning of a cell.\n\nAlternatively, apply the following sanitization to each field of the CSV, so that their content will be read as text by the spreadsheet editor:\n\n- Wrap each cell field in double quotes\n- Prepend each cell field with a single quote\n- Escape every double quote using an additional double quo"
+    },
+    {
+      "doc_id": "csv_formula_injection__doc_1",
+      "domain": "csv_formula_injection",
+      "heading": "Excel-resistant mitigation",
+      "url": "https://owasp.org/www-community/attacks/CSV_Injection",
+      "content": "To reliably prevent formula execution in Microsoft Excel, prefix any cell\nstarting with `=`, `+`, `-`, or `@` with a **tab character (`0x09`) inside**\n**the quoted field**.\n\nThis behavior has been observed in Microsoft Excel and may differ in\nother spreadsheet applications.\n\n| Input | Escaped Output |\n| --- | --- |\n| `=1+2` | `\"\\t=1+2\"` |\n\n\u26a0\ufe0f **Trade-off**\n\nThe tab character remains part of the underlying data and may affect\ndownstream processing if the CSV is later imported programmatically.\nThis mitigation is best suited for CSV files intended for human viewing\nin spreadsheet applications.\n\nThere is no universal CSV sanitization strategy that is safe for all\nspreadsheet applications and all downstream consumers.\n\nFor further information, please refer to the following articles:\n\n- [Stealing Google Docs via CSV Injection](http://georgemauer.net/2017/10/07/csv-injection.html)\n\n* * *\n\n[Edit on GitHub](https://github.com/OWASP/www-community/blob/master/pages/attacks/CSV_Injection.md)"
+    },
+    {
+      "doc_id": "csv_formula_injection__tv_0",
+      "domain": "csv_formula_injection",
+      "heading": "CWE-1236: Improper Neutralization of Formula Elements in a CSV File - CWE Remediation Guidance",
+      "url": "https://dipsylala.github.io/FlawFixingGuidance/CWE-1236",
+      "content": "Escape the formula metacharacters rather than deleting them. The triggers are a leading `=`, `+`, `-`, `@`, tab (0x09), carriage return (0x0D), and line feed (0x0A) - OWASP's list. The two line-break characters are on it structurally rather than as operators: written into an unquoted field, a CR or LF ends the record, so a value consisting of a line feed followed by `=1+1` exports as an unremarkable cell and re-imports as a new row whose first cell is `=1+1`. Deleting any of these corrupts [...] ## Remediation Steps\n\n> Core Principle: Treat spreadsheet/CSV exports as input to an interpreter: neutralize formula prefixes (=,+,-,@) in untrusted cells.\n\n### Locate the Spreadsheet Export Functionality\n\nFind where untrusted data enters - user input, external files, databases, network requests - and follow it to the code that generates the CSV, Excel, or other spreadsheet file. Then work out which cells in that export carry it.\n\n### Sanitize All Spreadsheet Cell Content [...] // SECURE - pseudo-code function neutralize_cell(value):  text = string(value)  probe = strip_leading_spaces(text) // spaces only - TAB and CR are triggers, not padding  if probe starts with any of [\"=\", \"+\", \"-\", \"@\", TAB, CR, LF]:  return \"'\" + text // prefix the original value, unaltered  return text  rows = db.query(\"SELECT display_name, notes FROM contacts\") for row in rows:  csv.write_row([neutralize_cell(row.display_name), neutralize_cell(row.notes)]) serve_download(csv, \"contacts.csv\","
+    },
+    {
+      "doc_id": "csv_formula_injection__tv_1",
+      "domain": "csv_formula_injection",
+      "heading": "CSV Injection Sanitizer \u2014 Escape Formula Injection in CSV\u2026",
+      "url": "https://noatmark.com/tools/csv-injection-sanitizer",
+      "content": "NoAtMark logonoatmark\n\nCSV security\n\n# CSV injection sanitizer\n\nPaste CSV data and escape every cell that starts with `=` `+` `-` `@` or a tab \u2014 so opening it in Excel, WPS, or Google Sheets can't silently run hidden formulas.\n\n\ud83d\udd12 100% private \u2014 in-browser \ud83d\udee1\ufe0f OWASP \u2014 formula injection defense \u2705 free \u2014 no sign-up\n\n\ud83d\udee1\ufe0f\n\nReady to sanitize Paste CSV on the left, then hit Sanitize. Cells starting with = + - @ get a leading quote so Excel treats them as text.\n\n## What is CSV formula injection? [...] When a CSV cell starts with `=`, `+`, `-`, `@`, a tab, or a carriage return, spreadsheet apps (Excel, WPS, LibreOffice) may treat it as a formula and execute it. An attacker can export data like `=HYPERLINK(\" me\")` or `+cmd|'/C calc'` and, if your app naively serves that CSV, a victim's spreadsheet runs it on open. It's a real injection class, listed by OWASP.\n\n## How we fix it [...] Cells starting with `=` (formulas, `=cmd`, `=HYPERLINK`)\n Cells starting with `+` or `-` (numeric formula prefixes)\n Cells starting with `@` (Lotus formula / command prefix)\n Cells starting with a tab or carriage return\n\nEverything runs locally in your browser \u2014 your CSV never leaves your device."
+    },
+    {
+      "doc_id": "csv_formula_injection__tv_2",
+      "domain": "csv_formula_injection",
+      "heading": "CSV Injection | OWASP Foundation",
+      "url": "https://community.owasp.org/attacks/CSV_Injection",
+      "content": "Two examples:\n\n| Input | Escaped Output |\n---|\n| `=1+2\";=1+2` | `\"'=1+2\"\";=1+2\"` |\n| `=1+2'\" ;,=1+2` | `\"'=1+2'\"\" ;,=1+2\"` |\n\n### Excel-resistant mitigation\n\nTo reliably prevent formula execution in Microsoft Excel, prefix any cell starting with `=`, `+`, `-`, or `@` with a tab character (`0x09`) inside the quoted field.\n\nThis behavior has been observed in Microsoft Excel and may differ in other spreadsheet applications.\n\n| Input | Escaped Output |\n---|\n| `=1+2` | `\"\\t=1+2\"` |\n\n\u26a0\ufe0f Trade-off [...] - Equals to (`=`)\n- Plus (`+`)\n- Minus (`-`)\n- At (`@`)\n- Tab (`0x09`)\n- Carriage return (`0x0D`)\n- Line feed (`0x0A`)\n- Full-width (double-byte) variants of formula-initiating characters such as `\uff1d`, `\uff0b`, `\uff0d`, and `\uff20`, which may be interpreted as formulas in some locales (e.g., Japanese environments)."
+    }
+  ]
+}

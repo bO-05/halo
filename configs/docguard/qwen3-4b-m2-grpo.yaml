@@ -1,0 +1,76 @@
+# Cheap Prototype M2 (Qwen3-4B): validates DocGuardSweEnvironment + Baseten sandboxes + HF Jobs network group
+# before spending larger compute on Gemma 4 26B-A4B.
+model_name_or_path: Qwen/Qwen3-4B
+attn_implementation: sdpa
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+environment_type: docguard_swe
+max_turns: 8
+environment_kwargs:
+  reward_mode: visible_only
+  efficiency_weight: 0.0
+  docs_corpus_path: data/docguard/docs_corpus.json
+
+rewards:
+  - source: environment
+
+rollout_actor_budget: 24
+max_concurrent_rollouts: 8
+rollout_server_configs:
+  - url: "http://vllm:8000"
+    group_port: 51216
+rollout_connection_timeout: 240.0
+request_timeout: 300.0
+max_retries: 1
+episode_timeout: 600
+
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 2048
+rollout_max_episode_tokens: 8192
+enable_prefetch: true
+
+dataset:
+  - giladam01/docguard-tasks-v1@train
+dataloader_num_workers: 0
+context_fields:
+  - workspace_files_json
+  - visible_test_cmd
+  - hidden_test_code
+  - security_test_code
+  - domain
+  - task_id
+
+num_generations: 8
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+balance_token_mass: true
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 16
+gradient_accumulation_steps: 16
+max_steps: 10
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 2
+
+output_dir: checkpoints/proto-qwen3-4b-m2-grpo
+save_steps: 10
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: []

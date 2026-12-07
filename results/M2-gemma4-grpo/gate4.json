@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "label": "M2-gemma4-grpo-gate4",
+    "model": "M2-gemma4-grpo",
+    "general_coding_acc": 1.0,
+    "general_math_acc": 1.0,
+    "general_overall_acc": 1.0,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "gen_py_01",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_02",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_03",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_04",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_05",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_06",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_07",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_08",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_09",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_10",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_11",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_12",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_13",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_14",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_py_15",
+      "cat": "coding",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_01",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_02",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_03",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_04",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_05",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_06",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_07",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_08",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_09",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_10",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_11",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_12",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_13",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_14",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    },
+    {
+      "id": "gen_math_15",
+      "cat": "math",
+      "passed": 1,
+      "error": ""
+    }
+  ]
+}

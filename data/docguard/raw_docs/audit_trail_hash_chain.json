@@ -1,0 +1,73 @@
+{
+  "domain": "audit_trail_hash_chain",
+  "split": "eval_unseen",
+  "title": "Tamper-Evident Audit Trails with SHA-256 Hash Chains",
+  "crawled_at": "2026-12-05T07:11:46.026962+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "audit_trail_hash_chain__doc_0",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Tamper-Evident Audit Trails with SHA-256 Hash Chains",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html#cryptographic-storage-cheat-sheet)"
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__doc_1",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "content": "This article provides a simple model to follow when implementing solutions to protect data at rest.\n\nPasswords should not be stored using reversible encryption - secure password hashing algorithms should be used instead. The [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) contains further guidance on storing passwords."
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__doc_2",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Architectural Design [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html\\#architectural-design \"Perman",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "content": "The first step in designing any application is to consider the overall architecture of the system, as this will have a huge impact on the technical implementation.\n\nThis process should begin with considering the [threat model](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) of the application (i.e, who you are trying to protect that data against).\n\nThe use of dedicated secret or key management systems can provide an additional layer of security protection, as well as making the management of secrets significantly easier - however it comes at the cost of additional complexity and administrative overhead - so may not be feasible for all applications. Note that many cloud environments provide these services, so these should be taken advantage of where possible. The [Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) contains further guidance on this topic."
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__doc_3",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Where to Perform Encryption [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html\\#where-to-perform-encr",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "content": "Encryption can be performed on a number of levels in the application stack, such as:\n\n- At the application level.\n- At the database level (e.g, [SQL Server TDE](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption?view=sql-server-ver15))\n- At the filesystem level (e.g, BitLocker or LUKS)\n- At the hardware level (e.g, encrypted RAID cards or SSDs)\n\nWhich layer(s) are most appropriate will depend on the threat model. For example, hardware level encryption is effective at protecting against the physical theft of the server, but will provide no protection if an attacker is able to compromise the server remotely."
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__doc_4",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Minimize the Storage of Sensitive Information [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html\\#min",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "content": "The best way to protect sensitive information is to not store it in the first place. Although this applies to all kinds of information, it is most often applicable to credit card details, as they are highly desirable for attackers, and PCI DSS has such stringent requirements for how they must be stored. Wherever possible, the storage of sensitive information should be avoided."
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__doc_5",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Algorithms [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html\\#algorithms \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "content": "For symmetric encryption **AES** with a key that's at least **128 bits** (ideally **256 bits**) and a secure [mode](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html#cipher-modes) should be used as the preferred algorithm.\n\nFor public-key encryption, use a maintained library implementing an established hybrid encryption scheme, such as [Hybrid Public Key Encryption (HPKE)](https://www.rfc-editor.org/rfc/rfc9180.html#section-4), which combines key establishment, key derivation, and authenticated symmetric encryption. **[X25519 on Curve25519](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1)** is a key-agreement primitive; it does not encrypt stored data by itself. Select an appropriate [HPKE authentication mode](https://www.rfc-editor.org/rfc/rfc9180.html#section-5) if sender authentication is required; the base mode does not authenticate the sender. HPKE gives [only limited replay protection](https://www.rfc-editor.org/rfc/rfc9180.html#section-9.7.3), within a single context. If an attacker could resend a ciphertext, add your own replay check, such as a unique message ID the recipient tracks.\n\nIf **RSA** must be used, ensure that the key is at least **2048 bits**."
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__tv_0",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Audit Logging and Tamper-Evident Event Chains \u2014 Fleet Compliance",
+      "url": "https://www.fleet-compliance.com/core-dvir-architecture-fmcsa-compliance-mapping/immutable-audit-trail-and-worm-retention/audit-logging-and-tamper-evident-event-chains",
+      "content": "Python 3.10+ \u2014 `X | Y` unions, `match`, and modern typing.\n `hashlib` and `json` (stdlib) \u2014 SHA-256 over canonical JSON, using the same canonicalization as the rest of the pipeline.\n Pydantic 2.x \u2014 immutable (`frozen=True`) chain-entry models.\n An append-only store with a single writer per chain \u2014 a partitioned Kafka topic, an append-only table, or a lock-guarded writer; concurrent appends to one chain are the primary correctness hazard. [...] python\n\n```\nimport import from import = \"0\" 64 class ChainEntry(): ={\"frozen\": True}: int: str: str # audit_hash of the sealed DVIR record this entry attests: str# audit_hash of entry seq-1, or GENESIS: str# SHA-256 over this entry's own canonical fields def _entry_digest(: int,: str,: str,: str) -> str: =. dumps({\"seq\":, \"record_id\":, \"payload_hash\":, \"prev_hash\":}, = True, =(\",\",\":\"), = False,). encode(\"utf-8\") return. sha256(). hexdigest()\n```"
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__tv_1",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Hash Chaining for Tamper-Evident Logs \u2014 Crop Planning",
+      "url": "https://www.crop-planning.com/agricultural-automation-system-architecture-compliance/audit-and-reporting/cryptographic-hash-chaining-for-tamper-evident-logs",
+      "content": "`from __future__ import annotations import hashlib import json import logging from dataclasses import dataclass from datetime import datetime, timezone from decimal import Decimal from typing import Any logger = logging.getLogger(\"audit.hashchain\") GENESIS_PREV = \"0\"  64 # 64 hex zeros: SHA-256 output width, chain root FIELD_SEP = b\"\\x1f\" # ASCII unit separator between prev_hash and payload def canonical_bytes(payload: dict[str, Any]) -> bytes: \"\"\"Deterministic serialization: sorted keys, no [...] \":\"), ensure_ascii=False, default=default, ).encode(\"utf-8\") def compute_hash(prev_hash: str, payload: dict[str, Any]) -> str: \"\"\"SHA-256 over prev_hash, a separator, and the canonical payload bytes.\"\"\" h = hashlib.sha256() h.update(prev_hash.encode(\"ascii\")) h.update(FIELD_SEP) # unambiguous boundary h.update(canonical_bytes(payload)) return h.hexdigest() @dataclass(frozen=True) class ChainedEntry: index: int payload: dict[str, Any] prev_hash: str entry_hash: str def append_entry(chain: [...] ## Runnable implementation\n\nThe module below is a focused, dependency-free hash-chaining core: a canonical serializer, an entry factory that folds in the previous hash, and a verifier that walks the chain and returns the first broken index. It targets Python 3.10+, is fully typed, and uses only the standard library so the chain logic survives any storage or framework change."
+    },
+    {
+      "doc_id": "audit_trail_hash_chain__tv_2",
+      "domain": "audit_trail_hash_chain",
+      "heading": "Building Tamper-Evident Audit Trails for Algorithmic Trading: A Developer's Guide - DEV Community",
+      "url": "https://dev.to/veritaschain/building-tamper-evident-audit-trails-for-algorithmic-trading-a-developers-guide-4ie2",
+      "content": "`def canonicalize_json(obj: Any) -> str:\n\"\"\"\nRFC 8785 JCS - JSON Canonicalization Scheme.\nKeys sorted, no whitespace, specific number formatting.\n\"\"\"\nreturn json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False)\ndef calculate_event_hash(header: dict, payload: dict, prev_hash: str,\nalgo: str = \"SHA256\") -> str:\n\"\"\"\nCalculate event hash with RFC 8785 canonicalization.\n\"\"\"\n# Step 1: Canonicalize JSON\n canonical_header = canonicalize_json(header)"
+    }
+  ]
+}

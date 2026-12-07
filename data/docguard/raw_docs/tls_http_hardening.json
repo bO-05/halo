@@ -1,0 +1,73 @@
+{
+  "domain": "tls_http_hardening",
+  "split": "train",
+  "title": "Transport Layer Security & Python ssl/urllib Hardening",
+  "crawled_at": "2026-12-05T07:09:45.740547+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "tls_http_hardening__doc_0",
+      "domain": "tls_http_hardening",
+      "heading": "Transport Layer Security & Python ssl/urllib Hardening",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html#transport-layer-security-cheat-sheet)"
+    },
+    {
+      "doc_id": "tls_http_hardening__doc_1",
+      "domain": "tls_http_hardening",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "content": "This cheat sheet provides guidance on implementing transport layer protection for applications using Transport Layer Security (TLS). It primarily focuses on how to use TLS to protect clients connecting to a web application over HTTPS, though much of this guidance is also applicable to other uses of TLS. When correctly implemented, TLS can provide several security benefits:\n\n- **Confidentiality**: Provides protection against attackers reading the contents of the traffic.\n- **Integrity**: Provides protection against traffic tampering, such as an attacker modifying or replaying intercepted requests against the server.\n- **[Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)**: Enables the client to confirm they are connected to the legitimate server. Note that the identity of the client is not verified unless [client certificates](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html#client-certificates-and-mutual-tls) are employed."
+    },
+    {
+      "doc_id": "tls_http_hardening__doc_2",
+      "domain": "tls_http_hardening",
+      "heading": "SSL vs TLS [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\\#ssl-vs-tls \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "content": "Secure Socket Layer (SSL) was the original protocol that was used to provide encryption for HTTP traffic, in the form of HTTPS. There were two publicly released versions of SSL - versions 2 and 3. Both of these have serious cryptographic weaknesses and should no longer be used.\n\nFor [various reasons](https://tim.dierks.org/2014/05/security-standards-and-name-changes-in.html) the next version of the protocol (effectively SSL 3.1) was named Transport Layer Security (TLS) version 1.0. Subsequently TLS versions 1.1, 1.2 and 1.3 have been released.\n\nThe terms \"SSL\", \"SSL/TLS\" and \"TLS\" are frequently used interchangeably, and in many cases \"SSL\" is used when referring to the more modern TLS protocol. This cheat sheet will use the term \"TLS\" except where referring to the legacy protocols."
+    },
+    {
+      "doc_id": "tls_http_hardening__doc_3",
+      "domain": "tls_http_hardening",
+      "heading": "Only Support Strong Protocols [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\\#only-support-str",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "content": "Web applications must default to **TLS 1.3** and may support TLS 1.2 for compatibility. **TLS 1.0 and TLS 1.1 are formally deprecated by [RFC 8996](https://datatracker.ietf.org/doc/html/rfc8996) (March 2021) and must be disabled.** They are also forbidden by [PCI DSS](https://www.pcisecuritystandards.org/documents/Migrating-from-SSL-Early-TLS-Info-Supp-v1_1.pdf), disallowed by NIST SP 800-52 Rev. 2, and removed from all mainstream browsers. SSLv2 and SSLv3 must always be disabled.\n\nIf interoperability with end-of-life clients is a hard business requirement, isolate them on a dedicated endpoint with no access to sensitive data \u2014 do not weaken the primary endpoint. The [\"TLS\\_FALLBACK\\_SCSV\" extension](https://tools.ietf.org/html/rfc7507) should be enabled to prevent protocol downgrade attacks."
+    },
+    {
+      "doc_id": "tls_http_hardening__doc_4",
+      "domain": "tls_http_hardening",
+      "heading": "Only Support Strong Ciphers [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\\#only-support-stron",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "content": "There are a large number of different ciphers (or cipher suites) that are supported by TLS, that provide varying levels of security.\n\nFor TLS 1.3, use the standard AEAD cipher suites (AES\u2011GCM or ChaCha20\u2011Poly1305).\n\nIf TLS 1.2 is still required, prefer AEAD\u2011based suites there as well and avoid CBC\u2011mode ciphers. At a minimum, the following types of [ciphersuites](https://ciphersuite.info/) should always be disabled:\n\n- Null ciphers;\n- Anonymous ciphers (`TLS_*_anon_*`);\n- EXPORT ciphers (`TLS_*_EXPORT_*`);\n- RSA key transport (`TLS_RSA_*`) and static Diffie-Hellman key agreement (`TLS_DH_*`, `TLS_ECDH_*`), which [do not provide forward secrecy](https://www.rfc-editor.org/rfc/rfc9325.html#section-4.1).\n\nFor TLS 1.2, prefer [ECDHE cipher suites with authenticated encryption](https://www.rfc-editor.org/rfc/rfc9325.html#section-4.2). Ephemeral Diffie-Hellman provides forward secrecy; finite-field DHE suites (`TLS_DHE_*`) are nevertheless discouraged in TLS 1.2 because of construction and parameter-negotiation weaknesses, as explained in [RFC 9325 Section 4.1](https://www.rfc-editor.org/rfc/rfc9325.html#section-4.1).\n\nThe Mozilla Foundation provides an [easy-to-use secure configuration generator](https://ssl-config.mozilla.org/) for web, database and mail servers. This tool allows site administrators to select the software they are using and receive a configuration file that is optimized to balance security and compatibility for a wide variety of browser versions and server software."
+    },
+    {
+      "doc_id": "tls_http_hardening__doc_5",
+      "domain": "tls_http_hardening",
+      "heading": "Set the appropriate Diffie-Hellman groups [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html\\#set-",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "content": "The practice of earlier than TLS 1.3 protocol versions of Diffie-Hellman parameter generation for use by the ephemeral Diffie-Hellman key exchange (signified by the \"DHE\" or \"EDH\" strings in the cipher suite name) had practical issues. For example, the client had no say in the selection of server parameters, meaning it could only unconditionally accept or drop, and the random parameter generation often resulted to denial of service attacks (CVE-2022-40735, CVE-2002-20001).\n\nThe `supported_groups` extension is used to negotiate which Diffie-Hellman group are supported:\n\n- the available Finite Field Diffie-Hellman groups are `ffdhe2048`, `ffdhe3072`, `ffdhe4096`, `ffdhe6144`, `ffdhe8192` as specified in [RFC7919](https://www.rfc-editor.org/rfc/rfc7919);\n- Elliptic Curve Diffie-Hellman groups include `x25519`, `prime256v1`, `x448`, `secp384r1`;\n- for post-quantum cryptography, the hybrid [`X25519MLKEM768`](https://www.rfc-editor.org/rfc/rfc10024.html) is currently used.\n\n`X25519MLKEM768` and the other ML-KEM groups require [OpenSSL 3.5 or later](https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/#history). Earlier versions, including OpenSSL 3.0, do not recognize the name. If it appears in the NGINX or Apache configurations below, the server refuses to start; an `openssl.cnf``Groups` line is instead ignored without an error, so none of the groups it lists are applied. Check which OpenSSL version the server uses first (for example with `openssl version` or `nginx -V`), and omit `X25519MLKEM768` from the list on older versions.\n\nFor OpenSSL, the list of enabled groups can be configured in `openssl.cnf`. For example\n\n```\nopenssl_conf = openssl_init\n[openssl_init]\nssl_conf = ssl_module\n[ssl_module]\nsystem_default = tls_system_default\n[tls_system_default]\nGroups = X25519MLKEM768:x25519:prime256v1:x448:ffdhe2048:ffdhe3072\n```\n\nAn Apache configuration would look like\n\n```\nSSLOpenSSLConfCmd Curves X25519MLKEM768:X25519:prime256v1:secp384r1\n```\n\nThe same group on NGINX would look like the following\n\n```\nssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;\n```\n\nFor TLS 1.2 or earlier versions it is recommended not to set Diffie-Hellman parameters."
+    },
+    {
+      "doc_id": "tls_http_hardening__tv_0",
+      "domain": "tls_http_hardening",
+      "heading": "The Default Context: A Guide to Using and Customizing Python's ssl.create_default_context()",
+      "url": "https://runebook.dev/en/docs/python/library/ssl/ssl.create_default_context",
+      "content": "`import ssl # --- Alternative Method: Enforcing Modern TLS --- # Get the secure default context first context = ssl.create_default_context() # Enforce a minimum of TLS 1.2 (or even TLS 1.3 if needed) # ssl.TLSVersion.TLSv1_2 is a reliable minimum for modern security context.minimum_version = ssl.TLSVersion.TLSv1_2 # You can also set a maximum version if you know the server is incompatible with the newest # context.maximum_version = ssl.TLSVersion.TLSv1_2 print(f\"Context minimum TLS version set [...] If the server requires client-side authentication (a mutual TLS/SSL connection), and you don't provide a client certificate, the connection will fail.\n\nYou need to provide the context with the location of your private key and your public certificate file.\n\nSample Code [...] TLS version set to: {context.minimum_version.name}\") # Use the modified 'context'`"
+    },
+    {
+      "doc_id": "tls_http_hardening__tv_1",
+      "domain": "tls_http_hardening",
+      "heading": "Medium",
+      "url": "https://medium.com/@cumulus13/building-bulletproof-ssl-tls-connections-in-python-a-developers-guide-to-secure-socket-4cb1c2d9544e",
+      "content": "`def run_client(): with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock: context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH) context.minimum_version = ssl.TLSVersion.TLSv1_2 context.load_verify_locations(\"server.crt\") context.verify_mode = ssl.CERT_REQUIRED context.set_ciphers('ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384') with context.wrap_socket(sock, server_hostname=HOST) as ssock: ssock.connect((HOST, PORT)) # Now we're talking through an encrypted tunnel!`"
+    },
+    {
+      "doc_id": "tls_http_hardening__tv_2",
+      "domain": "tls_http_hardening",
+      "heading": "[Python-Dev] Verification of SSL cert and hostname made easy",
+      "url": "https://groups.google.com/g/dev-python/c/sIV_8-LGMWo",
+      "content": "> The default settings for all stdlib modules will still be verify\\_mode =   \n> CERT\\_NONE and check\\_hostname = False for maximum backward compatibility.   \n> Python 3.4 comes with a new function ssl.create\\_default\\_context() that   \n> returns a new context with best practice settings and loaded root CA   \n> certs. The settings are TLS 1.0, no weak and insecure ciphers (no MD5,   \n> no RC4), no compression (CRIME attack), CERT\\_REQUIRED and check\\_hostname   \n> = True (for client side only). [...] versions lack SNI support. The ssl module raises an exception for   \nserver\\_hostname if SNI is not supported.   \n   \n   \nThe default settings for all stdlib modules will still be verify\\_mode =   \nCERT\\_NONE and check\\_hostname = False for maximum backward compatibility.   \nPython 3.4 comes with a new function ssl.create\\_default\\_context() that   \nreturns a new context with best practice settings and loaded root CA   \ncerts. The settings are TLS 1.0, no weak and insecure ciphers (no MD5,"
+    }
+  ]
+}

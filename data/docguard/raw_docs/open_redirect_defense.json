@@ -1,0 +1,73 @@
+{
+  "domain": "open_redirect_defense",
+  "split": "train",
+  "title": "Unvalidated Redirects & Forwards Prevention",
+  "crawled_at": "2026-12-05T07:10:17.143898+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "open_redirect_defense__doc_0",
+      "domain": "open_redirect_defense",
+      "heading": "Unvalidated Redirects & Forwards Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html#unvalidated-redirects-and-forwards-cheat-sheet)"
+    },
+    {
+      "doc_id": "open_redirect_defense__doc_1",
+      "domain": "open_redirect_defense",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html\\#introduction \"Permanent",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "content": "Unvalidated redirects and forwards are possible when a web application accepts untrusted input that could cause the web application to redirect the request to a URL contained within untrusted input. By modifying untrusted URL input to a malicious site, an attacker may successfully launch a phishing scam and steal user credentials.\n\nBecause the server name in the modified link is identical to the original site, phishing attempts may have a more trustworthy appearance. Unvalidated redirect and forward attacks can also be used to maliciously craft a URL that would pass the application's access control check and then forward the attacker to privileged functions that they would normally not be able to access."
+    },
+    {
+      "doc_id": "open_redirect_defense__doc_2",
+      "domain": "open_redirect_defense",
+      "heading": "Safe URL Redirects [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html\\#safe-url-redirect",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "content": "When we want to redirect a user automatically to another page (without an action of the visitor such as clicking on a hyperlink) you might implement a code such as the following:\n\nJava\n\n```\nresponse.sendRedirect(\"http://www.mysite.com\");\n```\n\nPHP\n\n```\n<?php\n/*\u00a0Redirect\u00a0browser\u00a0*/\nheader(\"Location:\u00a0http://www.mysite.com\");\n/* Exit to prevent the rest of the code from executing */\nexit;\n?>\n```\n\nASP .NET\n\n```\nResponse.Redirect(\"~/folder/Login.aspx\")\n```\n\nRails\n\n```\nredirect_to\u00a0login_path\n```\n\nRust actix web\n\n```\n  Ok(HttpResponse::Found()\n        .insert_header((header::LOCATION, \"https://mysite.com/\"))\n        .finish())\n```\n\nIn the examples above, the URL is being explicitly declared in the code and cannot be manipulated by an attacker."
+    },
+    {
+      "doc_id": "open_redirect_defense__doc_3",
+      "domain": "open_redirect_defense",
+      "heading": "Dangerous URL Redirect Example 1 [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html\\#dan",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "content": "The following Java code receives the URL from the parameter named `url` ( [GET or POST](https://docs.oracle.com/javaee/7/api/javax/servlet/ServletRequest.html#getParameter-java.lang.String-)) and redirects to that URL:\n\n```\nresponse.sendRedirect(request.getParameter(\"url\"));\n```\n\nThe following PHP code obtains a URL from the query string (via the parameter named `url`) and then redirects the user to that URL. Additionally, the PHP code after this `header()` function will continue to execute, so if the user configures their browser to ignore the redirect, they may be able to access the rest of the page.\n\n```\n$redirect_url\u00a0=\u00a0$_GET['url'];\nheader(\"Location:\u00a0\"\u00a0.\u00a0$redirect_url);\n```\n\nA similar example of C# .NET Vulnerable Code:\n\n```\nstring\u00a0url\u00a0=\u00a0request.QueryString[\"url\"];\nResponse.Redirect(url);\n```\n\nAnd in Rails:\n\n```\nredirect_to\u00a0params[:url]\n```\n\nRust actix web\n\n```\n  Ok(HttpResponse::Found()\n        .insert_header((header::LOCATION, query_string.path.as_str()))\n        .finish())\n```\n\nThe above code is vulnerable to an attack if no validation or extra method controls are applied to verify the certainty of the URL. This vulnerability could be used as part of a phishing scam by redirecting users to a malicious site.\n\nIf no validation is applied, a malicious user could create a hyperlink to redirect your users to an unvalidated malicious website, for example:\n\n```\n http://example.com/example.php?url=http://malicious.example.com\n```\n\nThe user sees the link directing to the original trusted site (`example.com`) and does not realize the redirection that could take place"
+    },
+    {
+      "doc_id": "open_redirect_defense__doc_4",
+      "domain": "open_redirect_defense",
+      "heading": "Dangerous URL Redirect Example 2 [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html\\#dan",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "content": "[ASP .NET MVC 1 & 2 websites](https://docs.microsoft.com/en-us/aspnet/mvc/overview/security/preventing-open-redirection-attacks) are particularly vulnerable to open redirection attacks. In order to avoid this vulnerability, you need to apply MVC 3.\n\nThe code for the LogOn action in an ASP.NET MVC 2 application is shown below. After a successful login, the controller returns a redirect to the returnUrl. You can see that no validation is being performed against the returnUrl parameter.\n\nASP.NET MVC 2 LogOn action in `AccountController.cs` (see Microsoft Docs link provided above for the context):\n\n```\n[HttpPost]\n public ActionResult LogOn(LogOnModel model, string returnUrl)\n {\n   if (ModelState.IsValid)\n   {\n     if (MembershipService.ValidateUser(model.UserName, model.Password))\n     {\n       FormsService.SignIn(model.UserName, model.RememberMe);\n       if (!String.IsNullOrEmpty(returnUrl))\n       {\n         return Redirect(returnUrl);\n       }\n       else\n       {\n         return RedirectToAction(\"Index\", \"Home\");\n       }\n     }\n     else\n     {\n       ModelState.AddModelError(\"\", \"The user name or password provided is incorrect.\");\n     }\n   }\n\n   // If we got this far, something failed, redisplay form\n   return View(model);\n }\n```"
+    },
+    {
+      "doc_id": "open_redirect_defense__doc_5",
+      "domain": "open_redirect_defense",
+      "heading": "Dangerous Forward Example [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html\\#dangerous-",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "content": "When applications allow user input to forward requests between different parts of the site, the application must check that the user is authorized to access the URL, perform the functions it provides, and it is an appropriate URL request.\n\nIf the application fails to perform these checks, an attacker crafted URL may pass the application's access control check and then forward the attacker to an administrative function that is not normally permitted.\n\nExample:\n\n```\nhttp://www.example.com/function.jsp?fwd=admin.jsp\n```\n\nThe following code is a Java servlet that will receive a `GET` request with a URL parameter named `fwd` in the request to forward to the address specified in the URL parameter. The servlet will retrieve the URL parameter value [from the request](https://docs.oracle.com/javaee/7/api/javax/servlet/ServletRequest.html#getParameter-java.lang.String-) and complete the server-side forward processing before responding to the browser.\n\n```\npublic class ForwardServlet extends HttpServlet\n{\n  protected void doGet(HttpServletRequest request, HttpServletResponse response)\n                    throws ServletException, IOException {\n    String query = request.getQueryString();\n    if (query.contains(\"fwd\"))\n    {\n      String fwd = request.getParameter(\"fwd\");\n      try\n      {\n        request.getRequestDispatcher(fwd).forward(request, response);\n      }\n      catch (ServletException e)\n      {\n        e.printStackTrace();\n      }\n    }\n  }\n}\n```"
+    },
+    {
+      "doc_id": "open_redirect_defense__tv_0",
+      "domain": "open_redirect_defense",
+      "heading": "Open Redirect | OWASP Foundation",
+      "url": "https://community.owasp.org/attacks/open_redirect",
+      "content": "fromurllib.parse import urlparse ALLOWED_HOSTS ={\"example.com\",\"www.example.com\"} @ app. route(\"/login\", methods =[\"GET\", \"POST\"]) def login(): next_url = request. args. get(\"next\",\"/\") if request. method == \"POST\" and authenticate(request. form): session[\"user\"] = request. form[\"username\"]# Validate: only allow relative paths or URLs on allowed hosts parsed = urlparse(next_url) if parsed. netloc and parsed. netloc not in ALLOWED_HOSTS: next_url =\"/\" return redirect(next_url) return [...] Use your language\u2019s built-in URL parsing functions. Never parse or validate URLs with string operations (startsWith, contains, regex). Use standard library functions like Python\u2019s `urllib.parse.urlparse`, JavaScript\u2019s `new URL()`, or Java\u2019s `java.net.URI`. These handle encoding, authority components, and edge cases that manual parsing will miss. [...] These bypasses demonstrate why blocklist and simple string-matching approaches are insufficient. Proper URL parsing and strict allowlist validation are required.\n\n### Example 3 \u2014 OAuth token theft via open redirect\n\nAn open redirect can be chained with OAuth to steal authorization codes. This attack exploits OAuth implementations that do not enforce exact `redirect_uri` matching or do not require PKCE."
+    },
+    {
+      "doc_id": "open_redirect_defense__tv_1",
+      "domain": "open_redirect_defense",
+      "heading": "Open Redirect | OWASP Foundation",
+      "url": "https://owasp.org/www-community/attacks/open_redirect",
+      "content": "`from urllib.parse import urlparse\nALLOWED_HOSTS = {\"example.com\", \"www.example.com\"}\n@app.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\nnext_url = request.args.get(\"next\", \"/\")\nif request.method == \"POST\" and authenticate(request.form):\nsession[\"user\"] = request.form[\"username\"]\n# Validate: only allow relative paths or URLs on allowed hosts\n parsed = urlparse(next_url)\nif parsed.netloc and parsed.netloc not in ALLOWED_HOSTS:\nnext_url = \"/\"\nreturn redirect(next_url) [...] ` protected]/path`\n`example.com`\n`evil.com`\n`//evil.com`\n`evil.com`\n`/login?next=https%3A%2F%2Fevil.com`\n`\n`\n`\\`\n`\n`evil.com`\n\nThese bypasses demonstrate why blocklist and simple string-matching approaches are insufficient. Proper URL parsing and strict allowlist validation are required.\n\n### Example 3 \u2014 OAuth token theft via open redirect"
+    },
+    {
+      "doc_id": "open_redirect_defense__tv_2",
+      "domain": "open_redirect_defense",
+      "heading": "Open Redirect Cheat Sheet \u2014 Payloads, OAuth Token Leaks & Defenses | Vulnsy | Vulnsy",
+      "url": "https://www.vulnsy.com/cheat-sheets/open-redirect",
+      "content": "When you must accept a URL, parse it with a known-good parser (URL in Node, urllib in Python) and compare parsed.host against an allowlist using exact equality, not substring or regex. Force scheme to https. Reject userinfo, backslashes, and percent-encoded slashes/backslashes before parsing."
+    }
+  ]
+}

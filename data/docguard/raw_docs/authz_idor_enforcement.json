@@ -1,0 +1,73 @@
+{
+  "domain": "authz_idor_enforcement",
+  "split": "train",
+  "title": "Authorization & Insecure Direct Object Reference (IDOR) Prevention",
+  "crawled_at": "2026-12-05T07:09:37.563549+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "authz_idor_enforcement__doc_0",
+      "domain": "authz_idor_enforcement",
+      "heading": "Authorization & Insecure Direct Object Reference (IDOR) Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html#insecure-direct-object-reference-prevention-cheat-sheet)"
+    },
+    {
+      "doc_id": "authz_idor_enforcement__doc_1",
+      "domain": "authz_idor_enforcement",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html\\#introduction \"",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "content": "Insecure Direct Object Reference (IDOR) is a vulnerability that arises when attackers can access or modify objects by manipulating identifiers used in a web application's URLs or parameters. It occurs due to missing access control checks, which fail to verify whether a user should be allowed to access specific data.\n\nThere are three ingredients to an IDOR:\n\n1. An **object** such as an account, document, support ticket, transaction or partner profile.\n2. A **reference** to that object in the form of an ID, UUID, account number, token or slug.\n3. A **missing object-level authorization check** that allows a user to access or manipulate an object they should not be able to access."
+    },
+    {
+      "doc_id": "authz_idor_enforcement__doc_2",
+      "domain": "authz_idor_enforcement",
+      "heading": "Examples [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html\\#examples \"Permanen",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "content": "For instance, when a user accesses their profile, the application might generate a URL like this:\n\n```\nhttps://example.org/users/123\n```\n\nThe 123 in the URL is a direct reference to the user's record in the database, often represented by the primary key. If an attacker changes this number to 124 and gains access to another user's information, the application is vulnerable to Insecure Direct Object Reference. This happens because the app didn't properly check if the user had permission to view data for user 124 before displaying it.\n\nIn some cases, the identifier may not be in the URL, but rather in the POST body, as shown in the following example:\n\n```\n<form action=\"/update_profile\" method=\"post\">\n  <!-- Other fields for updating name, email, etc. -->\n  <input type=\"hidden\" name=\"user_id\" value=\"12345\">\n  <button type=\"submit\">Update Profile</button>\n</form>\n```\n\nIn this example, the application allows users to update their profiles by submitting a form with the user ID in a hidden field. If the app doesn't perform proper access control on the server-side, attackers can manipulate the \"user\\_id\" field to modify profiles of other users without authorization.\n\nIDORs however are not limited to user profiles and sequential IDs. For instance:\n\n```\nGET /documents/annual-report.pdf\n```\n\nIn this example, the filename acts as the object reference. If an attacker modifies the filename to another valid document, such as:\n\n```\nGET /documents/financial-statement.pdf\n```\n\nand gains access to a document belonging to another user, the application is vulnerable to IDOR. Object references are not limited to numeric identifiers and may include filenames, account numbers, tokens, or other values."
+    },
+    {
+      "doc_id": "authz_idor_enforcement__doc_3",
+      "domain": "authz_idor_enforcement",
+      "heading": "Identifier complexity [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html\\#ident",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "content": "In some cases, using more complex identifiers like GUIDs can make it practically impossible for attackers to guess valid values. However, even with complex identifiers, access control checks are essential. If attackers obtain URLs for unauthorized objects, the application should still block their access attempts."
+    },
+    {
+      "doc_id": "authz_idor_enforcement__doc_4",
+      "domain": "authz_idor_enforcement",
+      "heading": "Verifying access controls [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html\\#v",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "content": "When testing for IDOR vulnerabilities, it is useful to create multiple user accounts with different authorization scopes. This allows developers and testers to verify that object-level authorization checks are consistently enforced.\n\nFor example:\n\n1. Create User A and User B.\n2. Create objects owned by each user (documents, support tickets, invoices, etc.).\n3. Authenticate as User A and attempt to access User B's objects by modifying object references in requests.\n4. Verify that the application denies unauthorized access regardless of whether the object identifier is predictable or unguessable.\n\nThis verification should be performed for all operations involving object references, including read, create, update, delete, export, and administrative actions."
+    },
+    {
+      "doc_id": "authz_idor_enforcement__doc_5",
+      "domain": "authz_idor_enforcement",
+      "heading": "Mitigation [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html\\#mitigation \"Perm",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "content": "To mitigate IDOR, implement access control checks for each object that users try to access. Web frameworks often provide ways to facilitate this. Additionally, use complex identifiers as a defense-in-depth measure, but remember that access control is crucial even with these identifiers.\n\nAvoid exposing identifiers in URLs and POST bodies if possible. Instead, determine the currently authenticated user from session information. When using multi-step flows, pass identifiers in the session to prevent tampering.\n\nWhen looking up objects based on primary keys, use datasets that users have access to. For example, in Ruby on Rails:\n\n```"
+    },
+    {
+      "doc_id": "authz_idor_enforcement__tv_0",
+      "domain": "authz_idor_enforcement",
+      "heading": "Broken Access Control \u2014 IDOR, Privilege Escalation & RBAC Explained (OWASP #1)",
+      "url": "https://www.youtube.com/watch?v=fXCSnbEsbuk",
+      "content": "These are not rules to memorize, rather patterns that you internalize. Deny by default. Don't block known bad actors, allow known good ones. The difference is block list versus allow list. One unknown bad actor slips through a block list, but none slip through an allow list. Check ownership on every single request, not just on the list endpoint, on the detail endpoint, edit endpoint, delete endpoint, everyone. Centralize your checks in middleware. Scattered permission logic means one route [...] means one route always gets missed. One function applied at the router level closes that gap. Deny by default check ownership use middleware. Miss any one of these and you have bug. Four concepts. One mental model are back roles grant permissions. [...] a mistake that's everywhere. The delete button is hidden for non-admins in the front end. The developer ships it and moves on. The API endpoint behind that button has no permission check. The attacker opens Dave Tools, finds the endpoint in network traffic, runs curl. The UI was never part of their plan. Hiding UI elements is UX. It is not security. The check must live on the server on every request regardless of what the front end shows or hides. Three principles to remember. These are not"
+    },
+    {
+      "doc_id": "authz_idor_enforcement__tv_1",
+      "domain": "authz_idor_enforcement",
+      "heading": "Access Control and Authorization | OWASP/CheatSheetSeries | DeepWiki",
+      "url": "https://deepwiki.com/OWASP/CheatSheetSeries/10.4-access-control-and-authorization",
+      "content": "`Resource Access Flow: 1. Authenticate user (verify session/token) 2. Fetch resource from database 3. Check ownership: resource.ownerID == user.id 4. If not owner, check override permissions (ADMIN role) 5. Allow or deny based on checks`\n\nDatabase Query Patterns:\n\nResources may be organized hierarchically, requiring inheritance of permissions.\n\nAuthorization Logic: [...] `Every API endpoint MUST include: 1. Authentication check (who are you?) 2. Authorization check (can you perform this action?) 3. Resource ownership check (do you own this resource?) Example: POST /api/admin/deleteUser \u2192 Check session valid (authentication) \u2192 Check user.hasRole('ADMIN') (authorization) \u2192 Check targetUser.deletable (business rule)`\n\nSources: cheatsheets/Abuse\\_Case\\_Cheat\\_Sheet.md351-354\n\nManipulating URLs to access unauthorized paths.\n\nExample Attack Scenarios: [...] ACLs directly associate users/groups with specific permissions on specific resources.\n\nIDOR occurs when an application exposes a direct reference to an internal object (file, database record, URL) without proper authorization checks.\n\nIDOR Prevention Strategies:\n\nIndirect Reference Maps: Use opaque tokens instead of direct database IDs\n\n`token=8a7f9d2e8a7f9d2e \u2192 recordID=123, userID=123`\n\nPer-User Resource Checks: Always verify resource ownership"
+    },
+    {
+      "doc_id": "authz_idor_enforcement__tv_2",
+      "domain": "authz_idor_enforcement",
+      "heading": "bug-bounty-handbook/08-access-control-idor.md at main \u00b7 mirshad0w/bug-bounty-handbook \u00b7 GitHub",
+      "url": "https://github.com/mirshad0w/bug-bounty-handbook/blob/main/08-access-control-idor.md",
+      "content": "- Broken access control is a missing server-side policy check \u2014 \"you're logged in\" is not \"you're allowed.\" It sits at #1 on the OWASP Top 10 and API Top 10.\n- IDOR = a client-supplied reference used without an ownership check. Every IDOR is one missing `AND owner = current_user`.\n- You cannot find horizontal bugs with one account. The two-account matrix is the method; Autorize is the accelerator.\n- Hiding a reference (UUID, opaque handle, hidden button) is not checking it."
+    }
+  ]
+}

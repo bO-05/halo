@@ -1,0 +1,73 @@
+{
+  "domain": "path_traversal",
+  "split": "train",
+  "title": "Path Traversal Prevention & Python pathlib Confinement",
+  "crawled_at": "2026-12-05T07:08:36.290097+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "path_traversal__doc_0",
+      "domain": "path_traversal",
+      "heading": "Overview",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "content": "A path traversal attack (also known as directory traversal) aims to\naccess files and directories that are stored outside the web root\nfolder. By manipulating variables that reference files with\n\u201cdot-dot-slash (../)\u201d sequences and its variations or by using\nabsolute file paths, it may be possible to access arbitrary files and\ndirectories stored on file system including application source code or\nconfiguration and critical system files. It should be noted that access\nto files is limited by system operational access control (such as in the\ncase of locked or in-use files on the Microsoft Windows operating\nsystem).\n\nThis attack is also known as \u201cdot-dot-slash\u201d, \u201cdirectory traversal\u201d,\n\u201cdirectory climbing\u201d and \u201cbacktracking\u201d."
+    },
+    {
+      "doc_id": "path_traversal__doc_1",
+      "domain": "path_traversal",
+      "heading": "How to Avoid Path Traversal Vulnerabilities",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "content": "All but the most simple web applications have to include local resources, such as images, themes, other scripts, and so on. Every time a resource or file is included by the application, there is a risk that an attacker may be able to include a file or remote resource you didn\u2019t authorize."
+    },
+    {
+      "doc_id": "path_traversal__doc_2",
+      "domain": "path_traversal",
+      "heading": "How to identify if you are vulnerable",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "content": "- Be sure you understand how the underlying operating system will process filenames handed off to it.\n- Don\u2019t store sensitive configuration files inside the web root\n- For Windows IIS servers, the web root should not be on the system disk, to prevent recursive traversal back to system directories."
+    },
+    {
+      "doc_id": "path_traversal__doc_3",
+      "domain": "path_traversal",
+      "heading": "How to protect yourself",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "content": "- Prefer working without user input when using file system calls\n- Use indexes rather than actual portions of file names when templating or using language files (ie value 5 from the user submission = Czechoslovakian, rather than expecting the user to return \u201cCzechoslovakian\u201d)\n- Ensure the user cannot supply all parts of the path \u2013 surround it with your path code\n- Validate the user\u2019s input by only accepting known good \u2013 do not sanitize the data\n- Use chrooted jails and code access policies to restrict where the files can be obtained or saved to\n- If forced to use user input for file operations, normalize the input before using in file io API\u2019s, such as [normalize()](https://docs.oracle.com/javase/8/docs/api/java/net/URI.html#normalize--)."
+    },
+    {
+      "doc_id": "path_traversal__doc_4",
+      "domain": "path_traversal",
+      "heading": "How to Test for Path Traversal Vulnerabilities",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "content": "See the [OWASP Testing Guide](https://wstg.owasp.org/) article on how to\n[test for path traversal vulnerabilities](https://github.com/OWASP/wstg/blob/master/document/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include.md)."
+    },
+    {
+      "doc_id": "path_traversal__doc_5",
+      "domain": "path_traversal",
+      "heading": "Request variations",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "content": "Encoding and double encoding:\n\n- `%2e%2e%2f` represents `../`\n- `%2e%2e/` represents `../`\n- `..%2f` represents `../`\n- `%2e%2e%5c` represents `..\\`\n- `%2e%2e\\` represents `..\\`\n- `..%5c` represents `..\\`\n- `%252e%252e%255c` represents `..\\`\n- `..%255c` represents `..\\`\n\nand so on."
+    },
+    {
+      "doc_id": "path_traversal__tv_0",
+      "domain": "path_traversal",
+      "heading": "Python pathlib \u5b89\u5168\u9650\u5236\u76ee\u5f55\uff1aresolve()\u3001is_relative_to() \u4e0e\u7b26\u53f7\u94fe\u63a5\u8fb9\u754c-\u4e91\u793e\u533a-\u534e\u4e3a\u4e91",
+      "url": "https://bbs.huaweicloud.com/blogs/535619",
+      "content": "\u793a\u4f8b\u9700\u8981 Python 3.9 \u6216\u66f4\u65b0\u7248\u672c\uff08`Path.is_relative_to()` \u4ece 3.9 \u8d77\u63d0\u4f9b\uff09\u3002\u8c03\u7528\u8005\u987b\u63d0\u4f9b\u5df2\u5b58\u5728\u7684\u57fa\u51c6\u76ee\u5f55\uff1b\u672c\u4f8b\u6ca1\u6709\u5728\u51fd\u6570\u4e2d\u989d\u5916\u9a8c\u8bc1\u8be5\u8def\u5f84\u662f\u5426\u4e3a\u76ee\u5f55\u3002\u6d4b\u8bd5\u5305\u542b\u521b\u5efa\u7b26\u53f7\u94fe\u63a5\uff0c\u8fd0\u884c\u73af\u5883\u987b\u652f\u6301\u6b64\u64cd\u4f5c\u4e14\u62e5\u6709\u76f8\u5e94\u6743\u9650\u3002\u8f93\u5165\u8def\u5f84\u6309\u8fd0\u884c\u5e73\u53f0\u7684\u8def\u5f84\u8bed\u6cd5\u89e3\u91ca\uff0c\u4e0d\u7528\u4e8e\u8de8\u5e73\u53f0\u89e3\u6790\u5176\u4ed6\u7cfb\u7edf\u7684\u8def\u5f84\u683c\u5f0f\u3002\n\n## \u5148\u533a\u5206\u4e09\u4e2a\u52a8\u4f5c\n\n`Path` \u7684\u62fc\u63a5\u53ea\u662f\u8def\u5f84\u8fd0\u7b97\uff0c\u4e0d\u4f1a\u81ea\u52a8\u963b\u6b62\u8d8a\u754c\u3002\u4f8b\u5982\uff0c`base / \"../outside.txt\"` \u4ecd\u7136\u662f\u4e00\u4e2a\u5408\u6cd5\u7684 `Path` \u5bf9\u8c61\u3002\u5b89\u5168\u68c0\u67e5\u5fc5\u987b\u662f\u663e\u5f0f\u6b65\u9aa4\u3002\n\n\u7b2c\u4e00\uff0c\u4f7f\u7528 `Path(user_value).is_absolute()` \u62d2\u7edd\u7edd\u5bf9\u8def\u5f84\u3002\u5426\u5219\u7528\u6237\u4f20\u5165 `/` \u65f6\uff0c\u62fc\u63a5\u64cd\u4f5c\u53ef\u80fd\u76f4\u63a5\u91c7\u7528\u8fd9\u4e2a\u7edd\u5bf9\u8def\u5f84\uff0c\u800c\u4e0d\u662f\u628a\u5b83\u5f53\u4f5c `base` \u7684\u5b50\u8def\u5f84\u3002\n\n\u7b2c\u4e8c\uff0c\u5bf9\u57fa\u51c6\u76ee\u5f55\u8c03\u7528 `resolve(strict=True)`\u3002\u8fd9\u8868\u793a\u57fa\u51c6\u76ee\u5f55\u5fc5\u987b\u5df2\u7ecf\u5b58\u5728\uff0c\u5e76\u4e14\u5f97\u5230\u89c4\u8303\u5316\u540e\u7684\u7edd\u5bf9\u8def\u5f84\u3002\u82e5\u57fa\u51c6\u76ee\u5f55\u4e0d\u5b58\u5728\u6216\u65e0\u6cd5\u89e3\u6790\uff0c\u51fd\u6570\u5e94\u5f53\u5931\u8d25\uff0c\u800c\u4e0d\u662f\u628a\u4e00\u4e2a\u672a\u7ecf\u786e\u8ba4\u7684\u76ee\u5f55\u5f53\u4f5c\u5b89\u5168\u8fb9\u754c\u3002 [...] \u8fd9\u91cc\u7684\u201c\u76ee\u5f55\u5185\u201d\u5305\u542b\u57fa\u51c6\u76ee\u5f55\u672c\u8eab\uff1a`is_relative_to(base_resolved)` \u5bf9\u76f8\u7b49\u8def\u5f84\u4e5f\u4f1a\u8fd4\u56de\u771f\u3002\u5982\u679c\u4e1a\u52a1\u53ea\u5141\u8bb8\u6587\u4ef6\u800c\u4e0d\u5141\u8bb8\u76ee\u5f55\uff0c\u4ecd\u9700\u5728\u6253\u5f00\u6216\u521b\u5efa\u524d\u989d\u5916\u68c0\u67e5\u7c7b\u578b\uff0c\u5e76\u5904\u7406\u7ade\u6001\u6761\u4ef6\u3002\n\n## \u8fd9\u4e2a\u68c0\u67e5\u4e0d\u80fd\u66ff\u4ee3\u5b89\u5168\u6253\u5f00\n\n\u8def\u5f84\u68c0\u67e5\u548c\u540e\u7eed\u4f7f\u7528\u4e4b\u95f4\u5b58\u5728\u65f6\u95f4\u7a97\u53e3\uff1a\u68c0\u67e5\u901a\u8fc7\u540e\uff0c\u5176\u4ed6\u8fdb\u7a0b\u53ef\u80fd\u66ff\u6362\u76ee\u5f55\u9879\u6216\u7b26\u53f7\u94fe\u63a5\u3002\u5bf9\u4e8e\u4e0d\u53ef\u4fe1\u591a\u8fdb\u7a0b\u73af\u5883\uff0c\u4e0d\u80fd\u628a\u201c\u5148 `resolve()`\u3001\u518d `open()`\u201d\u5f53\u4f5c\u65e0\u7ade\u6001\u7684\u6700\u7ec8\u9632\u62a4\u3002\u5e94\u6839\u636e\u5e73\u53f0\u548c\u5a01\u80c1\u6a21\u578b\u4f7f\u7528\u66f4\u4e25\u683c\u7684\u6587\u4ef6\u63cf\u8ff0\u7b26\u76f8\u5bf9\u6253\u5f00\u65b9\u6848\uff0c\u5e76\u9650\u5236\u6743\u9650\uff1bLinux \u4e0b\u5e38\u89c1\u7684 `openat`/`openat2` \u80fd\u529b\u5e76\u4e0d\u662f `pathlib` \u672c\u8eab\u63d0\u4f9b\u7684\u8de8\u5e73\u53f0\u62bd\u8c61\u3002\n\n\u53e6\u5916\uff0c`resolve()` \u89e3\u6790\u7684\u662f\u5f53\u524d\u6587\u4ef6\u7cfb\u7edf\u53ef\u89c1\u7684\u8def\u5f84\u3002\u6302\u8f7d\u70b9\u3001\u6743\u9650\u3001\u7f51\u7edc\u6587\u4ef6\u7cfb\u7edf\u548c\u4e0d\u540c\u64cd\u4f5c\u7cfb\u7edf\u7684\u7b26\u53f7\u94fe\u63a5\u89c4\u5219\uff0c\u90fd\u53ef\u80fd\u5e26\u6765\u989d\u5916\u5dee\u5f02\u3002\u672c\u6587\u4ee3\u7801\u9a8c\u8bc1\u7684\u662f\u6807\u51c6\u5e93\u8def\u5f84\u5173\u7cfb\u548c\u672c\u5730\u4e34\u65f6\u76ee\u5f55\u4e2d\u7684\u7b26\u53f7\u94fe\u63a5\u8fb9\u754c\uff0c\u4e0d\u5ba3\u79f0\u66ff\u4ee3\u64cd\u4f5c\u7cfb\u7edf\u7ea7\u6c99\u7bb1\u3002 [...] \u7b2c\u4e09\uff0c\u5bf9\u5019\u9009\u8def\u5f84\u8c03\u7528 `resolve(strict=False)`\uff0c\u518d\u7528 `candidate.is_relative_to(base_resolved)` \u5224\u65ad\u5305\u542b\u5173\u7cfb\u3002`strict=False` \u5141\u8bb8\u201c\u51c6\u5907\u521b\u5efa\u4f46\u76ee\u524d\u8fd8\u4e0d\u5b58\u5728\u201d\u7684\u76ee\u6807\u901a\u8fc7\u89e3\u6790\uff1b\u5df2\u5b58\u5728\u7684\u4e2d\u95f4\u76ee\u5f55\u548c\u7b26\u53f7\u94fe\u63a5\u4ecd\u4f1a\u88ab\u89e3\u6790\u3002\u56e0\u6b64\uff0c\u6307\u5411\u57fa\u51c6\u76ee\u5f55\u5916\u7684\u7b26\u53f7\u94fe\u63a5\u4f1a\u5728\u6bd4\u8f83\u65f6\u66b4\u9732\u51fa\u6765\u3002\n\n`is_relative_to()` \u5224\u65ad\u7684\u662f\u8def\u5f84\u5173\u7cfb\uff0c\u4e0d\u662f\u5b57\u7b26\u4e32\u524d\u7f00\u5173\u7cfb\u3002\u4e0d\u80fd\u7528 `str(candidate).startswith(str(base))` \u4ee3\u66ff\uff0c\u56e0\u4e3a `/data/app2` \u53ef\u80fd\u53ea\u662f\u5b57\u7b26\u4e32\u4e0a\u4ee5 `/data/app` \u5f00\u5934\uff0c\u5374\u4e0d\u662f\u5b83\u7684\u5b50\u76ee\u5f55\u3002\n\n## \u5b8c\u6574\u53ef\u8fd0\u884c\u4ee3\u7801\n\n\u4ee5\u4e0b\u4ee3\u7801\u53ef\u4fdd\u5b58\u4e3a `path_guard.py`\uff1a"
+    },
+    {
+      "doc_id": "path_traversal__tv_1",
+      "domain": "path_traversal",
+      "heading": "Sanitize a file path against directory traversal in python \u00b7 GitHub",
+      "url": "https://gist.github.com/kousu/bf5610187b608d79d415b1436091ab2d",
+      "content": "`sudo mkdir -p /var/www/app/uploads` `>>> def is_safe(base, target): ... base = pathlib.Path(base) ... target = pathlib.Path(target) ... ... ... try: ... return (base/target.parent).resolve(strict=True).is_relative_to(base) ... except FileNotFoundError: ... return False # not safe, someone tried >>> is_safe(\"/var/www/app/uploads\", \"../../../etc/passwd\") False >>> is_safe(\"/var/www/app/uploads\", \"/etc/passwd\") False >>> is_safe(\"/var/www/app/uploads\", \"some_nonexistent_file.txt\") True >>> [...] '.test/baz' >>> sanitize_path('qux') 'qux' \"\"\" # - pretending to chroot to the current directory # - cancelling all redundant paths (/.. = /) # - making the path relative return Path(\"/\", path).resolve().relative_to(\"/\").as_posix() if __name__ == '__main__': import doctest doctest.testmod()`"
+    },
+    {
+      "doc_id": "path_traversal__tv_2",
+      "domain": "path_traversal",
+      "heading": "Sanitize a file path against directory traversal in python \u00b7 GitHub",
+      "url": "https://gist.github.com/kousu/bf5610187b608d79d415b1436091ab2d?permalink_comment_id=5621742",
+      "content": "`sudo mkdir -p /var/www/app/uploads` `>>> def is_safe(base, target): ... base = pathlib.Path(base) ... target = pathlib.Path(target) ... ... ... try: ... return (base/target.parent).resolve(strict=True).is_relative_to(base) ... except FileNotFoundError: ... return False # not safe, someone tried >>> is_safe(\"/var/www/app/uploads\", \"../../../etc/passwd\") False >>> is_safe(\"/var/www/app/uploads\", \"/etc/passwd\") False >>> is_safe(\"/var/www/app/uploads\", \"some_nonexistent_file.txt\") True >>>"
+    }
+  ]
+}

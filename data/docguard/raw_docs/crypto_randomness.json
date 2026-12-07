@@ -1,0 +1,73 @@
+{
+  "domain": "crypto_randomness",
+  "split": "train",
+  "title": "Cryptographic Randomness & Python secrets Module Best Practices",
+  "crawled_at": "2026-12-05T07:09:15.663423+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "crypto_randomness__doc_0",
+      "domain": "crypto_randomness",
+      "heading": "Navigation",
+      "url": "https://docs.python.org/3.12/library/secrets.html",
+      "content": "- [index](https://docs.python.org/3.12/genindex.html \"General Index\")\n- [modules](https://docs.python.org/3.12/py-modindex.html \"Python Module Index\") \\|\n- [next](https://docs.python.org/3.12/library/allos.html \"Generic Operating System Services\") \\|\n- [previous](https://docs.python.org/3.12/library/hmac.html \"hmac \u2014 Keyed-Hashing for Message Authentication\") \\|\n- ![Python logo](https://docs.python.org/3.12/_static/py.svg)\n- [Python](https://www.python.org/) \u00bb\n- German \\| DeutschGreek \\| \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03acEnglishSpanish \\| espa\u00f1olPersian \\| \u0641\u0627\u0631\u0633\u06ccFrench \\| fran\u00e7aisItalian \\| italianoJapanese \\| \u65e5\u672c\u8a9eKorean \\| \ud55c\uad6d\uc5b4Punjabi \\| \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40Polish \\| polskiBrazilian Portuguese \\| Portugu\u00eas brasileiroRomanian \\| Rom\u00e2ne\u0219teRussian \\| \u0420\u0443\u0441\u0441\u043a\u0438\u0439Turkish \\| T\u00fcrk\u00e7eSimplified Chinese \\| \u7b80\u4f53\u4e2d\u6587Traditional Chinese \\| \u7e41\u9ad4\u4e2d\u6587\n\ndev (3.16)3.153.143.133.12.163.113.103.93.83.73.63.53.43.33.23.13.02.72.6\n\n- [3.12.16 Documentation](https://docs.python.org/3.12/index.html) \u00bb\n\n- [The Python Standard Library](https://docs.python.org/3.12/library/index.html) \u00bb\n- [Cryptographic Services](https://docs.python.org/3.12/library/crypto.html) \u00bb\n- [`secrets` \u2014 Generate secure random numbers for managing secrets](https://docs.python.org/3.12/library/secrets.html)\n- \\|\n\n- Theme\nAutoLightDark \\|"
+    },
+    {
+      "doc_id": "crypto_randomness__doc_1",
+      "domain": "crypto_randomness",
+      "heading": "`secrets` \u2014 Generate secure random numbers for managing secrets [\u00b6](https://docs.python.org/3.12/library/secrets.html\\#module-secrets \"Link ",
+      "url": "https://docs.python.org/3.12/library/secrets.html",
+      "content": "Added in version 3.6.\n\n**Source code:** [Lib/secrets.py](https://github.com/python/cpython/tree/3.12/Lib/secrets.py)\n\n* * *\n\nThe [`secrets`](https://docs.python.org/3.12/library/secrets.html#module-secrets \"secrets: Generate secure random numbers for managing secrets.\") module is used for generating cryptographically strong\nrandom numbers suitable for managing data such as passwords, account\nauthentication, security tokens, and related secrets.\n\nIn particular, [`secrets`](https://docs.python.org/3.12/library/secrets.html#module-secrets \"secrets: Generate secure random numbers for managing secrets.\") should be used in preference to the\ndefault pseudo-random number generator in the [`random`](https://docs.python.org/3.12/library/random.html#module-random \"random: Generate pseudo-random numbers with various common distributions.\") module, which\nis designed for modelling and simulation, not security or cryptography.\n\nSee also\n\n[**PEP 506**](https://peps.python.org/pep-0506/)"
+    },
+    {
+      "doc_id": "crypto_randomness__doc_2",
+      "domain": "crypto_randomness",
+      "heading": "Random numbers [\u00b6](https://docs.python.org/3.12/library/secrets.html\\#random-numbers \"Link to this heading\")",
+      "url": "https://docs.python.org/3.12/library/secrets.html",
+      "content": "The [`secrets`](https://docs.python.org/3.12/library/secrets.html#module-secrets \"secrets: Generate secure random numbers for managing secrets.\") module provides access to the most secure source of\nrandomness that your operating system provides.\n\n_class_ secrets.SystemRandom [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.SystemRandom \"Link to this definition\")\n\nA class for generating random numbers using the highest-quality\nsources provided by the operating system. See\n[`random.SystemRandom`](https://docs.python.org/3.12/library/random.html#random.SystemRandom \"random.SystemRandom\") for additional details.\n\nsecrets.choice( _seq_) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.choice \"Link to this definition\")\n\nReturn a randomly chosen element from a non-empty sequence.\n\nsecrets.randbelow( _exclusive\\_upper\\_bound_) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.randbelow \"Link to this definition\")\n\nReturn a random int in the range \\[0, _exclusive\\_upper\\_bound_).\\\n\\\nsecrets.randbits( _k_) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.randbits \"Link to this definition\")\\\n\\\nReturn a non-negative int with _k_ random bits.\\\n\\"
+    },
+    {
+      "doc_id": "crypto_randomness__doc_3",
+      "domain": "crypto_randomness",
+      "heading": "Generating tokens [\u00b6](https://docs.python.org/3.12/library/secrets.html\\#generating-tokens \"Link to this heading\")\\",
+      "url": "https://docs.python.org/3.12/library/secrets.html",
+      "content": "\\\nThe [`secrets`](https://docs.python.org/3.12/library/secrets.html#module-secrets \"secrets: Generate secure random numbers for managing secrets.\") module provides functions for generating secure\\\ntokens, suitable for applications such as password resets,\\\nhard-to-guess URLs, and similar.\\\n\\\nsecrets.token\\_bytes(\\[ _nbytes=None_\\]) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.token_bytes \"Link to this definition\")\\\n\\\nReturn a random byte string containing _nbytes_ number of bytes.\\\nIf _nbytes_ is `None` or not supplied, a reasonable default is\\\nused.\\\n\\\nCopy\\\n\\\n```\\\n>>> token_bytes(16)\\\nb'\\xebr\\x17D*t\\xae\\xd4\\xe3S\\xb6\\xe2\\xebP1\\x8b'\\\n```\\\n\\\nsecrets.token\\_hex(\\[ _nbytes=None_\\]) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.token_hex \"Link to this definition\")\\\n\\\nReturn a random text string, in hexadecimal. The string has _nbytes_\\\nrandom bytes, each byte converted to two hex digits. If _nbytes_ is\\\n`None` or not supplied, a reasonable default is used.\\\n\\\nCopy\\\n\\\n```\\\n>>> token_hex(16)\\\n'f9bf78b9a18ce6d46a0cd2b0b86df9da'\\\n```\\\n\\\nsecrets.token\\_urlsafe(\\[ _nbytes=None_\\]) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.token_urlsafe \"Link to this definition\")\\\n\\\nReturn a random URL-safe text string, containing _nbytes_ random\\\nbytes. The text is Base64 encoded, so on average each byte results\\\nin approximately 1.3 characters. If _nbytes_ is `None` or not\\\nsupplied, a reasonable default is used.\\\n\\\nCopy\\\n\\\n```\\\n>>> token_urlsafe(16)\\\n'Drmhze6EPcv0fN_81Bj-nA'\\\n```\\\n\\"
+    },
+    {
+      "doc_id": "crypto_randomness__doc_4",
+      "domain": "crypto_randomness",
+      "heading": "How many bytes should tokens use? [\u00b6](https://docs.python.org/3.12/library/secrets.html\\#how-many-bytes-should-tokens-use \"Link to this head",
+      "url": "https://docs.python.org/3.12/library/secrets.html",
+      "content": "\\\nTo be secure against\\\n[brute-force attacks](https://en.wikipedia.org/wiki/Brute-force_attack),\\\ntokens need to have sufficient randomness. Unfortunately, what is\\\nconsidered sufficient will necessarily increase as computers get more\\\npowerful and able to make more guesses in a shorter period. As of 2015,\\\nit is believed that 32 bytes (256 bits) of randomness is sufficient for\\\nthe typical use-case expected for the [`secrets`](https://docs.python.org/3.12/library/secrets.html#module-secrets \"secrets: Generate secure random numbers for managing secrets.\") module.\\\n\\\nFor those who want to manage their own token length, you can explicitly\\\nspecify how much randomness is used for tokens by giving an [`int`](https://docs.python.org/3.12/library/functions.html#int \"int\")\\\nargument to the various `token_*` functions. That argument is taken\\\nas the number of bytes of randomness to use.\\\n\\\nOtherwise, if no argument is provided, or if the argument is `None`,\\\nthe `token_*` functions will use a reasonable default instead.\\\n\\\nNote\\\n\\\nThat default is subject to change at any time, including during\\\nmaintenance releases.\\\n\\"
+    },
+    {
+      "doc_id": "crypto_randomness__doc_5",
+      "domain": "crypto_randomness",
+      "heading": "Other functions [\u00b6](https://docs.python.org/3.12/library/secrets.html\\#other-functions \"Link to this heading\")\\",
+      "url": "https://docs.python.org/3.12/library/secrets.html",
+      "content": "\\\nsecrets.compare\\_digest( _a_, _b_) [\u00b6](https://docs.python.org/3.12/library/secrets.html#secrets.compare_digest \"Link to this definition\")\\\n\\\nReturn `True` if strings or\\\n[bytes-like objects](https://docs.python.org/3.12/glossary.html#term-bytes-like-object) _a_ and _b_ are equal, otherwise `False`,\\\nusing a \u201cconstant-time compare\u201d to reduce the risk of\\\n[timing attacks](https://codahale.com/a-lesson-in-timing-attacks/).\\\nSee [`hmac.compare_digest()`](https://docs.python.org/3.12/library/hmac.html#hmac.compare_digest \"hmac.compare_digest\") for additional details.\\\n\\"
+    },
+    {
+      "doc_id": "crypto_randomness__tv_0",
+      "domain": "crypto_randomness",
+      "heading": "\ud83d\udd25 \u201cStop Using random! Python\u2019s secrets Module Explained (with Real Security Examples)\u201d",
+      "url": "https://www.youtube.com/watch?v=XcYsAqNzfgw",
+      "content": "token heck that kind of gives you something you can copy, paste, use, read. The best for password reset links etc. is URL safe. Uh you can do a 16 again. And you could do a 32. So this is really what you want to be using for password reset and tokens. Why it's secure? It's backed by what we call separ cryptographically secure pseudo random number generators. I know that's a mouthful, but even if an attacker receives million tokens, they can't predict the future ones. It's randomness comes from [...] people out there, I'll quickly show you how nodes crypto random bites does the same thing. So a token created with random.random is predictable. token created with secret stock token URL save is cryptographically secure. Uh the problem with random I'm going to paraphrase George Orwell here. No random number is truly random but some are more random than others. Problem with random is a random model uses we're saying twister. It's great for simulations, not security. If someone knows your random [...] We walk through all the essential functions in the secrets module, including:\n\ud83d\udd39 secrets.randbelow() \u2014 secure integers\n\ud83d\udd39 secrets.choice() \u2014 secure random selection\n\ud83d\udd39 secrets.token_bytes()\n\ud83d\udd39 secrets.token_hex()\n\ud83d\udd39 secrets.token_urlsafe() \u2014 perfect for URLs and password reset links\n\ud83d\udd39 Real-world examples vs the random module"
+    },
+    {
+      "doc_id": "crypto_randomness__tv_1",
+      "domain": "crypto_randomness",
+      "heading": "secrets \u2014 Generate secure random numbers for managing secrets \u2014 Python 3.15.2 documentation",
+      "url": "https://docs.python.org/3/library/secrets.html",
+      "content": "```\n>>> token_hex(16) 'f9bf78b9a18ce6d46a0cd2b0b86df9da'\n```\n\nsecrets.token\\_urlsafe(nbytes=None)\u00b6\n\nReturn a random URL-safe text string, containing\n\nnbytes random bytes. The text is Base64 encoded, so on average each byte results in approximately 1.3 characters.\n\nIf\n\nnbytes is not specified or `None`, `DEFAULT_ENTROPY` is used instead.\n\n```\n>>> token_urlsafe(16) 'Drmhze6EPcv0fN_81Bj-nA'\n```\n\n### How many bytes should tokens use?\u00b6 [...] In particular, `secrets` should be used in preference to the default pseudo-random number generator in the `random` module, which is designed for modelling and simulation, not security or cryptography.\n\nSee also\n\n## Random numbers\u00b6\n\nThe `secrets` module provides access to the most secure source of randomness that your operating system provides.\n\nclass secrets.SystemRandom\u00b6\n\nA class for generating random numbers using the highest-quality sources provided by the operating system. See [...] `import secrets # On standard Linux systems, use a convenient dictionary file. # Other platforms may need to provide their own word-list. with open('/usr/share/dict/words') as f: words = [word.strip() for word in f] password = ' '.join(secrets.choice(words) for i in range(4))`\n\nGenerate a hard-to-guess temporary URL containing a security token suitable for password recovery applications:\n\n`import secrets url = ' + secrets.token_urlsafe()`"
+    },
+    {
+      "doc_id": "crypto_randomness__tv_2",
+      "domain": "crypto_randomness",
+      "heading": "Python's two modules for random numbers [LWN.net]",
+      "url": "https://lwn.net/Articles/1097468",
+      "content": "Today, the `random` module's documentation shows a warning that points those wanting random numbers for security and cryptographic purposes at its sibling, the `secrets` module. But the utilities in Python's `random` module are still occasionally misused for cryptographic purposes, as demonstrated by an advisory from the urwid project earlier this year. That kind of misuse is what the `secrets` module was meant to reduce, but unpredictable randomness has been available in the standard library [...] Python's `random` and `secrets` modules both include utilities for obtaining random values, but only one of them is suitable for generating passwords and security tokens. For much of Python's history, `random` was used for passwords and tokens anyway, despite documentation that called it unsuitable for cryptography. In 2015, Python's core team debated whether to fix that misuse by making `random` secure by default. Instead, in 2016, Python 3.6 added a second module: `secrets`. The `random` [...] But while the `random` module binds these names to methods on a `random.Random` class instance, the `secrets` module binds them to a `random.SystemRandom` instance. The `SystemRandom` class inherits from `random.Random`, providing the same API, but all of its methods rely on `os.urandom()`. So, by making an instance of `SystemRandom`, Python users can still generate unpredictable randomness using `random` utilities that the `secrets` module does not provide:"
+    }
+  ]
+}

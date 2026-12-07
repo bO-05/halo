@@ -7,7 +7,8 @@ __pycache__/
 *.so
 
 wandb/
-/data/
+/data/*
+!/data/docguard/
 # Skills live at skills/ (repo root); .claude/skills and .agents/skills are tracked symlinks to it
 # (Claude Code and Codex discovery). Ignore all other personal/local agent state (settings, locks).
 .claude/*

@@ -1,0 +1,73 @@
+{
+  "domain": "rate_limiter_token_bucket",
+  "split": "train",
+  "title": "API Rate Limiting & Monotonic-Clock Token Bucket / Sliding Window",
+  "crawled_at": "2026-12-05T07:10:39.917874+00:00",
+  "firecrawl_ok": true,
+  "tavily_count": 3,
+  "chunks": [
+    {
+      "doc_id": "rate_limiter_token_bucket__doc_0",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "API Rate Limiting & Monotonic-Clock Token Bucket / Sliding Window",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "content": "[Skip to content](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html#denial-of-service-cheat-sheet)"
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__doc_1",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Introduction [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html\\#introduction \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "content": "This cheat sheet describes a methodology for handling denial of service (DoS) attacks on different layers. It also serves as a platform for further discussion and analysis, since there are many different ways to perform DoS attacks."
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__doc_2",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Fundamentals [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html\\#fundamentals \"Permanent link\")",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "content": "Because anti-DoS methods cannot be one-step solutions, your developers and application/infrastructure architects must develop DoS solutions carefully. They must keep in mind that \"availability\" is a basic part of the [CIA triad](https://whatis.techtarget.com/definition/Confidentiality-integrity-and-availability-CIA).\n\nRemember that if every part of the computing system within the interoperability flow does not function correctly, your infrastructure suffers. A successful DoS attack hinders the availability of instances or objects to a system and can eventually render the entire system inaccessible.\n\n**To ensure systems can be resilient and resist a DoS attack, we strongly suggest a thorough analysis on components within your inventory based on functionality, architecture and performance (i.e. application-wise, infrastructure and network related).**\n\n![DDOSFlow](https://cheatsheetseries.owasp.org/assets/Denial_of_Service_Cheat_Sheet_FlowDDOS.png)\n\nThis DoS system inventory should look for potential places where DoS attacks can cause problems and highlight any single points of system failures, which can range from programming related errors to resource exhaustion. It should give you a clear picture of what issues are at stake (e.g. bottlenecks, etc.). **To resolve problems, a solid understanding of your environment is essential to develop suitable defense mechanisms**. These could be aligned with:\n\n1. Scaling options ( **up** = inner hardware components, **out** = the number of complete components).\n2. Existing conceptual / logical techniques (such as applying redundancy measurements, bulk-heading, etc. - which expands your in-house capabilities).\n3. A cost analysis applied to your situation.\n\nThis document adopts a specific guidance structure from CERT-EU to analyze this subject, which you may need to change depending on your situation. It is not a complete approach but it will help you create fundamental blocks which should be utilized to assist you in constructing anti-DoS concepts fitting your needs."
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__doc_3",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Analyzing DoS attack surfaces [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html\\#analyzing-dos-attack-su",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "content": "In this cheat sheet, we will use the DDOS classification as documented by CERT-EU to examine DoS system vulnerabilities. It uses the seven OSI model and focuses three main attack surfaces, namely Application, Session and Network."
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__doc_4",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "1) Overview of potential DoS weaknesses [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html\\#1-overview-of",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "content": "It is important to understand that each of these three attack categories needs to be considered when designing a DoS-resilient solution:\n\n**Application attacks** focus on rendering applications unavailable by exhausting resources or by making it unusable in a functional way.\n\n**Session (or protocol) attacks** focus on consuming server resources, or resources of intermediary equipment like firewalls and load-balancers.\n\n**Network (or volumetric) attacks** focus on saturating the bandwidth of the network resource.\n\nNote that OSI model layers 1 and 2 are not included in this categorization, so we will now discuss these layers and how DoS applies to them.\n\nThe **physical layer** consists of the networking hardware transmission technologies of a network. It is a fundamental layer underlying the logical data structures of the higher-level functions in a network. Typical DoS scenarios that involve the physical layer involve system destruction, obstruction, and malfunction. For example, a Georgian elderly woman sliced through an underground cable, resulting in the loss of internet for the whole of Armenia.\n\nThe **data layer** is the protocol layer that transfers data between adjacent network nodes in a wide area network (WAN) or between nodes on the same local area network (LAN) segment. Typical DoS scenarios are MAC flooding (targeting switch MAC tables) and ARP poisoning.\n\nIn **MAC flooding attacks**, a switch is flooded with packets that all have different source MAC addresses. The goal of this attack is to consume the limited memory used by a switch to store the MAC and physical port translation table (MAC table), which causes valid MAC addresses to be purged and forces the switch to enter a fail-over mode where it becomes a network hub. If this occurs, all data is forwarded to all ports, resulting in a data leakage.\n\n\\[Future additions to sheet: The impact in relation to DoS and document compact remediation\\]\n\nIn **ARP poisoning attacks**, a malicious actor sends spoofed ARP (Address Resolution Protocol) messages over the wire. If the attacker's MAC address becomes linked to the IP address of a legitimate device on the network, the attacker can intercept, modify or"
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__doc_5",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Application attacks [\u00b6](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html\\#application-attacks \"Permanent li",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "content": "**Application layer attacks usually make applications unavailable by exhausting system resources or by making it unusable in a functional way.** These attacks do not have to consume the network bandwidth to be effective. Rather they place an operational strain on the application server in such a way that the server becomes unavailable, unusable or non-functional. All attacks exploiting weaknesses on OSI layer 7 protocol stack are generally categorised as application attacks. They are the most challenging to identify/mitigate.\n\n\\[Future additions to sheet: List all attacks per category. Because we cannot map remediations one on one with an attack vector, we will first need to list them before discussing the action points.\\]\n\n**Slow HTTP attacks deliver HTTP requests very slow and fragmented, one at a time. Until the HTTP request was fully delivered, the server will keep resources stalled while waiting for the missing incoming data.** At one moment, the server will reach the maximum concurrent connection pool, resulting in a DoS. From an attacker's perspective, slow HTTP attacks are cheap to perform because they require minimal resources."
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__tv_0",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Python Rate Limiting: Token Bucket and Sliding Window \u2014 Techoral",
+      "url": "https://techoral.com/python/python-rate-limiting.html",
+      "content": "self._last_refill = time.monotonic() def _refill(self): now = time.monotonic() elapsed = now - self._last_refill added = elapsed  self.refill_rate self._tokens = min(self.capacity, self._tokens + added) self._last_refill = now def consume(self, tokens: float = 1.0) -> bool: \"\"\"Return True if request is allowed, False if rate limited.\"\"\" with self._lock: self._refill() if self._tokens >= tokens: self._tokens -= tokens return True return False @property def available(self) -> float: with"
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__tv_1",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Python Rate Limiting: Token Bucket and Sliding Window \u2014 Techoral",
+      "url": "https://techoral.com/python/rate-limiting.html",
+      "content": "def _refill(self):\n        now = time.monotonic()\n        elapsed = now - self.last_refill\n        added = elapsed  self.refill_rate\n        self.tokens = min(self.capacity, self.tokens + added)\n        self.last_refill = now\n\n    def consume(self, tokens: float = 1.0) -> bool:\n        with self._lock:\n            self._refill()\n            if self.tokens >= tokens:\n                self.tokens -= tokens\n                return True\n            return False [...] if len(self._timestamps) >= self.calls:\n                # Wait until oldest timestamp expires\n                sleep_time = self.period - (now - self._timestamps)\n                if sleep_time > 0:\n                    await asyncio.sleep(sleep_time)\n\n            self._timestamps.append(time.monotonic())\n\n    async def __aenter__(self):\n        await self.acquire()\n        return self\n\n    async def __aexit__(self, args):\n        pass [...] @dataclass\nclass TokenBucket:\n    \"\"\"Thread-safe token bucket rate limiter.\"\"\"\n    capacity: float          # max tokens (burst size)\n    refill_rate: float       # tokens per second\n    tokens: float = field(init=False)\n    last_refill: float = field(init=False)\n    _lock: threading.Lock = field(default_factory=threading.Lock, init=False, repr=False)\n\n    def __post_init__(self):\n        self.tokens = self.capacity\n        self.last_refill = time.monotonic()"
+    },
+    {
+      "doc_id": "rate_limiter_token_bucket__tv_2",
+      "domain": "rate_limiter_token_bucket",
+      "heading": "Rate limiting \u0432 API: token bucket \u0438 sliding window \u043d\u0430 \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0435 | HireHi",
+      "url": "https://hirehi.ru/blog/rate-limiting-v-api-algoritmy-token-bucket-i-sliding-window-na-praktike",
+      "content": "`import time class TokenBucket: def __init__(self, rate: float, capacity: float): self.rate = rate # \u0442\u043e\u043a\u0435\u043d\u043e\u0432 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0443 self.capacity = capacity # \u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c \u0442\u043e\u043a\u0435\u043d\u043e\u0432 self.tokens = capacity # \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u043c \u0441 \u043f\u043e\u043b\u043d\u044b\u043c \u0432\u0435\u0434\u0440\u043e\u043c self.last_refill = time.monotonic() def allow(self) -> bool: now = time.monotonic() elapsed = now - self.last_refill self.tokens = min( self.capacity, self.tokens + elapsed  self.rate ) self.last_refill = now if self.tokens >= 1: self.tokens -= 1 return True return False`"
+    }
+  ]
+}
