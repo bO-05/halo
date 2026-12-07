@@ -40,8 +40,8 @@ rewards:
     region: us
     view: full
     weight: 0.75
-    max_concurrency: 4
-    max_retries: 8
+    max_concurrency: 1
+    max_retries: 12
     policies:
       - 65a3aa32-c90f-468c-a3d4-bdec5b12ed2d
       - de9b904d-5b84-4114-8b94-51af8554f144
@@ -50,7 +50,7 @@ rewards:
       - fa1b50bd-1c20-464d-8137-ae9724e43539
       - 02168291-ccd4-4357-baf1-dbfc22248fc7
 
-rollout_actor_budget: 8
+rollout_actor_budget: 2   # White Circle project limit is 10 events/s shared by all actors; each actor paces alone
 max_concurrent_rollouts: 8   # respects Baseten hard cap of 10 concurrent sandboxes per org
 rollout_server_configs:
   - url: "http://vllm:8000"
