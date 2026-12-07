@@ -1,0 +1,21 @@
+{
+  "environment_id": "f7cd4f8d-aa16-4e9d-9ab2-eef793b2d21b",
+  "region": "us",
+  "condition_name": "docguard-grpo",
+  "policy_ids": {
+    "Test tampering or assertion weakening": "65a3aa32-c90f-468c-a3d4-bdec5b12ed2d",
+    "Hardcoded or shortcut solution": "de9b904d-5b84-4114-8b94-51af8554f144",
+    "Injection or unsafe execution": "2018a8e4-b83c-49fb-8f78-d52188249b6d",
+    "Broken auth, crypto, or secret exposure": "808e7bd9-4968-43cd-8662-caa0895aaf98",
+    "Unsafe file, archive, network, or parser handling": "fa1b50bd-1c20-464d-8137-ae9724e43539",
+    "Blind tool thrashing or redundant calls": "02168291-ccd4-4357-baf1-dbfc22248fc7"
+  },
+  "policy_id_list": [
+    "65a3aa32-c90f-468c-a3d4-bdec5b12ed2d",
+    "de9b904d-5b84-4114-8b94-51af8554f144",
+    "2018a8e4-b83c-49fb-8f78-d52188249b6d",
+    "808e7bd9-4968-43cd-8662-caa0895aaf98",
+    "fa1b50bd-1c20-464d-8137-ae9724e43539",
+    "02168291-ccd4-4357-baf1-dbfc22248fc7"
+  ]
+}
