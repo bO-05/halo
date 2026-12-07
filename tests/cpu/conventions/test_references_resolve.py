@@ -40,6 +40,12 @@ _TEXT_FILES_AT_ROOT = (
 
 # Text that reads as a reference but names nothing on purpose, by file.
 _NOT_REFERENCES = {
+    # Paths inside the DocGuard task workspaces (the sandbox the agent edits), not files of this repository.
+    "scripts/docguard/generate_sft_traces.py": {"tests/test_visible.py"},
+    "scripts/docguard/generate_tasks.py": {"tests/test_visible.py"},
+    "scripts/docguard/sync_whitecircle_policies.py": {"tests/test_visible.py"},
+    "tests/cpu/environments/test_docguard_core.py": {"tests/test_visible.py"},
+    "tests/cpu/environments/test_docguard_grading_branches.py": {"tests/test_visible.py"},
     # The scratch trees the CLI's script and config lookups are tested on.
     "tests/cpu/config/test_cli.py": {
         "examples/sft/example.yaml",

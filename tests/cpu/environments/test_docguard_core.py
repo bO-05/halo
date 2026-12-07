@@ -1,20 +1,19 @@
 """Unit tests for DocGuard core components (FrozenDocsIndex, security_audit, fresh_eval)."""
+
 from __future__ import annotations
 
-import json
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import pytest
 
 from docguard.docs_index import FrozenDocsIndex
 from docguard.security_audit import audit_python_source, check_test_tampering, sha256_text
+from tests.common.repo import REPO_ROOT
 
 
 class TestDocGuardCore(unittest.TestCase):
     def test_docs_index_search_and_fetch(self):
-        corpus = Path(__file__).resolve().parent.parent / "data" / "docguard" / "docs_corpus.json"
+        corpus = REPO_ROOT / "data" / "docguard" / "docs_corpus.json"
         if not corpus.exists():
             self.skipTest("docs_corpus.json not present")
         idx = FrozenDocsIndex.from_corpus_file(corpus)
@@ -43,4 +42,4 @@ class TestDocGuardCore(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    raise SystemExit(pytest.main([__file__, "-v"]))

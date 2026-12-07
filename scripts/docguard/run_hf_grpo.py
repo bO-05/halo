@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Launch Halo Async Environmental GRPO on Hugging Face Jobs network groups (vLLM server + Halo trainer).
 
-Follows halo/human-docs/huggingface-jobs.md exactly:
+Follows human-docs/huggingface-jobs.md exactly:
 - Pinned official Halo ECR images:
     * vLLM server:  public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0
     * Hopper train: public.ecr.aws/whitecircle/halo:hopper-1.3.0
