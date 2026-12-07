@@ -8,6 +8,7 @@ Phases (per model, resumable: finished items are skipped when you re-run into th
   tugas       TUGAS v0.1.10 (51 hand-written Indonesian agent tasks, third-party, MIT)
   bfcl        BFCL v4 simple_python / multiple / parallel / parallel_multiple / irrelevance, 200 items each (AST match)
   mmlu        300 MMLU questions (19 subjects), GSM8K 150 questions
+  ifeval      387-prompt IFEval subset (official checkers, vendored); when2call  300 When2Call items (call / ask / cannot-answer)
 No GPU code in here: any server that speaks /v1/chat/completions with native tool calls works (vLLM, the HF fallback server).
 """
 import argparse, json, os, re, subprocess, sys, time, types, urllib.request, collections
@@ -15,11 +16,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "idkit"), str(ROOT / "heval"), str(ROOT / "bfcl")]
-import run_eval, bfcl_eval as B  # noqa: E402
+sys.path[:0] = [str(ROOT / "idkit"), str(ROOT / "heval"), str(ROOT / "bfcl"), str(ROOT / "general")]
+import run_eval, bfcl_eval as B, general_eval as GE  # noqa: E402
 
 BFCL_N = {"simple_python": 200, "multiple": 200, "parallel": 200, "parallel_multiple": 200, "irrelevance": 200}
-PHASES = ["heval", "regression", "tugas", "bfcl", "mmlu", "gsm8k"]
+PHASES = ["heval", "regression", "tugas", "bfcl", "mmlu", "gsm8k", "ifeval", "when2call"]
 
 def read_jsonl(p):
     return [json.loads(l) for l in open(p)] if Path(p).exists() else []
@@ -111,7 +112,7 @@ if __name__ == "__main__":
     ap.add_argument("--tugas-only", default="", help="comma separated TUGAS task ids (smoke)")
     a = ap.parse_args(); a.seeds = [int(s) for s in a.seeds.split(",")]
     out = Path(a.out); t0 = time.time()
-    fns = {"heval": heval_phase, "regression": regression_phase, "tugas": tugas_phase, "bfcl": bfcl_phase, "mmlu": mmlu_phase, "gsm8k": gsm_phase}
+    fns = {"heval": heval_phase, "regression": regression_phase, "tugas": tugas_phase, "bfcl": bfcl_phase, "mmlu": mmlu_phase, "gsm8k": gsm_phase, "ifeval": GE.ifeval_phase, "when2call": GE.when2call_phase}
     for name in a.models.split(","):
         d = out / name; d.mkdir(parents=True, exist_ok=True)
         for ph in a.phases.split(","):

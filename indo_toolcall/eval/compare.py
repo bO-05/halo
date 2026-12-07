@@ -3,7 +3,7 @@ usage: python indo_toolcall/eval/compare.py eval_runs/latest [--models base,tune
 import json, sys, argparse, statistics as st, collections
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "idkit")); import score  # noqa: E402
+sys.path[:0] = [str(ROOT / "idkit"), str(ROOT / "general")]; import score, general_eval as GE  # noqa: E402
 
 def L(p): return [json.loads(l) for l in open(p)] if p.exists() else []
 
@@ -12,7 +12,7 @@ def aggregate(R, models=None):
     models = models or [d.name for d in sorted(R.iterdir()) if d.is_dir()]
     items = {json.loads(l)["id"]: json.loads(l) for l in open(meta.get("eval_data", ROOT / "heval/eval_v1.jsonl"))}
     if meta.get("limit"): items = dict(list(items.items())[:int(meta["limit"])])   # smoke runs (--limit N) use the first N items
-    out = {"heval": {}, "tugas": {}, "bfcl": {}, "mmlu": {}, "gsm8k": {}, "reg24": {}}
+    out = {"heval": {}, "tugas": {}, "bfcl": {}, "mmlu": {}, "gsm8k": {}, "reg24": {}, "ifeval": {}, "when2call": {}}
     for m in models:
         sl = collections.defaultdict(list); n_seeds = 0
         for p in sorted((R / m).glob("heval_seed*.jsonl")):
@@ -40,6 +40,7 @@ def aggregate(R, models=None):
         rp = R / m / "regression.json"
         rg = json.load(open(rp)) if rp.exists() else []
         if rg: out["reg24"][m] = {"pass": sum(r["success"] for r in rg), "n": len(rg)}
+        for k, v in GE.summarize(R / m).items(): out[k][m] = v
     return models, out
 
 def show(models, out):
@@ -55,6 +56,12 @@ def show(models, out):
         print(f"  {k:18s}", "  ".join(f"{m}:{out['bfcl'][m][k]['acc']*100:5.1f}" for m in models if k in out["bfcl"].get(m, {})))
     print("REGRESSION", {m: {"mmlu300": round(out["mmlu"][m]["acc"] * 100, 1) if m in out["mmlu"] else None, "gsm8k150": round(out["gsm8k"][m]["acc"] * 100, 1) if m in out["gsm8k"] else None,
                               "reg24": out["reg24"].get(m)} for m in models})
+    if out["ifeval"]: print("IFEVAL subset (prompt strict / loose, instruction strict / loose)")
+    for m in models:
+        if m in out["ifeval"]: v = out["ifeval"][m]; print(f"  {m}: {v['prompt_strict']*100:.1f} / {v['prompt_loose']*100:.1f} / {v['inst_strict']*100:.1f} / {v['inst_loose']*100:.1f}   n={v['n']}")
+    if out["when2call"]: print("WHEN2CALL (call/no-call acc, tool hallucination on no-call items (lower is better), call rate, target tool)")
+    for m in models:
+        if m in out["when2call"]: v = out["when2call"][m]; print(f"  {m}: {v['w2c_acc']*100:.1f} / {v['tool_halluc']*100:.1f} / {v['call_rate']*100:.1f} / {v['call_name_ok']*100:.1f}   n={v['n']}")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--models", default="")

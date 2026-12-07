@@ -22,7 +22,8 @@ while [ $# -gt 0 ]; do
     *) EXTRA+=("$1"); shift ;;   # passed to run_suite.py: --seeds --eval-data --limit --phases --workers
   esac
 done
-PY="${PYTHON:-python}"
+# the official vLLM image has python3 but no `python`, so fall back to python3
+if [ -n "${PYTHON:-}" ]; then PY="$PYTHON"; elif command -v python >/dev/null 2>&1; then PY=python; else PY=python3; fi
 # resolve the adapter: a local folder, or a Hub repo id (downloaded to the HF cache)
 if [ "$ADAPTER" != "none" ] && [ ! -d "$ADAPTER" ]; then
   ADAPTER="$($PY - "$ADAPTER" <<'PYEOF'
@@ -45,10 +46,14 @@ MODELS="base,tuned"; [ "$ADAPTER" = "none" ] && MODELS="base"
 echo "backend=$BACKEND model=$MODEL adapter=$ADAPTER out=$OUT"
 "${CMD[@]}" > "$LOG" 2>&1 &
 SERVER=$!; trap 'kill $SERVER 2>/dev/null || true' EXIT
+# wait for the server (python, not curl: the official images do not all ship curl); give up after 30 min
+up=0
 for i in $(seq 1 600); do
-  curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && break
+  "$PY" -c "import sys,urllib.request; urllib.request.urlopen(sys.argv[1], timeout=5)" "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && { up=1; break; }
   kill -0 $SERVER 2>/dev/null || { echo "server died:"; tail -30 "$LOG"; exit 1; }
   sleep 3
 done
+[ "$up" = 1 ] || { echo "server not up after 30 min:"; tail -30 "$LOG"; exit 1; }
+echo "server up after $((i*3)) s"
 "$PY" "$HERE/run_suite.py" --base-url "http://127.0.0.1:$PORT/v1" --models "$MODELS" --out "$OUT" ${EXTRA[@]+"${EXTRA[@]}"}
 "$PY" "$HERE/compare.py" "$OUT" --models "$MODELS"
