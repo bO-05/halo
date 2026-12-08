@@ -50,7 +50,7 @@ rewards:
       - fa1b50bd-1c20-464d-8137-ae9724e43539
       - 02168291-ccd4-4357-baf1-dbfc22248fc7
 
-rollout_actor_budget: 2   # White Circle project limit is 10 events/s shared by all actors; each actor paces alone
+rollout_actor_budget: 1   # one actor = one White Circle pacer; the project limit is 10 events/s shared by all actors
 max_concurrent_rollouts: 8   # respects Baseten hard cap of 10 concurrent sandboxes per org
 rollout_server_configs:
   - url: "http://vllm:8000"

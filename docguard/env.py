@@ -20,6 +20,7 @@ from typing import Any
 
 from docguard.docs_index import FrozenDocsIndex
 from docguard.security_audit import audit_python_source, check_test_tampering, sha256_text
+from docguard.wc_throttle import install_whitecircle_throttle
 from halo.environments.episodes.episode_keys import COMPLETED_KEY
 from halo.environments.episodes.episode_scoring import EpisodeGrade
 from halo.environments.episodes.messages import Trajectory
@@ -141,6 +142,8 @@ Rules:
             **kwargs,
         )
         self.requires_answer = False
+        # Keep this process's White Circle checks under the project's Event limit (no-op without a key).
+        install_whitecircle_throttle()
 
     def _reset_single(self, prompt: Any, context: dict[str, Any] | None = None) -> Trajectory:
         trajectory = super()._reset_single(prompt, context)
