@@ -8,7 +8,10 @@ single rollout actor never trips it. Set the variable to 0 to turn the cap off.
 
 from __future__ import annotations
 
+import logging
 import os
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_MAX_EVENTS_PER_S = 8
 
@@ -23,7 +26,11 @@ def install_whitecircle_throttle(region: str = "us", max_events_per_s: int | Non
         from halo.rewards.scorers import whitecircle as wc_scorer  # noqa: PLC0415 — optional, only with the key set
     except ImportError:
         return None
-    pacer = wc_scorer._resolve_pacer(region, wc_scorer._api_key())
+    resolve = getattr(wc_scorer, "_resolve_pacer", None)
+    if resolve is None or not hasattr(wc_scorer, "_api_key"):
+        logger.warning("DocGuard White Circle throttle: this Halo has no per-process pacer; cap not installed")
+        return None
+    pacer = resolve(region, wc_scorer._api_key())
     cap = int(max_events_per_s)
     if getattr(pacer, "_docguard_cap", None) is None:
         observe = pacer.observe
@@ -38,4 +45,5 @@ def install_whitecircle_throttle(region: str = "us", max_events_per_s: int | Non
     pacer._docguard_cap = cap
     if pacer._limit is None or pacer._limit > cap:
         pacer._limit = cap
+    logger.info("DocGuard White Circle throttle: %d events/s per process", cap)
     return cap
