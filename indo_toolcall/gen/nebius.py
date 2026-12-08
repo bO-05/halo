@@ -7,7 +7,7 @@ PRICES = {  # $/1M tokens (input, output) from tokenfactory public models_info, 
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": (0.30, 1.20),
 }
 LEDGER = os.path.join(os.path.dirname(__file__), "..", "data", "spend_ledger.jsonl")
-HARD_STOP = 35.0
+HARD_STOP = 38.0  # v4 round: Nebius total must stay < $40
 _lock = threading.Lock()
 
 class BudgetExceeded(Exception): pass

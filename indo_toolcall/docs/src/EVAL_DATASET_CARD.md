@@ -11,4 +11,4 @@ Each item has a system prompt with today's date, a user prompt, the offered tool
 * `eval_v1.jsonl`: the frozen file all reported numbers use. `eval_fresh_seed777.jsonl`: a fresh set from the same generator (`heval/build_eval.py --seed 777`).
 * Also here: `regression/` (MMLU 300 questions in 19 subjects, GSM8K 150, 24 fixed prompts), BFCL is used from its original release.
 * Caveats: synthetic, same rule code as the training gold, hand-written templates; not a measure of real-world accuracy (see the model card). The generator was edited once after `eval_v1` was written (English date options), so `build_eval.py --seed 2027` reproduces 337/406 items byte-identically, not all.
-Run it: `bash indo_toolcall/eval/run_eval.sh` in <GITHUB_FORK_URL>.
+Run it: `bash indo_toolcall/eval/run_eval.sh` in https://github.com/bO-05/halo (branch `work`).

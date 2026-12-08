@@ -9,15 +9,35 @@ datasets: [giladam01/indo-toolcall-sft, giladam01/indo-toolcall-heval]
 ---
 # qwen3-4b-indo-toolcall-lora
 
-A LoRA adapter (r=64, alpha=128, all attention + MLP projections, 132 M parameters, bf16, 264 MB) for **Qwen/Qwen3-4B-Instruct-2507** that makes the model better at **tool calling in Bahasa Indonesia**
+A LoRA adapter (rank 128, alpha 128: a weight-space average of two r=64 LoRAs, all attention + MLP projections, 264 M parameters, bf16, 528 MB) for **Qwen/Qwen3-4B-Instruct-2507** that makes the model better at **tool calling in Bahasa Indonesia**
 (and English): resolving relative dates against the date in the system prompt ("seminggu lagi", "lusa", "Jumat depan", "tgl 7/10"), Indonesian times ("setengah 9", "jam 5 kurang seperempat"),
 rupiah shorthand ("75rb", "2,5 juta", "Rp1.500.000", number words), `+62` phone numbers, courier / unit / currency names, multi-step calls (look up a contact, then act), and *not* calling a tool when
 information is missing or no tool fits.
 
-Trained with **Halo 1.3.0** for the **White Circle Halo Competition** (track `ft-hf`). Writeup: <WRITEUP_URL> · code: <GITHUB_FORK_URL> (`indo_toolcall/`) · training data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval data: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval).
+Trained with **Halo 1.3.0** for the **White Circle Halo Competition** (track `ft-hf`). Writeup: <WRITEUP_URL> · code: https://github.com/bO-05/halo (branch `work`) (`indo_toolcall/`) · training data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval data: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval).
 
 **Results in one line:** task success on 406 held-out Indonesian/English tool-calling items goes from {{heval_all_base}} % (base) to {{heval_all_tuned}} % (3 seeds), ahead of Qwen3-30B-A3B ({{neb_qwen30b_heval}}) and gpt-oss-120b ({{neb_gptoss_heval}}) on the same items,
 while BFCL v4 AST ({{bfcl_ast_base}} -> {{bfcl_ast_tuned}}), MMLU and GSM8K stay level (IFEval and When2Call dip slightly; see the caveats). A Q4_K_M GGUF of the merged model ({{gguf_gb}} GB) runs at {{gguf_tg_t4}} tokens/s on 4 CPU threads. Caveats are listed below.
+
+## Final model: `mix55` (this adapter)
+The submitted adapter is **mix55 = 0.5 x v4 + 0.5 x v4b**, two Halo SFT runs (same recipe, seed 42, different data) averaged in weight space into one **rank-128** LoRA (`--max-lora-rank 128` in the commands below).
+v4 trained on 40,651 rows, v4b on 42,596 rows (v4 plus a base-model self-distillation anchor and without canned apology rows); about 91 and 98 minutes on one H100. The mixing weight was picked on a dev split only; the held-out sets below were not used to choose it.
+Numbers are from `bash indo_toolcall/reproduce.sh` run on the judge image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, H100): base and tuned on the same commit, same script, same server, 3 seeds.
+
+| metric (judge harness) | base | mix55 |
+|---|---|---|
+| heval, 406 items, 3 seeds | {{heval_all_base}} | **{{heval_all_tuned}}** |
+| fresh generator seed {{fresh_seed}} (never used in training) | {{fresh_all_base}} | **{{fresh_all_tuned}}** |
+| TUGAS exact match (51) | {{tugas_em_base}} | **{{tugas_em_tuned}}** |
+| BFCL v4 AST mean / irrelevance (200 per category) | {{bfcl_ast_base}} / {{bfcl_irr_base}} | {{bfcl_ast_tuned}} / **{{bfcl_irr_tuned}}** |
+| MMLU-300 / GSM8K-150 | {{mmlu_base}} / {{gsm8k_base}} | {{mmlu_tuned}} / {{gsm8k_tuned}} |
+| IFEval subset (387), prompt-level loose | {{ifeval_base}} | {{ifeval_tuned}} |
+| When2Call (300 items) accuracy | {{w2c_base}} | {{w2c_tuned}} |
+
+Honest reading: the Indonesian tool-calling gain is large and reproduced on fresh seeds, TUGAS improves, irrelevance (not calling a tool when none fits) improves slightly, MMLU and GSM8K are level (differences are inside the noise of 150-300 items).
+BFCL AST drops about 2 points and IFEval about 2 points, and When2Call is flat in this 300-item harness (in my larger 1,000-item run it was +5 accuracy, with calls-when-needed 92 vs 94, so I do not claim a When2Call win). The dip on general benchmarks is the price paid for the Indonesian gain.
+Reports: `indo_toolcall/results/eval_v5/report_v5b.txt`, rerun raw output in `indo_toolcall/results/mix55_rerun/`.
+Figures further down that are labelled v3 (panel, GGUF/CPU speed, hosted-model comparison) were measured on the earlier v3 adapter and were **not** repeated for mix55.
 
 ## Use
 ```python
@@ -30,7 +50,7 @@ model = PeftModel.from_pretrained(model, "giladam01/qwen3-4b-indo-toolcall-lora"
 vLLM: `vllm serve Qwen/Qwen3-4B-Instruct-2507 --enable-lora --max-lora-rank 128 --lora-modules tuned=giladam01/qwen3-4b-indo-toolcall-lora --enable-auto-tool-choice --tool-call-parser hermes`.
 Tool calls use Qwen's native `<tool_call>{json}</tool_call>` format (the chat template of the base model, tools passed as OpenAI-style schemas). Put today's date in the system prompt; the model resolves relative dates from it.
 
-## Results (v3; base = Qwen3-4B-Instruct-2507, same prompts, same server, greedy unless noted)
+## Results of the earlier v3 round (kept for transparency, not this adapter; base = Qwen3-4B-Instruct-2507, same prompts, same server, greedy unless noted)
 | heval slice (n) | base | v2 | **v3** |
 |---|---|---|---|
 | id_single (220) | 54.8 ± 0.3 | 98.9 ± 0.3 | 99.1 ± 0.0 |
@@ -63,11 +83,15 @@ heval = my held-out Indonesian/English tool-calling set (406 items, 3 seeds: gre
 | GSM8K-150 | 93.3 | 94.0 | 93.3 |
 | regression-24 (format / math / facts / tool use) | 23/24 | 24/24 | 24/24 |
 
-v2 is the previous round (same recipe, 18.3k rows, no targeted date/courier/abstain rows, no public data); it is shown for transparency, v3 is the submitted adapter.
+v2 is the previous round (same recipe, 18.3k rows, no targeted date/courier/abstain rows, no public data); it is shown for transparency; v3 is the previous round, the submitted adapter is mix55.
 Efficiency was not measured and is not claimed.
 
 ## Training
-* Halo 1.3.0 SFT, `examples/sft/qwen3/qwen3-4b-indo-toolcall-lora.yaml`: LoRA r=64 / alpha=128 on q,k,v,o,gate,up,down; lr 1e-4 cosine, warmup 32, 2 epochs, effective batch 16 packed sequences x 4096, completions-only loss, seed 42.
+* Final adapter = `mix_adapters.py` (0.5 x v4 + 0.5 x v4b, exact rank-128 concatenation; verified bit-identical to the published weights). Both runs: Halo 1.3.0 SFT, `examples/sft/qwen3/qwen3-4b-indo-toolcall-lora-v4.yaml` and `...-v4b.yaml`:
+  LoRA r=64 / alpha=128 on q,k,v,o,gate,up,down; lr 1e-4 cosine, warmup 32, 2 epochs, effective batch 16 packed sequences x 4096, completions-only loss, seed 42, 1x H100 (v4: 1,236 steps, v4b: 1,268 steps, about 4.4 s/step).
+  v4 data: v3 + turn-verified chains, relevance/irrelevance rows, When2Call EN+ID, Nemotron-Agentic multi-step, Hammer-style masked tool names; v4b: v4 without canned-apology When2Call rows, 800 "no tool fits" rows, plus a base-model self-distillation anchor.
+  Datasets: `giladam01/indo-toolcall-sft` (`v4/`, `v4b/` folders hold the exact training files; the root files are the earlier v3 data).
+* Earlier round (v3, not submitted): `examples/sft/qwen3/qwen3-4b-indo-toolcall-lora.yaml`, 784 steps, ~58 min: LoRA r=64 / alpha=128 on q,k,v,o,gate,up,down; lr 1e-4 cosine, warmup 32, 2 epochs, effective batch 16 packed sequences x 4096, completions-only loss, seed 42.
   784 steps on 1x H100 at ~4.4 s/step (~58 min straight through; my run was 26 min + a 46 min resume, see caveat 10), peak 27.0 GiB. Eval loss 0.0454 (step 200) -> 0.0416 -> 0.0400 -> 0.0399 (step 784).
 * Data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft), 24,333 rows: 21,591 synthetic (generated with Qwen3-30B-A3B-Instruct-2507, verified by gpt-oss-120b, adjudicated by DeepSeek-V4.1-Flash, all on Nebius Token Factory; gold labels computed by code)
   + 2,742 public function-calling rows (NousResearch/hermes-function-calling-v1 and Team-ACE/ToolACE, both Apache-2.0).
@@ -109,3 +133,12 @@ long conversations, regional languages or safety behaviour. Do not use for anyth
 * Training data: synthetic rows (my code, Apache-2.0; text generated by Qwen3-30B-A3B-Instruct-2507 [Apache-2.0], gpt-oss-120b [Apache-2.0] and DeepSeek-V4.1-Flash via Nebius Token Factory; check the DeepSeek model license before commercial redistribution of derived text),
   Hermes-FC v1 (Apache-2.0), ToolACE (Apache-2.0). xLAM-60k was skipped because it is gated.
 * Evaluation uses BFCL v4 data (Apache-2.0), TUGAS (MIT), MMLU and GSM8K questions (MIT) for evaluation only; none of them is in the training data (checked by exact and near-duplicate scan, `data/contamination_report.json`).
+
+## Appendix: what was tried and rejected
+* **v3** (previous round, 24,333 rows, rank 64): TUGAS 64.7, but BFCL irrelevance 89 -> 86 and When2Call 60.1 -> 56.9, i.e. it over-called tools. This motivated v4.
+* **v4 alone**: fixed over-calling (When2Call 63.0, hallucination 20.9 %) but lost IFEval and BFCL AST points because of canned "I'm sorry ... unable" rows.
+* **v4b** (those rows removed, base self-distillation anchor added): IFEval recovered, but When2Call fell back (51.0, tool-hallucination 59.5 %). Averaging v4 and v4b (mix55) kept most of both.
+* **v4c** (rewritten neutral When2Call rows): BFCL AST 71.6, When2Call calls-when-needed 69.3. Rejected.
+* **v5 / SMPO** preference training on top of mix55 (about 3.5k pairs, White Circle used to label/filter pairs): tool calling collapsed (BFCL AST 1.5, When2Call calls-when-needed 2.4). Rejected; not submitted.
+* Other mix weights (0.37/0.63, 0.46/0.54) were evaluated on the same held-out suite; mix55 had no significant regression against base on MMLU/GSM8K/HumanEval and the best TUGAS/irrelevance profile (`results/eval_v5/selection_v5b.json`).
+

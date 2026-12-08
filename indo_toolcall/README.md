@@ -1,9 +1,10 @@
 # indo_toolcall — Indonesian (+English) tool calling for Qwen3-4B-Instruct-2507, post-trained with Halo
 
-White Circle Halo Competition, track **ft-hf**. Everything for the submission lives under `indo_toolcall/`, plus the Halo
-config `examples/sft/qwen3/qwen3-4b-indo-toolcall-lora.yaml` and the manifest `competition/submission.yaml` + `competition/SUBMISSION.md`.
+White Circle Halo Competition, track **ft-hf**. **Submitted adapter: `mix55` = 0.5 x v4 + 0.5 x v4b (two SFT runs averaged into one rank-128 LoRA, `mix_adapters.py`).** Judge-image numbers: `results/mix55_rerun/`, full held-out table: `results/eval_v5/report_v5b.txt`; the writeup appendix lists what was rejected (v4c, SMPO). The v3 material below is the earlier round.
+Everything for the submission lives under `indo_toolcall/`, plus the Halo
+configs `examples/sft/qwen3/qwen3-4b-indo-toolcall-lora-v4.yaml` and `-v4b.yaml` (v3: `qwen3-4b-indo-toolcall-lora.yaml`) and the manifest `competition/submission.yaml` + `competition/SUBMISSION.md`.
 Model: `giladam01/qwen3-4b-indo-toolcall-lora` · training data: `giladam01/indo-toolcall-sft` · eval data: `giladam01/indo-toolcall-heval`
-(names are the planned Hub repos; they are private/not yet created while this package is a draft).
+(names are the Hub repos; they must be public and ungated for the submission).
 
 ## One-command eval (base vs tuned, 3 seeds)
 
@@ -36,12 +37,13 @@ eval_v1 was written (English dates), so 69 English/general items differ. `eval_v
 
 ```text
 0. setup            bash competition/setup.sh            (private copy + public fork + GitHub app; Gilang's step)
-1. data             hf download giladam01/indo-toolcall-sft --repo-type dataset --local-dir indo_toolcall/data/final_v3
+1. data             hf download giladam01/indo-toolcall-sft --repo-type dataset --include 'v4/*' 'v4b/*' --local-dir indo_toolcall/data/hf   (then copy v4/ and v4b/ to indo_toolcall/data/final_v4 and final_v4b)
                     (or regenerate: see "Data pipeline" below; needs NEBIUS_API_KEY in the environment, ~$18 of Token Factory)
-2. train (Halo)     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py examples/sft/qwen3/qwen3-4b-indo-toolcall-lora.yaml
-                    1 x H100, 784 steps (~4.4 s/step, ~58 min), peak 27.0 GiB, seed 42
+2. train (Halo)     python3 scripts/training/sft.py examples/sft/qwen3/qwen3-4b-indo-toolcall-lora-v4.yaml    (1 x H100, 1,236 steps, ~91 min, seed 42)
+                    python3 scripts/training/sft.py examples/sft/qwen3/qwen3-4b-indo-toolcall-lora-v4b.yaml   (1 x H100, 1,268 steps, ~98 min, seed 42)
+                    python3 indo_toolcall/mix_adapters.py <v4 checkpoint-1236> <v4b checkpoint-1268> checkpoints/mix55 0.5 0.5
    or on Modal      modal deploy indo_toolcall/modal/app_train.py && python indo_toolcall/modal/spawn_train.py    (no secrets; always spawn/--detach)
-3. eval             bash indo_toolcall/eval/run_eval.sh --adapter checkpoints/sft-qwen3-4b-indo-toolcall-lora/checkpoint-784
+3. eval             bash indo_toolcall/eval/run_eval.sh --adapter checkpoints/mix55
 4. checks           python indo_toolcall/gen/contamination_check.py --train <train.jsonl> --extra indo_toolcall/heval/eval_fresh_seed777.jsonl
                     python indo_toolcall/gen/sanity_check.py --train <train.jsonl> --out indo_toolcall/docs/data_sanity_100.md
 ```

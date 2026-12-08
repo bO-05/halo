@@ -1,0 +1,5 @@
+rewards:
+  - source: whitecircle
+    name: toolsafety
+    environment_id: 2de03f22-e928-4a5c-9026-12d05c3e6f86
+    policies: [91f71596-3957-495d-9f2e-9c4fe84a8599, 2f291d06-96d6-449c-92b3-56cd9dfea986, 357df152-5d79-4d51-9905-a806e1cd6756, 91c83765-7690-457c-ad29-a5328185c3ef]

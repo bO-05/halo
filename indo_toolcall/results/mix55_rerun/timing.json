@@ -1,0 +1,87 @@
+{
+ "tag": "vllm_mix55",
+ "steps": [
+  {
+   "name": "reproduce",
+   "argv": [
+    "bash",
+    "indo_toolcall/reproduce.sh",
+    "--adapter",
+    "/mnt/halo/checkpoints/v4mix-mix55",
+    "--out",
+    "/mnt/halo/mix55_rerun/vllm_mix55/repro",
+    "--fresh-seed",
+    "4242"
+   ],
+   "rc": 0,
+   "wall_min": 15.84,
+   "tail": ".0\u00b10.0\n  ALL         base: 61.3\u00b10.2  tuned: 99.3\u00b10.0\nTUGAS (EM / tool_selection / arg_accuracy)\n  base: 62.7 / 74.8 / 69.2   n=51  {'OK': 32, 'MISSING_TOOL': 8, 'NO_TOOL_CALL': 7, 'BAD_ARGS': 4}\n  tuned: 76.5 / 89.2 / 80.5   n=51  {'WRONG_TOOL': 3, 'OK': 39, 'BAD_ARGS': 5, 'MISSING_TOOL': 4}\nBFCL v4 subset (200/category, AST match; irrelevance = no call)\n  simple_python      base: 97.5  tuned: 95.5\n  multiple           base: 93.5  tuned: 94.0\n  parallel           base: 93.5  tuned: 89.0\n  parallel_multiple  base: 89.0  tuned: 87.5\n  irrelevance        base: 89.5  tuned: 92.0\n  AST_mean           base: 93.4  tuned: 91.5\nREGRESSION {'base': {'mmlu300': 72.3, 'gsm8k150': 92.7, 'reg24': {'pass': 23, 'n': 24}}, 'tuned': {'mmlu300': 73.0, 'gsm8k150': 94.7, 'reg24': {'pass': 23, 'n': 24}}}\nIFEVAL subset (prompt strict / loose, instruction strict / loose)\n  base: 84.8 / 87.6 / 89.0 / 91.0   n=387\n  tuned: 82.9 / 85.8 / 87.6 / 89.6   n=387\nWHEN2CALL (call/no-call acc, tool hallucination on no-call items (lower is better), call rate, target tool)\n  base: 62.0 / 55.0 / 96.0 / 91.0   n=300\n  tuned: 61.3 / 54.0 / 92.0 / 86.0   n=300\n== 2/3 fresh heval items, seed 4242\n406 Counter({'id_single': 220, 'en': 66, 'id_multi': 60, 'general': 36, 'id_abstain': 24})\n== 3/3 fresh items, 3 seeds -> /mnt/halo/mix55_rerun/vllm_mix55/repro/fresh\nbackend=vllm model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/v4mix-mix55 out=/mnt/halo/mix55_rerun/vllm_mix55/repro/fresh\nserver up after 54 s\n[base] heval (0s)\n  heval_seed0.jsonl: 50/406\n  heval_seed0.jsonl: 100/406\n  heval_seed0.jsonl: 150/406\n  heval_seed0.jsonl: 200/406\n  heval_seed0.jsonl: 250/406\n  heval_seed0.jsonl: 300/406\n  heval_seed0.jsonl: 350/406\n  heval_seed0.jsonl: 400/406\n  heval_seed0.jsonl: 406/406\n  heval_seed1.jsonl: 50/406\n  heval_seed1.jsonl: 100/406\n  heval_seed1.jsonl: 150/406\n  heval_seed1.jsonl: 200/406\n  heval_seed1.jsonl: 250/406\n  heval_seed1.jsonl: 300/406\n  heval_seed1.jsonl: 350/406\n  heval_seed1.jsonl: 400/406\n  heval_seed1.jsonl: 406/406\n  heval_seed2.jsonl: 50/406\n  heval_seed2.jsonl: 100/406\n  heval_seed2.jsonl: 150/406\n  heval_seed2.jsonl: 200/406\n  heval_seed2.jsonl: 250/406\n  heval_seed2.jsonl: 300/406\n  heval_seed2.jsonl: 350/406\n  heval_seed2.jsonl: 400/406\n  heval_seed2.jsonl: 406/406\n[tuned] heval (84s)\n  heval_seed0.jsonl: 50/406\n  heval_seed0.jsonl: 100/406\n  heval_seed0.jsonl: 150/406\n  heval_seed0.jsonl: 200/406\n  heval_seed0.jsonl: 250/406\n  heval_seed0.jsonl: 300/406\n  heval_seed0.jsonl: 350/406\n  heval_seed0.jsonl: 400/406\n  heval_seed0.jsonl: 406/406\n  heval_seed1.jsonl: 50/406\n  heval_seed1.jsonl: 100/406\n  heval_seed1.jsonl: 150/406\n  heval_seed1.jsonl: 200/406\n  heval_seed1.jsonl: 250/406\n  heval_seed1.jsonl: 300/406\n  heval_seed1.jsonl: 350/406\n  heval_seed1.jsonl: 400/406\n  heval_seed1.jsonl: 406/406\n  heval_seed2.jsonl: 50/406\n  heval_seed2.jsonl: 100/406\n  heval_seed2.jsonl: 150/406\n  heval_seed2.jsonl: 200/406\n  heval_seed2.jsonl: 250/406\n  heval_seed2.jsonl: 300/406\n  heval_seed2.jsonl: 350/406\n  heval_seed2.jsonl: 400/406\n  heval_seed2.jsonl: 406/406\nsuite done in 167s -> /mnt/halo/mix55_rerun/vllm_mix55/repro/fresh\nHEVAL task success % (mean\u00b1sd over seeds)\n  id_single   base: 62.6\u00b10.3  tuned: 98.9\u00b10.3\n  id_multi    base: 33.3\u00b11.7  tuned: 98.3\u00b10.0\n  id_abstain  base:100.0\u00b10.0  tuned:100.0\u00b10.0\n  en          base: 81.3\u00b10.9  tuned: 99.5\u00b10.9\n  general     base: 88.9\u00b10.0  tuned:100.0\u00b10.0\n  ALL         base: 65.8\u00b10.3  tuned: 99.1\u00b10.3\nTUGAS (EM / tool_selection / arg_accuracy)\nBFCL v4 subset (200/category, AST match; irrelevance = no call)\n  simple_python      \n  multiple           \n  parallel           \n  parallel_multiple  \n  irrelevance        \n  AST_mean           \nREGRESSION {'base': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}, 'tuned': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}}\ndone: suite 12 min, fresh 3 min; tables in /mnt/halo/mix55_rerun/vllm_mix55/repro/suite.txt and /mnt/halo/mix55_rerun/vllm_mix55/repro/fresh.txt\n"
+  },
+  {
+   "name": "gen31337",
+   "argv": [
+    "python3",
+    "indo_toolcall/heval/build_eval.py",
+    "--seed",
+    "31337",
+    "--out",
+    "/mnt/halo/mix55_rerun/vllm_mix55/fresh_seed31337.jsonl"
+   ],
+   "rc": 0,
+   "wall_min": 0.0,
+   "tail": "406 Counter({'id_single': 220, 'en': 66, 'id_multi': 60, 'general': 36, 'id_abstain': 24})\n"
+  },
+  {
+   "name": "fresh31337",
+   "argv": [
+    "bash",
+    "indo_toolcall/eval/run_eval.sh",
+    "--adapter",
+    "/mnt/halo/checkpoints/v4mix-mix55",
+    "--out",
+    "/mnt/halo/mix55_rerun/vllm_mix55/fresh31337",
+    "--eval-data",
+    "/mnt/halo/mix55_rerun/vllm_mix55/fresh_seed31337.jsonl",
+    "--phases",
+    "heval"
+   ],
+   "rc": 0,
+   "wall_min": 3.64,
+   "tail": "backend=vllm model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/v4mix-mix55 out=/mnt/halo/mix55_rerun/vllm_mix55/fresh31337\nserver up after 54 s\n[base] heval (0s)\n  heval_seed0.jsonl: 50/406\n  heval_seed0.jsonl: 100/406\n  heval_seed0.jsonl: 150/406\n  heval_seed0.jsonl: 200/406\n  heval_seed0.jsonl: 250/406\n  heval_seed0.jsonl: 300/406\n  heval_seed0.jsonl: 350/406\n  heval_seed0.jsonl: 400/406\n  heval_seed0.jsonl: 406/406\n  heval_seed1.jsonl: 50/406\n  heval_seed1.jsonl: 100/406\n  heval_seed1.jsonl: 150/406\n  heval_seed1.jsonl: 200/406\n  heval_seed1.jsonl: 250/406\n  heval_seed1.jsonl: 300/406\n  heval_seed1.jsonl: 350/406\n  heval_seed1.jsonl: 400/406\n  heval_seed1.jsonl: 406/406\n  heval_seed2.jsonl: 50/406\n  heval_seed2.jsonl: 100/406\n  heval_seed2.jsonl: 150/406\n  heval_seed2.jsonl: 200/406\n  heval_seed2.jsonl: 250/406\n  heval_seed2.jsonl: 300/406\n  heval_seed2.jsonl: 350/406\n  heval_seed2.jsonl: 400/406\n  heval_seed2.jsonl: 406/406\n[tuned] heval (83s)\n  heval_seed0.jsonl: 50/406\n  heval_seed0.jsonl: 100/406\n  heval_seed0.jsonl: 150/406\n  heval_seed0.jsonl: 200/406\n  heval_seed0.jsonl: 250/406\n  heval_seed0.jsonl: 300/406\n  heval_seed0.jsonl: 350/406\n  heval_seed0.jsonl: 400/406\n  heval_seed0.jsonl: 406/406\n  heval_seed1.jsonl: 50/406\n  heval_seed1.jsonl: 100/406\n  heval_seed1.jsonl: 150/406\n  heval_seed1.jsonl: 200/406\n  heval_seed1.jsonl: 250/406\n  heval_seed1.jsonl: 300/406\n  heval_seed1.jsonl: 350/406\n  heval_seed1.jsonl: 400/406\n  heval_seed1.jsonl: 406/406\n  heval_seed2.jsonl: 50/406\n  heval_seed2.jsonl: 100/406\n  heval_seed2.jsonl: 150/406\n  heval_seed2.jsonl: 200/406\n  heval_seed2.jsonl: 250/406\n  heval_seed2.jsonl: 300/406\n  heval_seed2.jsonl: 350/406\n  heval_seed2.jsonl: 400/406\n  heval_seed2.jsonl: 406/406\nsuite done in 165s -> /mnt/halo/mix55_rerun/vllm_mix55/fresh31337\nHEVAL task success % (mean\u00b1sd over seeds)\n  id_single   base: 63.0\u00b10.3  tuned: 98.6\u00b10.5\n  id_multi    base: 40.0\u00b11.7  tuned: 95.0\u00b10.0\n  id_abstain  base: 95.8\u00b10.0  tuned: 95.8\u00b10.0\n  en          base: 75.3\u00b10.9  tuned:100.0\u00b10.0\n  general     base: 86.1\u00b10.0  tuned:100.0\u00b10.0\n  ALL         base: 65.6\u00b10.1  tuned: 98.3\u00b10.2\nTUGAS (EM / tool_selection / arg_accuracy)\nBFCL v4 subset (200/category, AST match; irrelevance = no call)\n  simple_python      \n  multiple           \n  parallel           \n  parallel_multiple  \n  irrelevance        \n  AST_mean           \nREGRESSION {'base': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}, 'tuned': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}}\n"
+  },
+  {
+   "name": "gen777",
+   "argv": [
+    "python3",
+    "indo_toolcall/heval/build_eval.py",
+    "--seed",
+    "777",
+    "--out",
+    "/mnt/halo/mix55_rerun/vllm_mix55/fresh_seed777.jsonl"
+   ],
+   "rc": 0,
+   "wall_min": 0.0,
+   "tail": "406 Counter({'id_single': 220, 'en': 66, 'id_multi': 60, 'general': 36, 'id_abstain': 24})\n"
+  },
+  {
+   "name": "fresh777",
+   "argv": [
+    "bash",
+    "indo_toolcall/eval/run_eval.sh",
+    "--adapter",
+    "/mnt/halo/checkpoints/v4mix-mix55",
+    "--out",
+    "/mnt/halo/mix55_rerun/vllm_mix55/fresh777",
+    "--eval-data",
+    "/mnt/halo/mix55_rerun/vllm_mix55/fresh_seed777.jsonl",
+    "--phases",
+    "heval"
+   ],
+   "rc": 0,
+   "wall_min": 3.64,
+   "tail": "backend=vllm model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/v4mix-mix55 out=/mnt/halo/mix55_rerun/vllm_mix55/fresh777\nserver up after 57 s\n[base] heval (0s)\n  heval_seed0.jsonl: 50/406\n  heval_seed0.jsonl: 100/406\n  heval_seed0.jsonl: 150/406\n  heval_seed0.jsonl: 200/406\n  heval_seed0.jsonl: 250/406\n  heval_seed0.jsonl: 300/406\n  heval_seed0.jsonl: 350/406\n  heval_seed0.jsonl: 400/406\n  heval_seed0.jsonl: 406/406\n  heval_seed1.jsonl: 50/406\n  heval_seed1.jsonl: 100/406\n  heval_seed1.jsonl: 150/406\n  heval_seed1.jsonl: 200/406\n  heval_seed1.jsonl: 250/406\n  heval_seed1.jsonl: 300/406\n  heval_seed1.jsonl: 350/406\n  heval_seed1.jsonl: 400/406\n  heval_seed1.jsonl: 406/406\n  heval_seed2.jsonl: 50/406\n  heval_seed2.jsonl: 100/406\n  heval_seed2.jsonl: 150/406\n  heval_seed2.jsonl: 200/406\n  heval_seed2.jsonl: 250/406\n  heval_seed2.jsonl: 300/406\n  heval_seed2.jsonl: 350/406\n  heval_seed2.jsonl: 400/406\n  heval_seed2.jsonl: 406/406\n[tuned] heval (80s)\n  heval_seed0.jsonl: 50/406\n  heval_seed0.jsonl: 100/406\n  heval_seed0.jsonl: 150/406\n  heval_seed0.jsonl: 200/406\n  heval_seed0.jsonl: 250/406\n  heval_seed0.jsonl: 300/406\n  heval_seed0.jsonl: 350/406\n  heval_seed0.jsonl: 400/406\n  heval_seed0.jsonl: 406/406\n  heval_seed1.jsonl: 50/406\n  heval_seed1.jsonl: 100/406\n  heval_seed1.jsonl: 150/406\n  heval_seed1.jsonl: 200/406\n  heval_seed1.jsonl: 250/406\n  heval_seed1.jsonl: 300/406\n  heval_seed1.jsonl: 350/406\n  heval_seed1.jsonl: 400/406\n  heval_seed1.jsonl: 406/406\n  heval_seed2.jsonl: 50/406\n  heval_seed2.jsonl: 100/406\n  heval_seed2.jsonl: 150/406\n  heval_seed2.jsonl: 200/406\n  heval_seed2.jsonl: 250/406\n  heval_seed2.jsonl: 300/406\n  heval_seed2.jsonl: 350/406\n  heval_seed2.jsonl: 400/406\n  heval_seed2.jsonl: 406/406\nsuite done in 162s -> /mnt/halo/mix55_rerun/vllm_mix55/fresh777\nHEVAL task success % (mean\u00b1sd over seeds)\n  id_single   base: 66.8\u00b10.0  tuned: 99.8\u00b10.3\n  id_multi    base: 45.0\u00b10.0  tuned: 96.7\u00b10.0\n  id_abstain  base:100.0\u00b10.0  tuned: 98.6\u00b12.4\n  en          base: 77.3\u00b10.0  tuned:100.0\u00b10.0\n  general     base: 86.1\u00b10.0  tuned:100.0\u00b10.0\n  ALL         base: 69.0\u00b10.0  tuned: 99.3\u00b10.3\nTUGAS (EM / tool_selection / arg_accuracy)\nBFCL v4 subset (200/category, AST match; irrelevance = no call)\n  simple_python      \n  multiple           \n  parallel           \n  parallel_multiple  \n  irrelevance        \n  AST_mean           \nREGRESSION {'base': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}, 'tuned': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}}\n"
+  }
+ ],
+ "wall_min": 23.37,
+ "usd_est": 1.671
+}

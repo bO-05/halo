@@ -18,12 +18,17 @@ def eval_texts():
     T = [json.loads(l)["prompt"] for l in open(os.path.join(ROOT, "heval", "eval_v1.jsonl"))]
     sys.path.insert(0, os.path.join(ROOT, "idtc")); from items import ITEMS
     T += [i[2] for i in ITEMS] + [i[3] for i in ITEMS]
-    T += [t["prompt"] for t in json.load(open(os.path.join(ROOT, "third_party", "tugas-benchmark", "eval", "datasets", "golden_id.json")))["tasks"]]
+    T += [t["prompt"] for t in json.load(open(os.path.join(ROOT, "tugas-benchmark", "eval", "datasets", "golden_id.json")))["tasks"]]
     import glob  # v3: also BFCL questions (all downloaded categories)
     for fp in glob.glob(os.path.join(ROOT, "bfcl", "BFCL_v4_*.json")):
         for l in open(fp):
             q = json.loads(l)["question"]
             T += [m["content"] for turn in q for m in turn if m.get("role") == "user"]
+    w2 = os.path.join(ROOT, "heval", "when2call", "w2c_eval1000.jsonl")   # v4: When2Call eval questions
+    if os.path.exists(w2): T += [json.loads(l)["question"] for l in open(w2)]
+    for fn, key in [("ifeval541.jsonl", "prompt"), ("humaneval164.jsonl", "prompt"), ("mmlu300.jsonl", "question"), ("gsm8k150.jsonl", "question")]:  # v4b: general evals
+        fp = os.path.join(ROOT, "heval", "regression", fn)
+        if os.path.exists(fp): T += [json.loads(l)[key] for l in open(fp)]
     return T
 
 def user_text(row): return " ".join(m["content"] for m in row["prompt"] if m["role"] == "user")

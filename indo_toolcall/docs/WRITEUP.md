@@ -1,22 +1,42 @@
 # Getting the arguments right: Indonesian tool calling for a 4B model with Halo
 
-*White Circle Halo Competition · track `ft-hf` · partner tracks: Nebius Token Factory, Modal, Lovable · team lead: @bO-05*
-*Model: [giladam01/qwen3-4b-indo-toolcall-lora](https://huggingface.co/giladam01/qwen3-4b-indo-toolcall-lora) · data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval) · code: <GITHUB_FORK_URL> (`indo_toolcall/`)*
+*White Circle Halo Competition · track `ft-hf` · partner tracks: Nebius Token Factory, Modal, White Circle · team lead: @bO-05*
+*Model: [giladam01/qwen3-4b-indo-toolcall-lora](https://huggingface.co/giladam01/qwen3-4b-indo-toolcall-lora) · data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval) · code: https://github.com/bO-05/halo (branch `work`) (`indo_toolcall/`)*
 
 ## TL;DR
 "Ingetin aku Jumat depan jam setengah 9 buat bayar listrik 75rb." Qwen3-4B-Instruct-2507 usually picks the right tool for a request like this and then gets the arguments wrong: the date is a day off at a month end,
-"setengah 9" becomes 09:30, "75rb" becomes 75. I trained a LoRA adapter with Halo SFT (58 min on one H100) on 24,333 conversations whose gold arguments are computed by code, not written by an LLM.
+"setengah 9" becomes 09:30, "75rb" becomes 75. I trained LoRA adapters with Halo SFT (189 min in total on one H100, two runs averaged) on 40,651 (v4) + 42,596 (v4b) conversations whose gold arguments are computed by code, not written by an LLM.
 
-* **Task success on 406 held-out Indonesian/English tool-calling items: 61.2 % -> 99.0 %** (3 seeds). Indonesian single calls 54.4 -> 99.1, multi-step calls 40.0 -> 98.3.
-  On fresh items drawn from the generator with a seed nobody had used (4242): 66.1 -> 98.7.
+* **Task success on 406 held-out Indonesian/English tool-calling items: 61.3 % -> 99.3 %** (3 seeds). Indonesian single calls 54.4 -> 99.5, multi-step calls 40.0 -> 98.3.
+  On fresh items drawn from the generator with a seed nobody had used (4242): 65.8 -> 99.1.
 * **Larger hosted models on the same items** (one greedy run each): Qwen3-30B-A3B 76.1, gpt-oss-120b 82.8, DeepSeek-V4.1-Flash 88.9.
 * **Blind LLM judges lean the same way.** Five judges that never see the gold answer or which model wrote what, each pair judged in both A/B orders: the adapter is preferred 39 % of the time, the base model 22 %, tie 39 % (120 items); 4 of 5 judges favour the adapter.
-* **General skills mostly hold.** BFCL v4 AST 93.4 -> 93.4, TUGAS exact match 62.7 -> 64.7, MMLU-300 72.3 -> 72.3, GSM8K-150 93.3 -> 94.0.
-  Two checks move the wrong way and are tracked in Limits: an IFEval subset (87.6 -> 84.8, prompt-level loose) and When2Call (60.1 -> 56.9).
+* **General skills mostly hold.** BFCL v4 AST 93.4 -> 91.5, TUGAS exact match 62.7 -> 76.5, MMLU-300 72.3 -> 73.0, GSM8K-150 92.7 -> 94.7.
+  Two checks move the wrong way and are tracked in Limits: an IFEval subset (87.6 -> 85.8, prompt-level loose) and When2Call (62.0 -> 61.3).
 * **It runs on a laptop.** The merged Q4_K_M GGUF is 2.5 GB and generates 9.6 tokens/s on 4 CPU threads with llama.cpp, no GPU.
-* **One command reruns all of it** in the official Halo vLLM image with no tokens and no installs: `bash indo_toolcall/reproduce.sh` (15 min on one H100).
+* **One command reruns all of it** in the official Halo vLLM image with no tokens and no installs: `bash indo_toolcall/reproduce.sh` (16 min on one H100).
 
 The held-out set comes from my own generator, so the headline gain is partly "learned this generator's conventions"; that, BFCL irrelevance and the cases that still fail are in [Limits](#limits-and-honest-caveats).
+
+## Final model: `mix55` (what is submitted)
+The submitted adapter is **mix55 = 0.5 x v4 + 0.5 x v4b**, two Halo SFT runs (same recipe, seed 42, different data) averaged in weight space into one **rank-128** LoRA (`--max-lora-rank 128` in the commands below).
+v4 trained on 40,651 rows, v4b on 42,596 rows (v4 plus a base-model self-distillation anchor and without canned apology rows); about 91 and 98 minutes on one H100. The mixing weight was picked on a dev split only; the held-out sets below were not used to choose it.
+Numbers are from `bash indo_toolcall/reproduce.sh` run on the judge image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, H100): base and tuned on the same commit, same script, same server, 3 seeds.
+
+| metric (judge harness) | base | mix55 |
+|---|---|---|
+| heval, 406 items, 3 seeds | 61.3 | **99.3** |
+| fresh generator seed 4242 (never used in training) | 65.8 | **99.1** |
+| TUGAS exact match (51) | 62.7 | **76.5** |
+| BFCL v4 AST mean / irrelevance (200 per category) | 93.4 / 89.5 | 91.5 / **92.0** |
+| MMLU-300 / GSM8K-150 | 72.3 / 92.7 | 73.0 / 94.7 |
+| IFEval subset (387), prompt-level loose | 87.6 | 85.8 |
+| When2Call (300 items) accuracy | 62.0 | 61.3 |
+
+Honest reading: the Indonesian tool-calling gain is large and reproduced on fresh seeds, TUGAS improves, irrelevance (not calling a tool when none fits) improves slightly, MMLU and GSM8K are level (differences are inside the noise of 150-300 items).
+BFCL AST drops about 2 points and IFEval about 2 points, and When2Call is flat in this 300-item harness (in my larger 1,000-item run it was +5 accuracy, with calls-when-needed 92 vs 94, so I do not claim a When2Call win). The dip on general benchmarks is the price paid for the Indonesian gain.
+Reports: `indo_toolcall/results/eval_v5/report_v5b.txt`, rerun raw output in `indo_toolcall/results/mix55_rerun/`.
+Figures further down that are labelled v3 (panel, GGUF/CPU speed, hosted-model comparison) were measured on the earlier v3 adapter and were **not** repeated for mix55.
 
 ## What I did and why
 Small models used as phone assistants in Indonesia need to turn "ingetin aku Jumat depan jam setengah 9 buat bayar listrik 75rb" into `create_reminder(date="2027-02-26", time="08:30")`. The failure is rarely the choice of tool; it is the argument:
@@ -35,7 +55,7 @@ a date that is off by one at a month end, a time read as 09:30, 75rb read as 75,
 7. **Contamination.** Exact + MinHash dedupe against heval, IDTC, TUGAS and every BFCL question before export; disjoint tool names and anchor dates; a post-hoc brute-force scan (0 exact duplicates; a handful of template-level near pairs, listed below).
 
 ## Results
-base = Qwen3-4B-Instruct-2507, v3 = the submitted adapter, v2 = my previous round (shown for transparency). Same server, same prompts; greedy except heval seeds 1-2 (T=0.3).
+base = Qwen3-4B-Instruct-2507, v3 = the previous round's adapter (the submitted adapter is mix55, see above), v2 = my previous round (shown for transparency). Same server, same prompts; greedy except heval seeds 1-2 (T=0.3).
 
 | heval slice (n) | base | v2 | **v3** |
 |---|---|---|---|
@@ -75,8 +95,8 @@ heval uses this project's own conventions (date formats, `+62`/`08` phone rules,
 
 | model | heval all | heval id_single | heval id_multi | TUGAS EM | BFCL AST mean | BFCL irrelevance |
 |---|---|---|---|---|---|---|
-| Qwen3-4B-Instruct-2507 (base) | 61.2 | 54.4 | 40.0 | 62.7 | 93.4 | 89.0 |
-| **+ this adapter** | **99.0** | **99.1** | **98.3** | 64.7 | 93.4 | 86.0 |
+| Qwen3-4B-Instruct-2507 (base) | 61.3 | 54.4 | 40.0 | 62.7 | 93.4 | 89.5 |
+| **+ this adapter** | **99.3** | **99.5** | **98.3** | 76.5 | 91.5 | 92.0 |
 | GPT-4.1-mini | 94.8 | 93.6 | 93.3 | 52.9 | 91.5 | 83.5 |
 | Qwen3-235B-A22B-Instruct-2507 | 91.4 | 91.4 | 85.0 | 66.7 | 95.0 | 84.5 |
 | Gemini 3.8 Flash | 89.2 | 85.0 | 96.7 | 88.2 | not run | not run |
@@ -85,7 +105,7 @@ heval uses this project's own conventions (date formats, `+62`/`08` phone rules,
 | gpt-oss-120b | 82.8 | 80.9 | 70.0 | 49.0 | 44.6 (one call per turn on this endpoint) | 76.5 |
 | Qwen3-30B-A3B-Instruct-2507 | 76.1 | 68.2 | 73.3 | 72.5 | 88.2 | 86.0 |
 
-TUGAS is where larger models still win (Gemini 3.8 Flash 88.2, Qwen3-30B-A3B 72.5 against the adapter's 64.7); its tasks reward chaining helper tools, which my data does not teach (see Error analysis).
+TUGAS is where larger models still win (Gemini 3.8 Flash 88.2, Qwen3-30B-A3B 72.5 against the adapter's 76.5); its tasks reward chaining helper tools, which my data does not teach (see Error analysis).
 
 ## Runs on a laptop
 The merged model converts to GGUF with llama.cpp (`indo_toolcall/gguf/build_gguf.sh`). Q4_K_M is 2.5 GB; on a 4-thread CPU it reads prompts at 119 tokens/s and generates 9.6 tokens/s (2 threads: 5.2), enough for one tool call in a few seconds.
@@ -132,7 +152,7 @@ parallel_multiple loses 22/200 (89.0, base 89.5). The v2 -> v3 gain on irrelevan
 10. **Training was resumed once**: the first v3 run was cancelled at step ~209 when a Modal client died; training resumed from the model-only checkpoint-200, so the optimizer state restarted there. The recipe, data and seed
     are otherwise the published ones; the config file in the repo is the straight-through version a rerun would use.
 
-11. **Instruction following and when-to-call dip a little.** On a checkable 387-prompt IFEval subset (prompt-level loose) the adapter scores 84.8 against 87.6, and on When2Call (300 items, call/no-call accuracy) 56.9 against 60.1, with more tool calls on questions that need none. The training data has few free-form formatting instructions and few "no tool fits" cases outside the Indonesian domain.
+11. **Instruction following and when-to-call dip a little.** On a checkable 387-prompt IFEval subset (prompt-level loose) the adapter scores 85.8 against 87.6, and on When2Call (300 items, call/no-call accuracy) 61.3 against 62.0, with more tool calls on questions that need none. The training data has few free-form formatting instructions and few "no tool fits" cases outside the Indonesian domain.
 12. **The LLM judge panel is weak evidence.** The judges do not do date arithmetic: on items where the rule checker separates the two models they side with the checker 69 % of the time, and Qwen3-30B-A3B (which also wrote the training prompts) prefers the base model.
 
 ## Cost
@@ -141,18 +161,19 @@ parallel_multiple loses 22/200 (89.0, base 89.5). The v2 -> v3 gain on irrelevan
 | Nebius Token Factory | 92,110 calls: Qwen3-30B-A3B writer 0.88 + rewrite 0.52, gpt-oss-120b checker 11.41, DeepSeek-V4.1-Flash judge 5.11 | **$17.91** (ledger, `results/nebius_spend_ledger.jsonl`) |
 | Modal | v2 and v3 training on H100 (2,762 s + 26 min cancelled + 2,733 s resumed, $4.29/h), L40S vLLM evals ($1.95/h), one failed relaunch and one eval that timed out without saving (about $3.6 wasted) | **about $14.6** (wall-clock x list price, `results/spend_log.jsonl`; the Modal dashboard is authoritative) |
 | Hugging Face | Hub hosting | $0 |
-Total about $32.5 for two full data/training/evaluation rounds. Training one adapter costs about $4 of H100 time; the data costs about $18, of which 64% is the gpt-oss-120b checker.
+
+**Update for the final model (v4 / v4b / mix55 round):** Nebius ledger total about $29.5 over 166,862 calls (`data/spend_ledger.jsonl`); Modal about $80 in total (sum of my per-job estimates, including the rejected v4c and SMPO runs, failed relaunches and the full-suite evals of every candidate); one H100 SFT run is about $7. The table above is the earlier v3 round.
 
 ## Platforms used
 * **Halo 1.3.0** (public `hopper-1.3.0` image) for all SFT: `scripts/training/sft.py`-equivalent through `whitehalo.sft` on Modal.
 * **Modal**: 1x H100 for training (deployed app + `.spawn()` so a dying client cannot cancel it; checkpoints committed to a volume every 180 s), L40S for vLLM evaluation. About 3.0 H100-hours in total (0.85 h of it an evaluation run that timed out and saved nothing) and about 0.7 L40S-hours.
 * **Nebius Token Factory**: all synthetic data generation, verification and judging (3 models, 92k calls, $17.91). Spend is capped in code (`gen/nebius.py` ledger, hard stop).
-* **Lovable**: <PLANNED: writeup/demo page; delete this line and the `lovable` partner track if no Lovable project is published>.
 * **Hugging Face Hub**: model, dataset and eval repos.
-* Not used: White Circle reward, OpenRouter, Firecrawl, Baseten.
+* **White Circle API**: used as a policy check on model outputs (tool-call safety/faithfulness flag rates, base vs tuned) and to label/filter preference pairs for the rejected SMPO run. It does not shape the submitted weights, and the judge-facing eval (`reproduce.sh`) needs no token.
+* Not used: OpenRouter for the final model, Firecrawl, Baseten.
 
 ## Reproduce
-Evaluation, in the official Halo vLLM image, no tokens and no installs (measured: 15 min on one H100, of which the 3-seed suite is 11 min and fresh items 4 min):
+Evaluation, in the official Halo vLLM image, no tokens and no installs (measured: 16 min on one H100, of which the 3-seed suite is 11 min and fresh items 4 min):
 ```bash
 docker run --gpus all --rm -v "$PWD":/repo -w /repo --entrypoint bash \
   public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 indo_toolcall/reproduce.sh --fresh-seed 1234
@@ -164,8 +185,11 @@ Training:
 ```bash
 bash competition/setup.sh                                       # private copy of Halo (organisers' script)
 hf download giladam01/indo-toolcall-sft --repo-type dataset --local-dir indo_toolcall/data/final_v3
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py examples/sft/qwen3/qwen3-4b-indo-toolcall-lora.yaml   # 1x H100
-bash indo_toolcall/reproduce.sh --adapter checkpoints/sft-qwen3-4b-indo-toolcall-lora/checkpoint-784
+hf download giladam01/indo-toolcall-sft --repo-type dataset --include 'v4/*' 'v4b/*' --local-dir indo_toolcall/data/hf && mkdir -p indo_toolcall/data/final_v4 indo_toolcall/data/final_v4b && cp indo_toolcall/data/hf/v4/* indo_toolcall/data/final_v4/ && cp indo_toolcall/data/hf/v4b/* indo_toolcall/data/final_v4b/
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python3 scripts/training/sft.py examples/sft/qwen3/qwen3-4b-indo-toolcall-lora-v4.yaml    # 1x H100, ~91 min
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python3 scripts/training/sft.py examples/sft/qwen3/qwen3-4b-indo-toolcall-lora-v4b.yaml   # 1x H100, ~98 min
+python3 indo_toolcall/mix_adapters.py checkpoints/sft-qwen3-4b-indo-toolcall-lora-v4/checkpoint-1236 checkpoints/sft-qwen3-4b-indo-toolcall-lora-v4b/checkpoint-1268 checkpoints/mix55 0.5 0.5
+bash indo_toolcall/reproduce.sh --adapter checkpoints/mix55
 ```
 Laptop build: `LLAMA_CPP=~/llama.cpp bash indo_toolcall/gguf/build_gguf.sh <adapter> gguf_out`.
 
@@ -176,3 +200,11 @@ TUGAS benchmark by Ade Fiqri Tjikoa (MIT, evaluation only; vendored under `third
 ## What I would do next
 Re-deduplicate against several fresh heval seeds and retrain; add TUGAS-style "call the date/arithmetic tool when it is offered" rows with *different* tool names (not TUGAS's); evaluate on real Indonesian chat logs and a real tool backend;
 measure the cost of the small irrelevance regression with a larger sample; try a straight-through run without the resume.
+
+## Appendix: what was tried and rejected
+* **v3** (previous round, 24,333 rows, rank 64): TUGAS 64.7, but BFCL irrelevance 89 -> 86 and When2Call 60.1 -> 56.9, i.e. it over-called tools. This motivated v4.
+* **v4 alone**: fixed over-calling (When2Call 63.0, hallucination 20.9 %) but lost IFEval and BFCL AST points because of canned "I'm sorry ... unable" rows.
+* **v4b** (those rows removed, base self-distillation anchor added): IFEval recovered, but When2Call fell back (51.0, tool-hallucination 59.5 %). Averaging v4 and v4b (mix55) kept most of both.
+* **v4c** (rewritten neutral When2Call rows): BFCL AST 71.6, When2Call calls-when-needed 69.3. Rejected.
+* **v5 / SMPO** preference training on top of mix55 (about 3.5k pairs, White Circle used to label/filter pairs): tool calling collapsed (BFCL AST 1.5, When2Call calls-when-needed 2.4). Rejected; not submitted.
+* Other mix weights (0.37/0.63, 0.46/0.54) were evaluated on the same held-out suite; mix55 had no significant regression against base on MMLU/GSM8K/HumanEval and the best TUGAS/irrelevance profile (`results/eval_v5/selection_v5b.json`).

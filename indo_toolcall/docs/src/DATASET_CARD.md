@@ -15,7 +15,7 @@ configs:
 # indo-toolcall-sft
 
 Training data for [giladam01/qwen3-4b-indo-toolcall-lora](https://huggingface.co/giladam01/qwen3-4b-indo-toolcall-lora), made for the **White Circle Halo Competition** (track `ft-hf`; partner tracks Nebius Token Factory, Modal, Lovable).
-24,333 train + 245 validation conversations, 71% Indonesian, 29% English. Writeup: <WRITEUP_URL>. Code that generated it: <GITHUB_FORK_URL>/tree/main/indo_toolcall/gen.
+24,333 train + 245 validation conversations, 71% Indonesian, 29% English. Writeup: <WRITEUP_URL>. Code that generated it: https://github.com/bO-05/halo/tree/work/indo_toolcall/gen.
 
 ## Format
 JSONL, Halo SFT (`conversation_field: prompt`, `tools_field: tools`): `prompt` = OpenAI-style messages (system, user, assistant with `tool_calls`, optional `tool` results; `tool_calls[].function.arguments` is **JSON text**),
@@ -87,3 +87,6 @@ anchor dates in the past relative to today (they are simulated "today" dates).
 ## Licenses
 Dataset: Apache-2.0. Synthetic text generated with Qwen3-30B-A3B-Instruct-2507 (Apache-2.0), gpt-oss-120b (Apache-2.0) and DeepSeek-V4.1-Flash (see its model license) on Nebius Token Factory. Public rows: NousResearch/hermes-function-calling-v1 (Apache-2.0), Team-ACE/ToolACE (Apache-2.0); each public row carries `meta.source` and `meta.license`.
 Mock names, phone numbers, account numbers and amounts are randomly generated; there is no real personal data.
+
+## Update: v4 and v4b training files
+The folders `v4/` and `v4b/` contain the exact `train.jsonl` / `validation.jsonl` used for the two SFT runs whose weight average is the final adapter (v4: 40,651 rows, v4b: 42,596 rows), with their `dedupe_report.json`. The root files are the earlier v3 data (24,333 rows). New sources in v4: turn-verified synthetic chains, relevance/irrelevance and "no tool fits" rows (Nebius-generated, gpt-oss-120b-checked), When2Call train split (EN + Indonesian translation), Nemotron-Agentic-v1 multi-step rows, and (v4b) base-model self-distillation answers on Tulu-3 persona instruction prompts. Released for the White Circle Halo Competition (track `ft-hf`); the dataset is public and ungated.

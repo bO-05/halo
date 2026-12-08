@@ -19,7 +19,7 @@ image = (
 volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 app = modal.App("halo-eval-v5")
 
-@app.function(image=image, gpu="L40S", volumes={"/mnt/halo": volume}, timeout=75 * 60)
+@app.function(image=image, gpu="L40S", volumes={"/mnt/halo": volume}, timeout=120 * 60)
 def eval_model(name: str, adapter: str, deadline_s: int, seeds: list, phases: str = "all", samples: int = 0):
     import sys; sys.path.insert(0, "/workspace"); volume.reload()
     import eval_v5

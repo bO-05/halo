@@ -1,0 +1,75 @@
+backend=vllm model=Qwen/Qwen3-4B-Instruct-2507 adapter=/mnt/halo/checkpoints/v4mix-mix55 out=/mnt/halo/mix55_rerun/vllm_mix55/fresh777
+server up after 57 s
+[base] heval (0s)
+  heval_seed0.jsonl: 50/406
+  heval_seed0.jsonl: 100/406
+  heval_seed0.jsonl: 150/406
+  heval_seed0.jsonl: 200/406
+  heval_seed0.jsonl: 250/406
+  heval_seed0.jsonl: 300/406
+  heval_seed0.jsonl: 350/406
+  heval_seed0.jsonl: 400/406
+  heval_seed0.jsonl: 406/406
+  heval_seed1.jsonl: 50/406
+  heval_seed1.jsonl: 100/406
+  heval_seed1.jsonl: 150/406
+  heval_seed1.jsonl: 200/406
+  heval_seed1.jsonl: 250/406
+  heval_seed1.jsonl: 300/406
+  heval_seed1.jsonl: 350/406
+  heval_seed1.jsonl: 400/406
+  heval_seed1.jsonl: 406/406
+  heval_seed2.jsonl: 50/406
+  heval_seed2.jsonl: 100/406
+  heval_seed2.jsonl: 150/406
+  heval_seed2.jsonl: 200/406
+  heval_seed2.jsonl: 250/406
+  heval_seed2.jsonl: 300/406
+  heval_seed2.jsonl: 350/406
+  heval_seed2.jsonl: 400/406
+  heval_seed2.jsonl: 406/406
+[tuned] heval (80s)
+  heval_seed0.jsonl: 50/406
+  heval_seed0.jsonl: 100/406
+  heval_seed0.jsonl: 150/406
+  heval_seed0.jsonl: 200/406
+  heval_seed0.jsonl: 250/406
+  heval_seed0.jsonl: 300/406
+  heval_seed0.jsonl: 350/406
+  heval_seed0.jsonl: 400/406
+  heval_seed0.jsonl: 406/406
+  heval_seed1.jsonl: 50/406
+  heval_seed1.jsonl: 100/406
+  heval_seed1.jsonl: 150/406
+  heval_seed1.jsonl: 200/406
+  heval_seed1.jsonl: 250/406
+  heval_seed1.jsonl: 300/406
+  heval_seed1.jsonl: 350/406
+  heval_seed1.jsonl: 400/406
+  heval_seed1.jsonl: 406/406
+  heval_seed2.jsonl: 50/406
+  heval_seed2.jsonl: 100/406
+  heval_seed2.jsonl: 150/406
+  heval_seed2.jsonl: 200/406
+  heval_seed2.jsonl: 250/406
+  heval_seed2.jsonl: 300/406
+  heval_seed2.jsonl: 350/406
+  heval_seed2.jsonl: 400/406
+  heval_seed2.jsonl: 406/406
+suite done in 162s -> /mnt/halo/mix55_rerun/vllm_mix55/fresh777
+HEVAL task success % (mean±sd over seeds)
+  id_single   base: 66.8±0.0  tuned: 99.8±0.3
+  id_multi    base: 45.0±0.0  tuned: 96.7±0.0
+  id_abstain  base:100.0±0.0  tuned: 98.6±2.4
+  en          base: 77.3±0.0  tuned:100.0±0.0
+  general     base: 86.1±0.0  tuned:100.0±0.0
+  ALL         base: 69.0±0.0  tuned: 99.3±0.3
+TUGAS (EM / tool_selection / arg_accuracy)
+BFCL v4 subset (200/category, AST match; irrelevance = no call)
+  simple_python      
+  multiple           
+  parallel           
+  parallel_multiple  
+  irrelevance        
+  AST_mean           
+REGRESSION {'base': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}, 'tuned': {'mmlu300': None, 'gsm8k150': None, 'reg24': None}}

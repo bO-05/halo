@@ -1,0 +1,1 @@
+{"eval_data": "/mnt/halo/mix55_rerun/vllm_mix55/fresh_seed777.jsonl", "seeds": [0, 1, 2], "limit": 0, "models": "base,tuned", "wall_s": 162}

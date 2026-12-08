@@ -1,0 +1,40 @@
+# v5 SMPO — on-policy preference pairs from v4 at held-out decision points (chosen = verified gold turn, rejected = v4's
+# sampled turn that fails the deterministic check; pairs with a White-Circle-flagged chosen turn are dropped).
+# Starts from mix55 (0.x v4 + 0.y v4b) merged into the base (Halo has no adapter-init); the final adapter concatenates the v4 and SMPO LoRAs (rank 128, exact).
+model_name_or_path: /mnt/halo/merged/qwen3-4b-mix55
+dataset:
+- /workspace/data/pairs_train.jsonl
+tools_field: tools
+test_size: 0.03
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+use_margin_schedule: true
+chosen_sft_ratio: 0.9
+loss_type: smooth_lower_bound
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs: {use_reentrant: false}
+num_train_epochs: 2.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_length: 4096
+max_prompt_length: 3584
+seed: 42
+output_dir: /mnt/halo/checkpoints/smpo-qwen3-4b-id-toolcall-lora-v5-mix55-r3
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 50
+save_total_limit: 4
+save_only_model: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
