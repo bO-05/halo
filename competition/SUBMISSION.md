@@ -86,4 +86,4 @@ episode JSONs: `results/judge_eval_gpu/`.
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- TODO(Gilang): replace this comment with "@bO-05, 2026-12-DD" yourself -->
+- Rules read and accepted by: @bO-05, 2026-12-08

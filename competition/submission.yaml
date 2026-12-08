@@ -158,7 +158,7 @@ finetune:
     data/docguard/dataset/eval_unseen_domains.jsonl (42 tasks), fresh_eval.jsonl (16 tasks),
     eval_seen_domains.jsonl (12 tasks), in this repo; same eval splits as
     https://huggingface.co/datasets/giladam01/docguard-tasks-v1
-  post: ""              # TODO(Gilang): the address of your X post, https://x.com/asynchronope/status/<number>. FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/asynchronope/status/2130318514279846320"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -195,7 +195,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
