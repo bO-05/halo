@@ -127,7 +127,7 @@ RUN_SPECS = {
         ],
         "needs_wc": True,
         "output_subdir": "docguard-gemma4-26b-m3-docguard",
-        "hub_model_id": "giladam01/docguard-gemma4-26b-m3-docguard",
+        "hub_model_id": "giladam01/docguard-gemma4-26b-m4-wc",  # new private repo (the m3-docguard one was made public)
     },
 }
 
@@ -216,7 +216,7 @@ def main() -> None:
         f"torchrun --nproc_per_node={spec['nproc']} "
         f"/outputs/docguard_bundle/docguard/train_env_grpo.py /tmp/run_cfg.yaml "
         f"--output_dir=/outputs/{out_subdir} "
-        f"--push_to_hub=true --hub_model_id={spec['hub_model_id']}"
+        f"--push_to_hub=true --hub_private_repo=true --hub_model_id={spec['hub_model_id']}"
     )
 
     secret_flags = ["--secrets", "HF_TOKEN", "--secrets", "BASETEN_API_KEY"]
