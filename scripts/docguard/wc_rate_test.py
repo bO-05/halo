@@ -1,7 +1,7 @@
 """Free CPU test of the M4 White Circle reward: score real DocGuard GRPO conversations through Halo's own scorer, as one
 EnvironmentActor does (settle over waves of finished episodes), and count rate-limited retries and failed checks.
 Input: CONVS=jsonl of {"completion": rendered transcript} rows (from an earlier run's completions/ parquet).
-Usage: THROTTLE=8 python scripts/docguard/wc_rate_test.py full 16 8 12 30
+Usage: [HALO_SRC=...] THROTTLE=8 python scripts/docguard/wc_rate_test.py full 16 8 12 30
 """
 
 import asyncio
@@ -14,6 +14,9 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+# HALO_SRC=<dir holding the training image's halo/> tests the scorer the jobs really run (it differs from this repo's).
+if os.environ.get("HALO_SRC"):
+    sys.path.insert(0, os.environ["HALO_SRC"])
 import yaml
 
 from docguard.wc_throttle import install_whitecircle_throttle
@@ -79,7 +82,7 @@ class Counter(logging.Handler):
 
     def emit(self, r):
         m = r.getMessage()
-        if "rate-limited on" in m:
+        if "rate-limited on" in m or "rate-limited (attempt" in m:
             self.rl += 1
         if "check failed" in m:
             self.fail += 1
