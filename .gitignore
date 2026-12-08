@@ -115,3 +115,6 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# Output of the judges' eval command (scripts/docguard/judge_eval.py)
+results/judge_eval/
