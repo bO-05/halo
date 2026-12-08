@@ -204,7 +204,9 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories:
+  - "trajectories.tar.gz"
+  - "https://huggingface.co/datasets/giladam01/docguard-trajectories-v1"
 # anyone else's published work you reused. You only get credit for what you add on top.
 builds_on:
   - "White Circle Halo, the training framework: https://github.com/whitecircle/halo"
@@ -217,6 +219,7 @@ writeup: "https://huggingface.co/spaces/giladam01/docguard-gemma-writeup"  # add
                     # a "Platforms used" section.
   # paths with logs, traces or profiles
 artifacts:
+  - "trajectories.tar.gz"
   - "results/eval_m0_unseen.json"
   - "results/eval_m0_fresh.json"
   - "results/M1-gemma4-sft/"
@@ -229,7 +232,9 @@ artifacts:
   - "results/train_rollouts.json"
   - "results/figures/"
   - "WRITEUP.md"
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents:
+  - {name: "Cursor / Grok Bot (WhiteCircle-PostTrainHack-Acil)", model: "hosted coding agent"}
+  # Claude Code / Codex: searched on the team laptop; no DocGuard sessions found
 # free form: anything else the judges should know
 notes: >-
   Ablation, 3 eval seeds each, same harness. Clean full pass, M0 base / M1 SFT / M2 visible-only GRPO / M3-det /
@@ -247,7 +252,7 @@ notes: >-
   vs 0.653). The White Circle term paid its maximum on 82% of M4 rollouts. Model trajectories: every eval episode
   with its tool trace is in results/*/, every training rollout is in completions/ of the adapter repos
   (giladam01/docguard-gemma4-26b-m2-grpo, -m3-det, -m4-wc, all public). Coding-agent session files could not be
-  exported from the hosted assistants used for this project, so trajectories is empty. Data: 156 RL train tasks,
+  exported from the hosted assistants used for this project after compaction (see trajectories/coding-agents/README.md inside trajectories.tar.gz). The archive still ships every eval episode's tool trace (M0–M4) and points at the public adapter completions/ folders for the 1,200 training rollouts. Data: 156 RL train tasks,
   179 SFT rows (156 scripted task traces + 23 general rows that repeat 8 hand-written examples); all adapters and
   both datasets are public.
 # free form: where it does not help, what it costs, what you did not test

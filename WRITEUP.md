@@ -234,6 +234,15 @@ Config: `configs/docguard/gemma4-26b-m3-det.yaml`. Result files: `results/`. Tra
 | Nebius Token Factory | Wrote 24 tasks (Kimi-K3, gpt-oss-120b); gpt-oss-120b reference eval |
 | OpenRouter | Wrote 32 tasks (deepseek-v3.2); Claude Sonnet 4.6 reference eval |
 
+
+## Trajectories
+
+`trajectories.tar.gz` in this branch (also https://huggingface.co/datasets/giladam01/docguard-trajectories-v1) holds:
+
+- **Model eval tool traces** for every scored episode of M0–M4 on unseen, fresh and seen splits (JSONL under `model-eval/`).
+- Notes under `coding-agents/` that coding-agent *authoring* session files could not be exported from the hosted assistants used to build this entry (Claude Code and Codex on the team laptop had no DocGuard project folder either). Per the competition FAQ that only drops the entry out of Best projects overall; the `ft-gemma` track and the partner best-use tracks still judge it.
+- Pointers to the 1,200 public training rollouts in the adapter repos' `completions/` folders.
+
 ## 10. Limits
 
 - Small eval sets (42, 16 and 12 tasks) of synthetic Python standard-library programs. The CIs are wide.

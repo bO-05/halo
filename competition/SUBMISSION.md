@@ -66,6 +66,10 @@ gemma4-m3-det` (2x H200 on HF Jobs, about 77 minutes, seed 42).
 White Circle Halo (training framework), Google Gemma 4 26B-A4B-it (base model), and the OWASP Cheat Sheet Series and
 Python documentation (docs corpus).
 
+## Trajectories
+
+`trajectories.tar.gz` (and https://huggingface.co/datasets/giladam01/docguard-trajectories-v1) holds every eval episode tool trace for M0–M4. Coding-agent authoring sessions could not be exported from the hosted assistants; see `coding-agents/README.md` inside the archive. Training rollouts are in the public adapter `completions/` folders.
+
 ## Limits
 
 - No trained stage beats the base model on unseen domains, and test tampering on fresh tasks is not fixed.
