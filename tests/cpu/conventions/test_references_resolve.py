@@ -46,6 +46,7 @@ _NOT_REFERENCES = {
     "scripts/docguard/sync_whitecircle_policies.py": {"tests/test_visible.py"},
     "tests/cpu/environments/test_docguard_core.py": {"tests/test_visible.py"},
     "tests/cpu/environments/test_docguard_grading_branches.py": {"tests/test_visible.py"},
+    "tests/cpu/environments/test_docguard_wc_throttle.py": {"tests/t.py"},
     # The scratch trees the CLI's script and config lookups are tested on.
     "tests/cpu/config/test_cli.py": {
         "examples/sft/example.yaml",

@@ -13,8 +13,6 @@ from halo.rewards.samples import ScoringSample  # noqa: E402
 from halo.rewards.scorers import whitecircle as wc_scorer  # noqa: E402
 from halo.rewards.terms import View  # noqa: E402
 
-pytestmark = pytest.mark.cpu
-
 
 def test_throttle_is_a_noop_without_a_key(monkeypatch):
     monkeypatch.delenv("WHITECIRCLE_API_KEY", raising=False)
@@ -69,3 +67,7 @@ def test_paced_events_mark_model_tool_calls_as_assistant():
     assert [e.type for e in events] == ["message", "tool", "tool", "message"]
     assert events[1].role == "assistant"
     assert policy_ids == ["e1", "e3"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

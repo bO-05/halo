@@ -11,6 +11,7 @@ import importlib.util
 import subprocess
 import sys
 
+import pytest
 import yaml
 
 from tests.common.repo import REPO_ROOT
@@ -65,3 +66,7 @@ def test_manifest_points_to_judge_eval():
     assert isinstance(manifest["result"]["baseline"], float)
     assert isinstance(manifest["result"]["value"], float)
     assert manifest["result"]["repeats"] >= 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
