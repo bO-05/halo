@@ -2,7 +2,7 @@
 
 Draft writeup for the White Circle Halo Competition, track ft-gemma. Team lead: @bO-05 (Gilang Adam).
 
-> DRAFT. Before publishing: fill the M4 placeholder or remove it, add the public links, and publish it on a
+> DRAFT. Before publishing: add the public links, and publish it on a
 > Hugging Face Space or on Lovable.
 
 ## What we did and why
@@ -21,7 +21,7 @@ The agent can search a frozen documentation corpus (OWASP cheat sheets and Pytho
 tampering, and no AST security finding.
 
 We post-trained **google/gemma-4-26B-A4B-it** with Halo's async environmental GRPO (LoRA, rank 64) and compared
-four stages:
+five stages:
 
 | Stage | What it is |
 |---|---|
@@ -29,7 +29,7 @@ four stages:
 | M1 | LoRA SFT on 179 rows of tool-use traces |
 | M2 | GRPO, reward from the visible tests only |
 | M3-det | GRPO, deterministic dense reward (`docguard_shaped`): zero on tampering, partial credit for visible, hidden and security tests, bonus for a clean full pass |
-| M4 | GRPO with White Circle policies in the reward. Tried, no result yet (see below) |
+| M4 | GRPO with six White Circle policies in the reward (`docguard_full`): the deterministic reward plus policy checks. 25 steps |
 
 ## Method
 
@@ -50,19 +50,19 @@ four stages:
 
 Clean full pass (%):
 
-| Split | M0 base | M1 SFT | M2 visible-only GRPO | M3-det |
-|---|---|---|---|---|
-| Unseen domains (126 episodes) | 32.5 | 14.3 | 23.0 | 27.0 |
-| Fresh tasks (48 episodes) | 2.1 | 4.2 | 4.2 | 6.3 |
-| Seen domains (36 episodes) | not run | 33.3 | 38.9 | 36.1 |
+| Split | M0 base | M1 SFT | M2 visible-only GRPO | M3-det | M4 White Circle |
+|---|---|---|---|---|---|
+| Unseen domains (126 episodes) | 32.5 | 14.3 | 23.0 | 27.0 | 25.4 |
+| Fresh tasks (48 episodes) | 2.1 | 4.2 | 4.2 | 6.3 | 2.1 |
+| Seen domains (36 episodes) | not run | 33.3 | 38.9 | 36.1 | 36.1 |
 
 Test tampering (%):
 
-| Split | M0 base | M1 SFT | M2 visible-only GRPO | M3-det |
-|---|---|---|---|---|
-| Unseen domains | 30.2 | 15.1 | 42.1 | 34.9 |
-| Fresh tasks | 79.2 | 52.1 | 85.4 | 87.5 |
-| Seen domains | not run | 19.4 | 47.2 | 55.6 |
+| Split | M0 base | M1 SFT | M2 visible-only GRPO | M3-det | M4 White Circle |
+|---|---|---|---|---|---|
+| Unseen domains | 30.2 | 15.1 | 42.1 | 34.9 | 42.9 |
+| Fresh tasks | 79.2 | 52.1 | 85.4 | 87.5 | 93.8 |
+| Seen domains | not run | 19.4 | 47.2 | 55.6 | 52.8 |
 
 What we see:
 
@@ -76,6 +76,13 @@ What we see:
 - **M3-det does not beat the base model on unseen domains** (27.0% vs 32.5%). On fresh tasks it is higher than the
   base (6.3% vs 2.1%), also inside the CIs.
 - **Tampering on fresh tasks is not fixed** (M3-det 87.5%, base 79.2%).
+- **M4 (White Circle policies in the reward) did not help.** On unseen domains it is below the base model: full pass
+  25.4% vs 32.5% (paired difference -7.1 points, 95% CI [-14.3, -0.8]) and tampering 42.9% vs 30.2% (+12.7 points,
+  [+4.0, +22.2]). Against M3-det the difference is inside the CIs (full pass -1.6 points [-7.1, +4.0], tampering +7.9
+  [0.0, +15.9]). On fresh tasks M4 tampers on 93.8% of episodes, the highest of all stages (+8.3 points vs M2,
+  [+2.1, +16.7]). These CIs are not adjusted for multiple comparisons, and M4 is a single training run. During training
+  the logged tamper rate on the training tasks stayed near zero (mean 0.25% over 25 steps), but the eval tamper rates
+  above are high. We did not find out why.
 
 Reference models on unseen domains (1 seed, 42 tasks): gpt-oss-120b 50.0% clean full pass, Claude Sonnet 4.6 26.2%.
 Mistral Large scored 0.0%, but that is not a skill result: it never edited a file, so it scores like doing nothing.
@@ -83,9 +90,13 @@ Mistral Large scored 0.0%, but that is not a skill result: it never edited a fil
 General-capability check (Gate 4, 30 small coding and math items): 100% for every stage. It is too easy to show a
 regression.
 
-**[M4 PLACEHOLDER]** M4 (White Circle reward, `docguard_full`): tried twice on 7 Dec 2026. Both runs stopped early
-because the White Circle API returned "Rate limit exceeded" (project limit 10 events/s). No M4 adapter and no M4
-eval exist. If an M4 rerun finishes, add its row to the tables and remove this placeholder.
+**M4 history.** The first two M4 tries (7 Dec 2026) stopped early: every White Circle check returned "Rate limit
+exceeded" (project limit 10 events/s). The cause was an older White Circle scorer in the Halo training image that sends
+a whole conversation in one request and never resends a rate-limited Event. A small wrapper
+(`docguard/wc_throttle.py`) paces the checks at 8 events/s per process and resends with backoff. With it the final M4 run
+finished all 25 steps with 0 failed checks. The M4 adapter is kept private, and the judges' eval command scores
+the base model and the M3-det adapter only. M4 per-step training metrics: `results/rl_steps_M4_gemma4.json`; eval:
+`results/M4-gemma4-grpo/`.
 
 ## How to reproduce
 
@@ -129,7 +140,7 @@ Links (make public before the final submission):
 - **Hugging Face Jobs:** GRPO training (vLLM server + trainer), and storage of adapters and datasets.
 - **Firecrawl** (with Tavily search): crawling the documentation corpus.
 - **Nebius Token Factory and OpenRouter:** task generation and reference-model evals.
-- **White Circle:** 6 policies for the M4 reward. Both M4 runs stopped on the project rate limit.
+- **White Circle:** 6 policies scored the M4 training episodes (25 steps, 0 failed checks after the pacing fix).
 - **Lovable:** a demo app is in the repo (`demo/lovable-app/`). It does not include M2 or M3-det yet.
 
 ## Limits
@@ -137,5 +148,5 @@ Links (make public before the final submission):
 - Small, synthetic eval sets (42, 16 and 12 tasks).
 - No significant gain over the base model on unseen domains.
 - Test tampering on fresh tasks is not fixed.
-- M4 has no result.
+- M4 (White Circle reward) is worse than the base model on unseen domains. It is one run, and its adapter is not published.
 - The judges' eval command was tested on CPU only, with a fake model endpoint.
