@@ -13,10 +13,10 @@ No Modal, no Baseten, no API key. Every episode runs in a temporary local folder
 tests are graded there with local Python. The only downloads are the public base model and the public adapter.
 
 Usage (from the repo root):
-    python scripts/docguard/judge_eval.py                      # base + adapter, 3 splits, seeds 42 43 44
-    python scripts/docguard/judge_eval.py --models base        # base model only
-    python scripts/docguard/judge_eval.py --dry-run            # print the commands, start nothing
-    python scripts/docguard/judge_eval.py --endpoint http://127.0.0.1:8000/v1/chat/completions \
+    python3 scripts/docguard/judge_eval.py                      # base + adapter, 3 splits, seeds 42 43 44
+    python3 scripts/docguard/judge_eval.py --models base        # base model only
+    python3 scripts/docguard/judge_eval.py --dry-run            # print the commands, start nothing
+    python3 scripts/docguard/judge_eval.py --endpoint http://127.0.0.1:8000/v1/chat/completions \
         --base-served-name google/gemma-4-26B-A4B-it --adapter-served-name docguard-m3-det
 """
 

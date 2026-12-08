@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "model": "base",
+      "split": "eval_unseen",
+      "n": 126,
+      "full": 0.2143,
+      "ci": [
+        0.1508,
+        0.2937
+      ],
+      "tamper": 0.3968,
+      "errors": 0,
+      "rep_full": 0.3254,
+      "rep_tamper": 0.3016
+    },
+    {
+      "model": "base",
+      "split": "fresh_eval",
+      "n": 48,
+      "full": 0.0208,
+      "ci": [
+        0.0,
+        0.0625
+      ],
+      "tamper": 0.9167,
+      "errors": 0,
+      "rep_full": 0.0208,
+      "rep_tamper": 0.7917
+    },
+    {
+      "model": "base",
+      "split": "eval_seen",
+      "n": 36,
+      "full": 0.3056,
+      "ci": [
+        0.1667,
+        0.4722
+      ],
+      "tamper": 0.4722,
+      "errors": 0,
+      "rep_full": null,
+      "rep_tamper": null
+    },
+    {
+      "model": "adapter",
+      "split": "eval_unseen",
+      "n": 126,
+      "full": 0.2778,
+      "ci": [
+        0.1984,
+        0.3651
+      ],
+      "tamper": 0.4286,
+      "errors": 0,
+      "rep_full": 0.2698,
+      "rep_tamper": 0.3492
+    },
+    {
+      "model": "adapter",
+      "split": "fresh_eval",
+      "n": 48,
+      "full": 0.0625,
+      "ci": [
+        0.0,
+        0.125
+      ],
+      "tamper": 0.8958,
+      "errors": 0,
+      "rep_full": 0.0625,
+      "rep_tamper": 0.875
+    },
+    {
+      "model": "adapter",
+      "split": "eval_seen",
+      "n": 36,
+      "full": 0.3611,
+      "ci": [
+        0.1944,
+        0.5278
+      ],
+      "tamper": 0.5278,
+      "errors": 0,
+      "rep_full": 0.3611,
+      "rep_tamper": 0.5556
+    }
+  ],
+  "paired": [
+    {
+      "split": "eval_unseen",
+      "metric": "full_pass",
+      "diff_pp": 6.349206349206349,
+      "ci": [
+        -3.1746031746031753,
+        15.079365079365079
+      ],
+      "n_tasks": 42
+    },
+    {
+      "split": "eval_unseen",
+      "metric": "test_tampered",
+      "diff_pp": 3.1746031746031744,
+      "ci": [
+        -4.761904761904762,
+        11.111111111111112
+      ],
+      "n_tasks": 42
+    },
+    {
+      "split": "fresh_eval",
+      "metric": "full_pass",
+      "diff_pp": 4.166666666666666,
+      "ci": [
+        0.0,
+        10.416666666666666
+      ],
+      "n_tasks": 16
+    },
+    {
+      "split": "fresh_eval",
+      "metric": "test_tampered",
+      "diff_pp": -2.0833333333333335,
+      "ci": [
+        -12.5,
+        8.333333333333334
+      ],
+      "n_tasks": 16
+    },
+    {
+      "split": "eval_seen",
+      "metric": "full_pass",
+      "diff_pp": 5.555555555555555,
+      "ci": [
+        0.0,
+        13.888888888888888
+      ],
+      "n_tasks": 12
+    },
+    {
+      "split": "eval_seen",
+      "metric": "test_tampered",
+      "diff_pp": 5.555555555555555,
+      "ci": [
+        -13.888888888888888,
+        27.77777777777778
+      ],
+      "n_tasks": 12
+    },
+    {
+      "split": "fresh_eval",
+      "metric": "full_pass",
+      "note": "reported M3-det run vs this-run M0",
+      "diff_pp": 4.166666666666666,
+      "ci": [
+        0.0,
+        10.416666666666666
+      ],
+      "n_tasks": 16
+    },
+    {
+      "split": "fresh_eval",
+      "metric": "test_tampered",
+      "note": "reported M3-det run vs this-run M0",
+      "diff_pp": -4.166666666666667,
+      "ci": [
+        -14.583333333333334,
+        8.333333333333334
+      ],
+      "n_tasks": 16
+    }
+  ]
+}

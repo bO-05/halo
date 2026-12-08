@@ -59,8 +59,8 @@ def test_judge_eval_vllm_flags_match_modal_eval():
 def test_manifest_points_to_judge_eval():
     manifest = yaml.safe_load(MANIFEST.read_text())
     assert manifest["track"] == "ft-gemma"
-    assert manifest["finetune"]["eval_command"] == "python scripts/docguard/judge_eval.py"
-    assert manifest["run"]["command"] == "python scripts/docguard/judge_eval.py"
+    assert manifest["finetune"]["eval_command"] == "python3 scripts/docguard/judge_eval.py"
+    assert manifest["run"]["command"] == "python3 scripts/docguard/judge_eval.py"
     assert JUDGE_EVAL.exists()
     assert manifest["final_review"] is False
     assert isinstance(manifest["result"]["baseline"], float)

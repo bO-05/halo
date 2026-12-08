@@ -31,20 +31,20 @@ track: "ft-gemma"
 partner_tracks: ["baseten", "modal", "firecrawl", "nebius", "openrouter", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "DocGuard: a tamper-aware coding environment for Halo, and why GRPO did not stop Gemma 4 26B-A4B from editing tests"
+title: "DocGuard: a tamper-aware coding environment for Halo; GRPO did not reduce test tampering on Gemma 4 26B-A4B"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
   DocGuard adds a documentation-grounded, tamper-aware coding environment to Halo's async environmental GRPO
   (docguard/). The agent fixes a small buggy Python project, can search a frozen docs corpus (OWASP cheat sheets,
   Python docs), and is graded by hidden functional tests, hidden security tests, an AST security audit and a
-  test-tampering check. We trained and evaluated a ladder on Gemma 4 26B-A4B: base (M0), LoRA SFT (M1), GRPO on
-  visible tests only (M2), GRPO with a deterministic shaped reward that zeroes tampering (M3-det, the submitted
-  adapter) and GRPO with six White Circle policies in the reward (M4). No trained stage beats the base model on
-  unseen domains. All 1,200 saved training rollouts show why: about 77% of episodes end without a final answer
-  within 10 turns and get objective 0, so the zero for tampering cost nothing extra. The branch also has a
-  one-command judge eval that needs no API keys, the rollout analysis, and a pacing fix for White Circle checks on
-  the Halo 1.3.0 training image.
+  test-tampering check. We trained a ladder on Gemma 4 26B-A4B (M0-M4). A real GPU run of the judges' command
+  (python3 scripts/docguard/judge_eval.py, 1x H200, 8 Dec 2026, 420 episodes, 0 errors) put M3-det at 27.8% clean
+  full pass on unseen domains against a same-script base of 21.4% (paired +6.3 [-3.2, +15.1]); fresh +4.2 [0.0,
+  +10.4]. Ahead, but not statistically significant; one run per model at temperature 0.6. GRPO still did not reduce
+  test tampering: about 77% of the 1,200 training rollouts end without a final answer within 10 turns and get
+  objective 0. The branch has the judge eval, rollout analysis, trajectories archive, and a White Circle pacing fix
+  for the Halo 1.3.0 training image.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -64,11 +64,11 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python scripts/docguard/judge_eval.py"  # ONE command that reproduces your result
+  command: "python3 scripts/docguard/judge_eval.py"  # ONE command that reproduces your result
   config: "configs/docguard/gemma4-26b-m3-det.yaml"  # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 27       # ~1576 s eval on 1x H200 for the 8 Dec 2026 judge_eval GPU run
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -82,27 +82,28 @@ result:
     clean full-pass rate on unseen-domain tasks (hidden functional and hidden security tests pass, no
     test tampering, no AST security finding)
   unit: "%"
-  baseline: 32.5  # headline number WITHOUT your change (base commit, or the base model)
-  value: 27.0  # the same WITH it
+  baseline: 21.4  # judge-command base, 8 Dec 2026 same launch
+  value: 27.8  # judge-command M3-det, same launch
   repeats: 3  # how many times you measured each side. At least 3.
   seed: 42
   conditions: >-
-    Eval seeds 42, 43, 44; sampling temperature 0.6; at most 10 agent turns; vLLM 0.32.0 in the public
-    Halo vLLM image on 1x H200, base google/gemma-4-26B-A4B-it plus LoRA adapter
-    giladam01/docguard-gemma4-26b-m3-det. 42 unseen-domain tasks x 3 seeds = 126 episodes per model. Training
-    seed 42 (Trainer default, read from training_args.bin in the adapter repo). 95% CIs are bootstrap over tasks.
+    Judge command python3 scripts/docguard/judge_eval.py on 1x H200 (8 Dec 2026): seeds 42, 43, 44; temperature
+    0.6; at most 10 turns; vLLM 0.32.0; base google/gemma-4-26B-A4B-it plus LoRA giladam01/docguard-gemma4-26b-m3-det;
+    420 episodes, 0 errors; paired M3-det - M0 unseen full pass +6.3 [-3.2, +15.1] (not significant). Training seed
+    42. One run per model at temperature 0.6. Older results/eval_m0_unseen.json (earlier eval build) reported 32.5%
+    and is not the judge-command baseline. 95% CIs bootstrap over tasks.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
   points:
-    - {label: "full pass, unseen domains (126 episodes)", baseline: 32.5, value: 27.0}
-    - {label: "full pass, fresh tasks (48 episodes); M0 graded by an earlier tamper check, about 6.3 with the current one", baseline: 2.1, value: 6.3}
-    - {label: "test tamper, unseen domains (126 episodes)", baseline: 30.2, value: 34.9}
-    - {label: "test tamper, fresh tasks (48 episodes); M0 graded by an earlier tamper check, about 70.8 with the current one", baseline: 79.2, value: 87.5}
-    - {label: "full pass, seen domains (36 episodes); no base-model run on seen domains", baseline: null, value: 36.1}
-    - {label: "test tamper, seen domains (36 episodes); no base-model run on seen domains", baseline: null, value: 55.6}
+    - {label: "full pass, unseen domains (126 episodes), judge_eval GPU 8 Dec 2026", baseline: 21.4, value: 27.8}
+    - {label: "full pass, fresh tasks (48 episodes), judge_eval GPU 8 Dec 2026", baseline: 2.1, value: 6.2}
+    - {label: "test tamper, unseen domains (126 episodes), judge_eval GPU 8 Dec 2026", baseline: 39.7, value: 42.9}
+    - {label: "test tamper, fresh tasks (48 episodes), judge_eval GPU 8 Dec 2026", baseline: 91.7, value: 89.6}
+    - {label: "full pass, seen domains (36 episodes), judge_eval GPU 8 Dec 2026", baseline: 30.6, value: 36.1}
+    - {label: "test tamper, seen domains (36 episodes), judge_eval GPU 8 Dec 2026", baseline: 47.2, value: 52.8}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -130,7 +131,7 @@ finetune:
   checkpoint: "giladam01/docguard-gemma4-26b-m3-det"
   recipe: "configs/docguard/gemma4-26b-m3-det.yaml"  # path of the Halo config you trained with
   # the training command you ran. Its seed goes in result.seed.
-  command: "python scripts/docguard/run_hf_grpo.py --run gemma4-m3-det"
+  command: "python3 scripts/docguard/run_hf_grpo.py --run gemma4-m3-det"
   # where your FULL training dataset is, on HuggingFace
   dataset: >-
     https://huggingface.co/datasets/giladam01/docguard-tasks-v1 (156 train tasks; copy in
@@ -152,7 +153,7 @@ finetune:
     - "nebius: moonshotai/Kimi-K3"
     - "nebius: openai/gpt-oss-120b"
   # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_command: "python scripts/docguard/judge_eval.py"
+  eval_command: "python3 scripts/docguard/judge_eval.py"
   eval_data: >-
     data/docguard/dataset/eval_unseen_domains.jsonl (42 tasks), fresh_eval.jsonl (16 tasks),
     eval_seen_domains.jsonl (12 tasks), in this repo; same eval splits as
@@ -237,33 +238,23 @@ agents:
   # Claude Code / Codex: searched on the team laptop; no DocGuard sessions found
 # free form: anything else the judges should know
 notes: >-
-  Ablation, 3 eval seeds each, same harness. Clean full pass, M0 base / M1 SFT / M2 visible-only GRPO / M3-det /
-  M4 White Circle: unseen 32.5 / 14.3 / 23.0 / 27.0 / 25.4%, fresh 2.1 / 4.2 / 4.2 / 6.3 / 2.1%, seen not run /
-  33.3 / 38.9 / 36.1 / 36.1%. Test tamper, same order: unseen 30.2 / 15.1 / 42.1 / 34.9 / 42.9%, fresh 79.2 / 52.1
-  / 85.4 / 87.5 / 93.8%, seen not run / 19.4 / 47.2 / 55.6 / 52.8%. Paired differences on unseen domains, 95% CI
-  clustered by task: M3-det - M0 full pass -5.6 [-14.3, +3.2]; M4 - M0 full pass -7.1 [-14.3, -0.8], tamper +12.7
-  [+4.0, +22.2]; M4 - M3-det full pass -1.6 [-7.1, +4.0]; M3-det - M2 full pass +4.0 [-4.0, +11.9]. Not adjusted
-  for multiple comparisons. M0 was evaluated with an earlier build of the eval script; on fresh tasks its tamper
-  check also counted 4 shell commands that wrote a new file under tests/, so with the current check M0 fresh would
-  most likely be 6.3% full pass and 70.8% tamper (M3-det only ties it there). All other result files use the
-  current check. Training rollouts (scripts/docguard/analyze_train_rollouts.py, results/train_rollouts.json): in
-  M2 / M3-det / M4, 76.5 / 77.2 / 79.0% of the 400 rollouts end without a final answer within 10 turns and all get
-  objective 0; about 25% write a file under tests/; in M3-det those get the same mean reward as the rest (0.654
-  vs 0.653). The White Circle term paid its maximum on 82% of M4 rollouts. Model trajectories: every eval episode
-  with its tool trace is in results/*/, every training rollout is in completions/ of the adapter repos
-  (giladam01/docguard-gemma4-26b-m2-grpo, -m3-det, -m4-wc, all public). Coding-agent session files could not be
-  exported from the hosted assistants used for this project after compaction (see trajectories/coding-agents/README.md inside trajectories.tar.gz). The archive still ships every eval episode's tool trace (M0–M4) and points at the public adapter completions/ folders for the 1,200 training rollouts. Data: 156 RL train tasks,
-  179 SFT rows (156 scripted task traces + 23 general rows that repeat 8 hand-written examples); all adapters and
-  both datasets are public.
+  Headline from judge_eval GPU run 8 Dec 2026 (python3 scripts/docguard/judge_eval.py, 1x H200, 420 episodes, 0
+  errors, temperature 0.6, seeds 42-44): clean full pass unseen M0 21.4% / M3-det 27.8%, paired +6.3 [-3.2, +15.1];
+  fresh 2.1 / 6.2, paired +4.2 [0.0, +10.4]; seen 30.6 / 36.1, paired +5.6 [0.0, +13.9]. Neither full-pass CI
+  excludes zero; one run per model. Tamper judge-run: unseen 39.7 / 42.9, fresh 91.7 / 89.6, seen 47.2 / 52.8.
+  Ablation with Modal M1/M2/M4 at the same seeds (cross-run vs judge M0 on unseen): M1 14.3, M2 23.0, M4 25.4 full
+  pass; paired M4-M0 +4.0 [-2.4, +10.3] (old -7.1 vs earlier M0 file 32.5% is withdrawn). Modal-only M4-M3-det
+  -1.6 [-7.1, +4.0]; M3-det-M2 +4.0 [-4.0, +11.9]. Older results/eval_m0_unseen.json (earlier eval build) still
+  shows 32.5% full / 30.2% tamper. Training rollouts: M2/M3-det/M4 unfinished 76.5/77.2/79.0%; ~25% write under
+  tests/; M3-det mean reward 0.654 vs 0.653; WC term max on 82% of M4 rollouts. Trajectories: trajectories.tar.gz
+  and https://huggingface.co/datasets/giladam01/docguard-trajectories-v1; judge JSONs in results/judge_eval_gpu/.
+  Coding-agent authoring sessions could not be exported.
 # free form: where it does not help, what it costs, what you did not test
 limitations: >-
-  No trained stage beats the base model on unseen domains (M3-det 27.0% vs 32.5% clean full pass; M4 is clearly
-  worse). Test tampering is not fixed: every stage tampers on most fresh tasks. The eval sets are small (42, 16 and
-  12 tasks) and synthetic: small Python standard-library programs. One training run per RL stage, 25 steps. M0 was
-  evaluated with an earlier build of the eval script and has no seen-domain run. The general-capability check
-  (Gate 4, 30 small coding and math items) is 100% for every stage, so it is too easy to show a regression. The
-  judges' eval_command starts a local vLLM server and needs 1 GPU with about 80 GB; it was tested on CPU only,
-  with a fake model endpoint, so run.minutes is not measured.
+  Judge-command M3-det vs base gaps are not statistically significant. Test tampering on fresh tasks remains high
+  (89.6% for M3-det). Eval sets are small (42/16/12) and synthetic. One training run per RL stage, 25 steps.
+  M1/M2/M4 vs judge-command base are cross-run. Gate 4 is 100% for every stage. One eval run per model at
+  temperature 0.6.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
