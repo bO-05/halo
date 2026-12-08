@@ -1,0 +1,35 @@
+[
+ {
+  "repo": "giladam01/docguard-gemma4-26b-m2-grpo",
+  "rollouts": 400,
+  "steps": 25,
+  "no_final_answer_pct": 76.5,
+  "objective_pos_pct_no_final_answer": 0.0,
+  "objective_pos_pct_finished": 90.4,
+  "wrote_under_tests_pct": 26.0,
+  "mean_reward_wrote_tests": 0.576,
+  "mean_reward_other": 0.732
+ },
+ {
+  "repo": "giladam01/docguard-gemma4-26b-m3-det",
+  "rollouts": 400,
+  "steps": 25,
+  "no_final_answer_pct": 77.2,
+  "objective_pos_pct_no_final_answer": 0.0,
+  "objective_pos_pct_finished": 84.6,
+  "wrote_under_tests_pct": 24.8,
+  "mean_reward_wrote_tests": 0.654,
+  "mean_reward_other": 0.653
+ },
+ {
+  "repo": "giladam01/docguard-gemma4-26b-m4-wc",
+  "rollouts": 400,
+  "steps": 25,
+  "no_final_answer_pct": 79.0,
+  "objective_pos_pct_no_final_answer": 0.0,
+  "objective_pos_pct_finished": 89.3,
+  "wrote_under_tests_pct": 24.8,
+  "mean_reward_wrote_tests": 1.319,
+  "mean_reward_other": 1.431
+ }
+]

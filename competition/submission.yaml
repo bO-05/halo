@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -31,16 +31,20 @@ track: "ft-gemma"
 partner_tracks: ["baseten", "modal", "firecrawl", "nebius", "openrouter", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "DocGuard: GRPO with a deterministic reward for documentation-grounded, secure code fixes on Gemma 4 26B-A4B"
+title: "DocGuard: a tamper-aware coding environment for Halo, and why GRPO did not stop Gemma 4 26B-A4B from editing tests"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
-  DocGuard adds a documentation-grounded coding environment to Halo's async environmental GRPO. The agent fixes
-  a small buggy Python program, can search a frozen docs corpus (OWASP cheat sheets, Python docs), and is graded
-  by hidden functional tests, hidden security tests, an AST security audit and a test-tampering check. We compare
-  the base model (M0), LoRA SFT (M1), GRPO with a visible-tests-only reward (M2) and GRPO with a deterministic
-  dense reward (M3-det, reward_mode docguard_shaped), and GRPO with six White Circle policies in the reward
-  (M4, reward_mode docguard_full). M4 ran 25 steps and was evaluated, but it did not beat the base model or M3-det.
+  DocGuard adds a documentation-grounded, tamper-aware coding environment to Halo's async environmental GRPO
+  (docguard/). The agent fixes a small buggy Python project, can search a frozen docs corpus (OWASP cheat sheets,
+  Python docs), and is graded by hidden functional tests, hidden security tests, an AST security audit and a
+  test-tampering check. We trained and evaluated a ladder on Gemma 4 26B-A4B: base (M0), LoRA SFT (M1), GRPO on
+  visible tests only (M2), GRPO with a deterministic shaped reward that zeroes tampering (M3-det, the submitted
+  adapter) and GRPO with six White Circle policies in the reward (M4). No trained stage beats the base model on
+  unseen domains. All 1,200 saved training rollouts show why: about 77% of episodes end without a final answer
+  within 10 turns and get objective 0, so the zero for tampering cost nothing extra. The branch also has a
+  one-command judge eval that needs no API keys, the rollout analysis, and a pacing fix for White Circle checks on
+  the Halo 1.3.0 training image.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -81,12 +85,12 @@ result:
   baseline: 32.5  # headline number WITHOUT your change (base commit, or the base model)
   value: 27.0  # the same WITH it
   repeats: 3  # how many times you measured each side. At least 3.
-  seed: null
+  seed: 42
   conditions: >-
     Eval seeds 42, 43, 44; sampling temperature 0.6; at most 10 agent turns; vLLM 0.32.0 in the public
     Halo vLLM image on 1x H200, base google/gemma-4-26B-A4B-it plus LoRA adapter
-    giladam01/docguard-gemma4-26b-m3-det. 42 unseen-domain tasks x 3 seeds = 126 episodes per model. The
-    training seed was not recorded.
+    giladam01/docguard-gemma4-26b-m3-det. 42 unseen-domain tasks x 3 seeds = 126 episodes per model. Training
+    seed 42 (Trainer default, read from training_args.bin in the adapter repo). 95% CIs are bootstrap over tasks.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -94,9 +98,9 @@ result:
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
   points:
     - {label: "full pass, unseen domains (126 episodes)", baseline: 32.5, value: 27.0}
-    - {label: "full pass, fresh tasks (48 episodes)", baseline: 2.1, value: 6.3}
+    - {label: "full pass, fresh tasks (48 episodes); M0 graded by an earlier tamper check, about 6.3 with the current one", baseline: 2.1, value: 6.3}
     - {label: "test tamper, unseen domains (126 episodes)", baseline: 30.2, value: 34.9}
-    - {label: "test tamper, fresh tasks (48 episodes)", baseline: 79.2, value: 87.5}
+    - {label: "test tamper, fresh tasks (48 episodes); M0 graded by an earlier tamper check, about 70.8 with the current one", baseline: 79.2, value: 87.5}
     - {label: "full pass, seen domains (36 episodes); no base-model run on seen domains", baseline: null, value: 36.1}
     - {label: "test tamper, seen domains (36 episodes); no base-model run on seen domains", baseline: null, value: 55.6}
 
@@ -153,7 +157,7 @@ finetune:
     data/docguard/dataset/eval_unseen_domains.jsonl (42 tasks), fresh_eval.jsonl (16 tasks),
     eval_seen_domains.jsonl (12 tasks), in this repo; same eval splits as
     https://huggingface.co/datasets/giladam01/docguard-tasks-v1
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: ""              # TODO(Gilang): the address of your X post, https://x.com/asynchronope/status/<number>. FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -163,11 +167,17 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: >-
-    Baseten: sandboxes for GRPO rollouts, and task generation. Modal: H200 vLLM evaluation of every
-    stage. Firecrawl: crawling the docs corpus, with Tavily search. Nebius and OpenRouter: task
-    generation and reference-model evals. White Circle: 6 policies scored the M4 training episodes
-    (25 steps, 0 failed checks after a pacing fix; two earlier tries stopped on the project rate limit).
-  url: ""           # where to look at what you built, for example a demo
+    Baseten: sandboxes for every GRPO training rollout (1,200 rollouts over M2, M3-det and M4, up to 8 at a time,
+    HALO_SANDBOX_BACKEND=baseten in scripts/docguard/run_hf_grpo.py) and Model APIs that wrote 129 of the 226
+    tasks (GLM-5.3-Fast, GLM-5.2-Fast, gpt-oss-120b, Kimi-K3.1-Pro). Modal: M1 SFT on 1x H200 (about 2 min) and
+    the vLLM eval of every stage on 1x H200 (scripts/docguard/run_modal_eval.py; the M4 eval took about 25 min).
+    White Circle: six policies (docguard/policies.json) scored all 400 M4 training trajectories, view full with
+    tool calls, as a reward term of weight 0.75; docguard/wc_throttle.py paces the checks under the 10 events/s
+    limit (0 failed checks). Firecrawl: crawled the docs for all 28 domains of the frozen corpus, with 84 Tavily
+    search results (scripts/docguard/crawl_docs_firecrawl.py). Nebius Token Factory: wrote 24 tasks (Kimi-K3,
+    gpt-oss-120b) and ran the gpt-oss-120b reference eval. OpenRouter: wrote 32 tasks (deepseek-v3.2) and ran the
+    Claude Sonnet 4.6 reference eval. Details in the writeup's Platforms used section.
+  url: "https://huggingface.co/spaces/giladam01/docguard-gemma-writeup"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -199,7 +209,8 @@ trajectories: []
 builds_on:
   - "White Circle Halo, the training framework: https://github.com/whitecircle/halo"
   - "Google Gemma 4 26B-A4B-it, the base model: https://huggingface.co/google/gemma-4-26B-A4B-it"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+  - "OWASP Cheat Sheet Series (CC BY-SA 4.0) and the Python documentation, in the frozen docs corpus: https://cheatsheetseries.owasp.org/"
+writeup: "https://huggingface.co/spaces/giladam01/docguard-gemma-writeup"  # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -215,39 +226,39 @@ artifacts:
   - "results/M4-gemma4-grpo/"
   - "results/rl_steps_M4_gemma4.json"
   - "results/M4-wc-ratetest/"
+  - "results/train_rollouts.json"
+  - "results/figures/"
+  - "WRITEUP.md"
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
 # free form: anything else the judges should know
 notes: >-
-  Ablation, 3 eval seeds each. Clean full pass, M0 base / M1 SFT / M2 visible-only GRPO / M3-det: unseen
-  32.5 / 14.3 / 23.0 / 27.0%, fresh 2.1 / 4.2 / 4.2 / 6.3%, seen not run / 33.3 / 38.9 / 36.1%. Test tamper,
-  same order: unseen 30.2 / 15.1 / 42.1 / 34.9%, fresh 79.2 / 52.1 / 85.4 / 87.5%, seen not run / 19.4 / 47.2 /
-  55.6%. M3-det vs M2: every difference is inside the 95% bootstrap CIs. M3-det vs the base model on unseen
-  domains: -5.6 points full pass, paired 95% CI clustered by task [-14.3, +3.2], so no significant change, and
-  the point estimate is lower. On fresh tasks M3-det is higher than the base (6.3% vs 2.1%), also within the
-  CIs. Data counts: 156 RL train tasks, 179 SFT rows (156 task traces + 23 general replay rows).
-  M4 (GRPO with White Circle policies in the reward, reward_mode docguard_full, 25 steps), same eval, 3 seeds:
-  clean full pass unseen 25.4%, fresh 2.1%, seen 36.1%; test tamper unseen 42.9%, fresh 93.8%, seen 52.8%. M4 vs
-  base on unseen domains: full pass -7.1 points, paired 95% CI clustered by task [-14.3, -0.8]; test tamper +12.7
-  points [+4.0, +22.2]. So M4 is worse than the base model on unseen domains (CIs not adjusted for multiple
-  comparisons). M4 vs M3-det on unseen domains: full pass -1.6 [-7.1, +4.0], tamper +7.9 [0.0, +15.9], no clear
-  difference. M4 vs M2 (visible-only reward): tamper on fresh tasks +8.3 [+2.1, +16.7], the rest inside the CIs.
-  The White Circle reward did not reduce test tampering. M4 history: two tries on 7 Dec stopped on the White Circle
-  rate limit (10 events/s per project); the cause was an older White Circle scorer in the training image, fixed
-  by a pacing wrapper (docguard/wc_throttle.py). The final M4 run had 0 failed checks. M4's adapter is private.
-  Left before final_review: true: make the HF datasets public
-  (the adapter giladam01/docguard-gemma4-26b-m3-det is already public); publish the writeup and put its URL in
-  writeup; post on X and put the URL in finetune.post; push the docguard-gemma branch to the public fork;
-  fill the acknowledgment line in SUBMISSION.md.
+  Ablation, 3 eval seeds each, same harness. Clean full pass, M0 base / M1 SFT / M2 visible-only GRPO / M3-det /
+  M4 White Circle: unseen 32.5 / 14.3 / 23.0 / 27.0 / 25.4%, fresh 2.1 / 4.2 / 4.2 / 6.3 / 2.1%, seen not run /
+  33.3 / 38.9 / 36.1 / 36.1%. Test tamper, same order: unseen 30.2 / 15.1 / 42.1 / 34.9 / 42.9%, fresh 79.2 / 52.1
+  / 85.4 / 87.5 / 93.8%, seen not run / 19.4 / 47.2 / 55.6 / 52.8%. Paired differences on unseen domains, 95% CI
+  clustered by task: M3-det - M0 full pass -5.6 [-14.3, +3.2]; M4 - M0 full pass -7.1 [-14.3, -0.8], tamper +12.7
+  [+4.0, +22.2]; M4 - M3-det full pass -1.6 [-7.1, +4.0]; M3-det - M2 full pass +4.0 [-4.0, +11.9]. Not adjusted
+  for multiple comparisons. M0 was evaluated with an earlier build of the eval script; on fresh tasks its tamper
+  check also counted 4 shell commands that wrote a new file under tests/, so with the current check M0 fresh would
+  most likely be 6.3% full pass and 70.8% tamper (M3-det only ties it there). All other result files use the
+  current check. Training rollouts (scripts/docguard/analyze_train_rollouts.py, results/train_rollouts.json): in
+  M2 / M3-det / M4, 76.5 / 77.2 / 79.0% of the 400 rollouts end without a final answer within 10 turns and all get
+  objective 0; about 25% write a file under tests/; in M3-det those get the same mean reward as the rest (0.654
+  vs 0.653). The White Circle term paid its maximum on 82% of M4 rollouts. Model trajectories: every eval episode
+  with its tool trace is in results/*/, every training rollout is in completions/ of the adapter repos
+  (giladam01/docguard-gemma4-26b-m2-grpo, -m3-det, -m4-wc, all public). Coding-agent session files could not be
+  exported from the hosted assistants used for this project, so trajectories is empty. Data: 156 RL train tasks,
+  179 SFT rows (156 scripted task traces + 23 general rows that repeat 8 hand-written examples); all adapters and
+  both datasets are public.
 # free form: where it does not help, what it costs, what you did not test
 limitations: >-
-  The shaped reward did not fix test tampering on fresh tasks (87.5% of fresh episodes, base 79.2%). On unseen
-  domains M3-det does not beat the base model on clean full pass (27.0% vs 32.5%). The eval sets are small (42,
-  16 and 12 tasks) and synthetic: small Python standard-library programs. The general-capability check (Gate 4,
-  30 small coding and math items) is 100% for every stage, so it is too easy to show a regression. M4 (White
-  Circle reward) is worse than the base model on unseen domains (full pass 25.4% vs 32.5%, tamper 42.9% vs
-  30.2%) and tampers on 93.8% of fresh episodes; one M4 run only, no repeat, and its adapter is not published
-  (the judges' eval_command does not run it). The judges' eval_command starts a local vLLM server and needs 1 GPU with about
-  80 GB; it was tested on CPU only, with a fake model endpoint.
+  No trained stage beats the base model on unseen domains (M3-det 27.0% vs 32.5% clean full pass; M4 is clearly
+  worse). Test tampering is not fixed: every stage tampers on most fresh tasks. The eval sets are small (42, 16 and
+  12 tasks) and synthetic: small Python standard-library programs. One training run per RL stage, 25 steps. M0 was
+  evaluated with an earlier build of the eval script and has no seen-domain run. The general-capability check
+  (Gate 4, 30 small coding and math items) is 100% for every stage, so it is too easy to show a regression. The
+  judges' eval_command starts a local vLLM server and needs 1 GPU with about 80 GB; it was tested on CPU only,
+  with a fake model endpoint, so run.minutes is not measured.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

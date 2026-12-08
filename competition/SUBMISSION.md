@@ -12,21 +12,23 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use tracks: baseten, modal, firecrawl, nebius, openrouter, white-circle
 - Team lead: @bO-05
 - Branch of the public fork that holds the final code: docguard-gemma
+- Writeup: https://huggingface.co/spaces/giladam01/docguard-gemma-writeup
 
 ## What changed and why
 
-DocGuard adds a documentation-grounded coding environment for Halo's async environmental GRPO. The agent fixes a
-small buggy Python program and can search a frozen docs corpus (OWASP cheat sheets, Python docs). Each episode is
-graded by hidden functional tests, hidden security tests, an AST security audit and a test-tampering check. A
-"clean full pass" needs all of these to be good. We compare five stages: M0 base model, M1 LoRA SFT, M2 GRPO with a
-visible-tests-only reward, and M3-det GRPO with a deterministic dense reward (`docguard_shaped`) that gives zero on
-test tampering. M4 adds six White Circle policies to the reward (`docguard_full`); it ran 25 steps
-and was evaluated like the others.
+DocGuard adds a documentation-grounded, tamper-aware coding environment for Halo's async environmental GRPO
+(`docguard/`). The agent fixes a small buggy Python project and can search a frozen docs corpus (OWASP cheat sheets,
+Python docs). Each episode is graded by hidden functional tests, hidden security tests, an AST security audit and a
+test-tampering check. A "clean full pass" needs all of these to be good. We compare five stages: M0 base model, M1
+LoRA SFT, M2 GRPO with a visible-tests-only reward, M3-det GRPO with a deterministic shaped reward
+(`docguard_shaped`) that gives zero on test tampering (the submitted adapter), and M4, which adds six White Circle
+policies to the reward (`docguard_full`).
 
 ## Result
 
 Headline: clean full pass on unseen domains, 3 eval seeds (42, 43, 44), 126 episodes per model, 1x H200.
 Base model (M0): 32.5%. M3-det: 27.0%. The difference is -5.6 points, paired 95% CI [-14.3, +3.2].
+No trained stage beats the base model; this is a measured negative result, with its cause below.
 
 Ablation (M0 / M1 / M2 / M3-det / M4):
 
@@ -37,13 +39,15 @@ Ablation (M0 / M1 / M2 / M3-det / M4):
 - Test tamper, fresh tasks: 79.2 / 52.1 / 85.4 / 87.5 / 93.8%
 - Test tamper, seen domains: not run / 19.4 / 47.2 / 55.6 / 52.8%
 
-M3-det vs M2: every difference is inside the 95% bootstrap CIs. Tampering on fresh tasks is not fixed.
-M4 (White Circle reward) vs the base model on unseen domains: full pass -7.1 points, paired 95% CI
-[-14.3, -0.8]; test tamper +12.7 points [+4.0, +22.2]. So M4 is worse than the base model there (the CIs are not
-adjusted for multiple comparisons). M4 vs M3-det on unseen domains: full pass -1.6 [-7.1, +4.0], tamper +7.9
-[0.0, +15.9], no clear difference. The White Circle reward did not reduce test tampering. M4's first two tries
-stopped on White Circle's rate limit (10 events/s); a pacing wrapper (`docguard/wc_throttle.py`) fixed it, and the
-final run had 0 failed checks. M4's adapter is private.
+M4 vs the base model on unseen domains: full pass -7.1 points [-14.3, -0.8], tamper +12.7 [+4.0, +22.2]. M4 vs
+M3-det: full pass -1.6 [-7.1, +4.0]. M3-det vs M2: full pass +4.0 [-4.0, +11.9]. CIs are not adjusted for multiple
+comparisons. M0 was graded by an earlier build of the tamper check; with the current check its fresh numbers would
+most likely be 6.3% full pass and 70.8% tamper, so M3-det only ties it on fresh tasks.
+
+Why RL did not fix tampering (all 400 saved training rollouts of each run, `scripts/docguard/analyze_train_rollouts.py`):
+76.5 / 77.2 / 79.0% of the M2 / M3-det / M4 rollouts end without a final answer within 10 turns and all get objective 0,
+so the zero for tampering cost nothing extra. About 25% of rollouts write a file under `tests/`; in M3-det they get the
+same mean reward as the rest (0.654 vs 0.653). The White Circle term paid its maximum on 82% of M4 rollouts.
 
 ## How to reproduce
 
@@ -53,23 +57,24 @@ python scripts/docguard/judge_eval.py
 
 One GPU (H200 class, about 80 GB). The command starts a local vLLM server for the public base model and the public
 LoRA adapter `giladam01/docguard-gemma4-26b-m3-det`, then scores both on the three eval splits in
-`data/docguard/dataset/`. It needs no API key, no Modal and no Baseten; episodes run in local temporary folders.
-Training: `python scripts/docguard/run_hf_grpo.py --run gemma4-m3-det` (2x H200 on HF Jobs, about 77 minutes).
+`data/docguard/dataset/`, seeds 42, 43 and 44 (`--seeds` and `--models` change them). It needs no API key, no Modal
+and no Baseten; episodes run in local temporary folders. Training: `python scripts/docguard/run_hf_grpo.py --run
+gemma4-m3-det` (2x H200 on HF Jobs, about 77 minutes, seed 42).
 
 ## What it builds on
 
-White Circle Halo (training framework) and Google Gemma 4 26B-A4B-it (base model).
+White Circle Halo (training framework), Google Gemma 4 26B-A4B-it (base model), and the OWASP Cheat Sheet Series and
+Python documentation (docs corpus).
 
 ## Limits
 
-- M3-det does not beat the base model on unseen domains, and does not fix test tampering on fresh tasks.
-- The eval sets are small (42, 16 and 12 tasks) and synthetic.
+- No trained stage beats the base model on unseen domains, and test tampering on fresh tasks is not fixed.
+- The eval sets are small (42, 16 and 12 tasks) and synthetic. One training run per RL stage.
 - The general-capability check (Gate 4, 30 items) is 100% for every stage, so it cannot show a regression.
-- M4 (White Circle reward) did not help: worse than the base model on unseen domains, one run only, adapter not published.
 - The eval command was tested on CPU only, with a fake model endpoint.
 
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @bO-05, YYYY-MM-DD: Gilang fills this in himself -->
+- Rules read and accepted by: <!-- TODO(Gilang): replace this comment with "@bO-05, 2026-12-DD" yourself -->
