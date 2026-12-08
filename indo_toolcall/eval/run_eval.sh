@@ -38,7 +38,7 @@ mkdir -p "$OUT"; LOG="$OUT/server.log"
 if [ "$BACKEND" = "vllm" ]; then
   CMD=(vllm serve "$MODEL" --served-model-name base --port "$PORT" --max-model-len 8192 --gpu-memory-utilization 0.88 --dtype bfloat16
        --enable-auto-tool-choice --tool-call-parser hermes --max-num-seqs 32)
-  [ "$ADAPTER" = "none" ] || CMD+=(--enable-lora --max-lora-rank 64 --lora-modules "tuned=$ADAPTER")
+  [ "$ADAPTER" = "none" ] || CMD+=(--enable-lora --max-lora-rank 128 --lora-modules "tuned=$ADAPTER")
 else
   CMD=("$PY" "$HERE/hf_server.py" --model "$MODEL" --port "$PORT"); [ "$ADAPTER" = "none" ] || CMD+=(--adapter "$ADAPTER")
 fi

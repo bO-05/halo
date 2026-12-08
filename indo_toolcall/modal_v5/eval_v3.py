@@ -14,7 +14,7 @@ def start_vllm(name, adapter):
            "--port", str(PORT), "--max-model-len", "8192", "--gpu-memory-utilization", "0.88",
            "--enable-auto-tool-choice", "--tool-call-parser", "hermes", "--dtype", "bfloat16", "--max-num-seqs", "32"]
     if adapter:
-        cmd += ["--enable-lora", "--max-lora-rank", "64", "--lora-modules", f"{name}={adapter}"]
+        cmd += ["--enable-lora", "--max-lora-rank", "128", "--lora-modules", f"{name}={adapter}"]
     log = open(f"/tmp/vllm_{name}.log", "w")
     p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
     t0 = time.time()

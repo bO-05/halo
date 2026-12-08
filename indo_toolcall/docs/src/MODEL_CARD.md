@@ -27,7 +27,7 @@ tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B-Instruct-2507")
 model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-4B-Instruct-2507", torch_dtype="bfloat16", device_map="auto")
 model = PeftModel.from_pretrained(model, "giladam01/qwen3-4b-indo-toolcall-lora")
 ```
-vLLM: `vllm serve Qwen/Qwen3-4B-Instruct-2507 --enable-lora --max-lora-rank 64 --lora-modules tuned=giladam01/qwen3-4b-indo-toolcall-lora --enable-auto-tool-choice --tool-call-parser hermes`.
+vLLM: `vllm serve Qwen/Qwen3-4B-Instruct-2507 --enable-lora --max-lora-rank 128 --lora-modules tuned=giladam01/qwen3-4b-indo-toolcall-lora --enable-auto-tool-choice --tool-call-parser hermes`.
 Tool calls use Qwen's native `<tool_call>{json}</tool_call>` format (the chat template of the base model, tools passed as OpenAI-style schemas). Put today's date in the system prompt; the model resolves relative dates from it.
 
 ## Results (v3; base = Qwen3-4B-Instruct-2507, same prompts, same server, greedy unless noted)
