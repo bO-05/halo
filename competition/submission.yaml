@@ -1,5 +1,4 @@
 # Halo Competition submission manifest (track ft-hf). Keys are exactly those of whitecircle/halo competition/submission.yaml (schema 1).
-# TODO placeholder: finetune.post (X post URL) does not exist yet.
 schema: 1
 track: ft-hf
 partner_tracks:
@@ -111,7 +110,7 @@ finetune:
   - 'Nebius Token Factory: deepseek-ai/DeepSeek-V4.1-Flash-1017'
   eval_command: bash indo_toolcall/eval/run_eval.sh
   eval_data: giladam01/indo-toolcall-heval
-  post: 'TODO(Gilang): X post URL, https://x.com/<handle>/status/<number> (not posted yet)'
+  post: 'https://x.com/asynchronope/status/2130700547518844987'
 partner:
   used: 'Nebius Token Factory: synthetic data generation, verification and judging (about 167k calls, about $29.5 in total across all rounds, hard budget cap in indo_toolcall/gen/nebius.py). Modal: H100 SFT runs on the Halo hopper-1.3.0 image and the judge-image evaluation reruns (deployed apps + spawn). White Circle API: policy checks on model outputs for a safety/faithfulness comparison and labelling of preference pairs for the rejected SMPO run; it does not shape the submitted weights and the judge-facing eval needs no token.'
   url: ''
