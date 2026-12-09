@@ -1,5 +1,5 @@
 # Halo Competition submission manifest (track ft-hf). Keys are exactly those of whitecircle/halo competition/submission.yaml (schema 1).
-# TODO placeholders: writeup (HF Space URL) and finetune.post (X post URL) do not exist yet.
+# TODO placeholder: finetune.post (X post URL) does not exist yet.
 schema: 1
 track: ft-hf
 partner_tracks:
@@ -129,7 +129,7 @@ builds_on:
 - TUGAS benchmark by Ade Fiqri Tjikoa (MIT), evaluation only https://github.com/adefiqri12/tugas-benchmark
 - MMLU, GSM8K, IFEval and When2Call eval questions, evaluation only
 - Halo https://github.com/whitecircle/halo
-writeup: 'TODO(Gilang): public HF Space URL, https://huggingface.co/spaces/giladam01/<space-name> (not published yet; text is indo_toolcall/docs/WRITEUP.md)'
+writeup: 'https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup'
 artifacts:
 - indo_toolcall/results/mix55_rerun/
 - indo_toolcall/results/eval_v5/report_v5b.txt

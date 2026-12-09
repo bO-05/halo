@@ -14,7 +14,7 @@ A LoRA adapter (rank 128, alpha 128: a weight-space average of two r=64 LoRAs, a
 rupiah shorthand ("75rb", "2,5 juta", "Rp1.500.000", number words), `+62` phone numbers, courier / unit / currency names, multi-step calls (look up a contact, then act), and *not* calling a tool when
 information is missing or no tool fits.
 
-Trained with **Halo 1.3.0** for the **White Circle Halo Competition** (track `ft-hf`). Writeup: <WRITEUP_URL> · code: https://github.com/bO-05/halo (branch `work`) (`indo_toolcall/`) · training data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval data: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval).
+Trained with **Halo 1.3.0** for the **White Circle Halo Competition** (track `ft-hf`). Writeup: [https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup](https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup) · code: https://github.com/bO-05/halo (branch `work`) (`indo_toolcall/`) · training data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval data: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval).
 
 **Results in one line:** task success on 406 held-out Indonesian/English tool-calling items goes from 61.3 % (base) to 99.3 % (3 seeds), ahead of Qwen3-30B-A3B (76.1) and gpt-oss-120b (82.8) on the same items,
 while BFCL v4 AST (93.4 -> 91.5), MMLU and GSM8K stay level (IFEval and When2Call dip slightly; see the caveats). A Q4_K_M GGUF of the merged model (2.5 GB) runs at 9.6 tokens/s on 4 CPU threads. Caveats are listed below.

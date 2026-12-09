@@ -15,7 +15,7 @@ configs:
 # indo-toolcall-sft
 
 Training data for [giladam01/qwen3-4b-indo-toolcall-lora](https://huggingface.co/giladam01/qwen3-4b-indo-toolcall-lora), made for the **White Circle Halo Competition** (track `ft-hf`; partner tracks Nebius Token Factory, Modal, Lovable).
-24,333 train + 245 validation conversations, 71% Indonesian, 29% English. Writeup: <WRITEUP_URL>. Code that generated it: https://github.com/bO-05/halo/tree/work/indo_toolcall/gen.
+24,333 train + 245 validation conversations, 71% Indonesian, 29% English. Writeup: [https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup](https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup). Code that generated it: https://github.com/bO-05/halo/tree/work/indo_toolcall/gen.
 
 ## Format
 JSONL, Halo SFT (`conversation_field: prompt`, `tools_field: tools`): `prompt` = OpenAI-style messages (system, user, assistant with `tool_calls`, optional `tool` results; `tool_calls[].function.arguments` is **JSON text**),
