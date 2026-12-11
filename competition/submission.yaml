@@ -5,6 +5,7 @@ partner_tracks:
 - nebius
 - modal
 - white-circle
+- lovable
 title: 'Qwen3-4B tool calling in Bahasa Indonesia: two code-verified LoRAs averaged into one rank-128 adapter (held-out task success 61.3 -> 99.3 %, TUGAS 62.7 -> 76.5)'
 description: 'Post-trains Qwen3-4B-Instruct-2507 with Halo 1.3.0 SFT (LoRA r=64 on all linear layers, 1x H100) so Indonesian/English tool calls get the arguments right: relative dates, Indonesian times, rupiah shorthand, +62 phones, courier/unit names, multi-step calls, and not calling a tool when none fits. Two runs (v4: 40,651 rows; v4b: 42,596 rows, same recipe and seed 42, different data) are averaged exactly in weight space into one rank-128 adapter (indo_toolcall/mix_adapters.py, mixing weight picked on a dev split only). Gold arguments are computed by code, generated rows are checked by a second model replaying the trajectory against mock tools. Evaluated on held-out and fresh-seed items, TUGAS, BFCL v4, MMLU, GSM8K, IFEval and When2Call, base and tuned in one job. Rejected variants (v4c, SMPO preference training) are documented in the writeup.'
 base_commit: d18283633f241412d888c2d9a3c3858698be38bd
@@ -112,8 +113,8 @@ finetune:
   eval_data: giladam01/indo-toolcall-heval
   post: 'https://x.com/asynchronope/status/2130700547518844987'
 partner:
-  used: 'Nebius Token Factory: synthetic data generation, verification and judging (about 167k calls, about $29.5 in total across all rounds, hard budget cap in indo_toolcall/gen/nebius.py). Modal: H100 SFT runs on the Halo hopper-1.3.0 image and the judge-image evaluation reruns (deployed apps + spawn). White Circle API: policy checks on model outputs for a safety/faithfulness comparison and labelling of preference pairs for the rejected SMPO run; it does not shape the submitted weights and the judge-facing eval needs no token.'
-  url: ''
+  used: 'Nebius Token Factory: synthetic data generation, verification and judging (about 167k calls, about $29.5 in total across all rounds, hard budget cap in indo_toolcall/gen/nebius.py). Modal: H100 SFT runs on the Halo hopper-1.3.0 image and the judge-image evaluation reruns (deployed apps + spawn). White Circle API: policy checks on model outputs for a safety/faithfulness comparison and labelling of preference pairs for the rejected SMPO run; it does not shape the submitted weights and the judge-facing eval needs no token. Lovable: the public writeup is an interactive benchmark explorer, candidate/ablation explorer and side-by-side tool-call trace viewer built and published on Lovable (static, all numbers and traces copied from the repo result files); a static mirror of the writeup is on a Hugging Face Space (https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup).'
+  url: 'https://halo-indo-toolcall.lovable.app'
   video: ''
 final_review: true
 trajectories: []
@@ -128,7 +129,7 @@ builds_on:
 - TUGAS benchmark by Ade Fiqri Tjikoa (MIT), evaluation only https://github.com/adefiqri12/tugas-benchmark
 - MMLU, GSM8K, IFEval and When2Call eval questions, evaluation only
 - Halo https://github.com/whitecircle/halo
-writeup: 'https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup'
+writeup: 'https://halo-indo-toolcall.lovable.app'
 artifacts:
 - indo_toolcall/results/mix55_rerun/
 - indo_toolcall/results/eval_v5/report_v5b.txt

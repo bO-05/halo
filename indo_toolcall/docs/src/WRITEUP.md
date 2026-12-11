@@ -1,6 +1,7 @@
 # Getting the arguments right: Indonesian tool calling for a 4B model with Halo
 
-*White Circle Halo Competition · track `ft-hf` · partner tracks: Nebius Token Factory, Modal, White Circle · team lead: @bO-05*
+*White Circle Halo Competition · track `ft-hf` · partner tracks: Nebius Token Factory, Modal, White Circle, Lovable · team lead: @bO-05*
+*Interactive version: [https://halo-indo-toolcall.lovable.app](https://halo-indo-toolcall.lovable.app)*
 *Model: [giladam01/qwen3-4b-indo-toolcall-lora](https://huggingface.co/giladam01/qwen3-4b-indo-toolcall-lora) · data: [giladam01/indo-toolcall-sft](https://huggingface.co/datasets/giladam01/indo-toolcall-sft) · eval: [giladam01/indo-toolcall-heval](https://huggingface.co/datasets/giladam01/indo-toolcall-heval) · code: https://github.com/bO-05/halo (branch `work`) (`indo_toolcall/`)*
 
 ## TL;DR
@@ -168,7 +169,8 @@ parallel_multiple loses 22/200 (89.0, base 89.5). The v2 -> v3 gain on irrelevan
 * **Halo 1.3.0** (public `hopper-1.3.0` image) for all SFT: `scripts/training/sft.py`-equivalent through `whitehalo.sft` on Modal.
 * **Modal**: 1x H100 for training (deployed app + `.spawn()` so a dying client cannot cancel it; checkpoints committed to a volume every 180 s), L40S for vLLM evaluation. About 3.0 H100-hours in total (0.85 h of it an evaluation run that timed out and saved nothing) and about 0.7 L40S-hours.
 * **Nebius Token Factory**: all synthetic data generation, verification and judging (3 models, 92k calls, $17.91). Spend is capped in code (`gen/nebius.py` ledger, hard stop).
-* **Hugging Face Hub**: model, dataset and eval repos.
+* **Lovable**: the interactive writeup and benchmark explorer (https://halo-indo-toolcall.lovable.app): results chart and filterable table, candidate/ablation explorer, side-by-side tool-call trace viewer with real heval items. Static site; every number and trace is copied from the result files in this repo.
+* **Hugging Face Hub**: model, dataset and eval repos, plus a static Space mirror of this writeup (https://huggingface.co/spaces/giladam01/halo-indo-toolcall-writeup).
 * **White Circle API**: used as a policy check on model outputs (tool-call safety/faithfulness flag rates, base vs tuned) and to label/filter preference pairs for the rejected SMPO run. It does not shape the submitted weights, and the judge-facing eval (`reproduce.sh`) needs no token.
 * Not used: OpenRouter for the final model, Firecrawl, Baseten.
 
