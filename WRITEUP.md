@@ -2,6 +2,7 @@
 
 White Circle Halo Competition, track **ft-gemma**. Base model: `google/gemma-4-26B-A4B-it`.
 Team lead: @bO-05 (Gilang Adam). Published writeup: https://huggingface.co/spaces/giladam01/docguard-gemma-writeup
+Interactive evaluation explorer (Lovable): https://docguard-gemma-explorer.lovable.app
 
 **Short answer: on the judge command, M3-det is ahead of the base model, but the gap is not statistically
 significant — and GRPO still did not reduce test tampering.** We built a coding environment that catches test
@@ -249,6 +250,7 @@ python3 scripts/docguard/run_hf_grpo.py --run gemma4-m3-det             # real l
 | Firecrawl | Crawled the docs pages of all 28 domains for the frozen corpus (with Tavily search for 84 extra results) |
 | Nebius Token Factory | Wrote 24 tasks (Kimi-K3, gpt-oss-120b); gpt-oss-120b reference eval |
 | OpenRouter | Wrote 32 tasks (deepseek-v3.2); Claude Sonnet 4.6 reference eval |
+| Lovable | Built the interactive evaluation explorer and writeup dashboard (https://docguard-gemma-explorer.lovable.app): model ladder M0–M4 by split, paired bootstrap intervals, and the tamper and rollout analysis, using the same numbers as this writeup |
 
 ## Trajectories
 

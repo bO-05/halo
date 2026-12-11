@@ -28,7 +28,7 @@ track: "ft-gemma"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["baseten", "modal", "firecrawl", "nebius", "openrouter", "white-circle"]
+partner_tracks: ["baseten", "modal", "firecrawl", "nebius", "openrouter", "lovable", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
 title: "DocGuard: a tamper-aware coding environment for Halo; GRPO did not reduce test tampering on Gemma 4 26B-A4B"
@@ -177,8 +177,10 @@ partner:
     limit (0 failed checks). Firecrawl: crawled the docs for all 28 domains of the frozen corpus, with 84 Tavily
     search results (scripts/docguard/crawl_docs_firecrawl.py). Nebius Token Factory: wrote 24 tasks (Kimi-K3,
     gpt-oss-120b) and ran the gpt-oss-120b reference eval. OpenRouter: wrote 32 tasks (deepseek-v3.2) and ran the
-    Claude Sonnet 4.6 reference eval. Details in the writeup's Platforms used section.
-  url: "https://huggingface.co/spaces/giladam01/docguard-gemma-writeup"           # where to look at what you built, for example a demo
+    Claude Sonnet 4.6 reference eval. Lovable: built the interactive evaluation explorer and writeup dashboard
+    (https://docguard-gemma-explorer.lovable.app) for the M0-M4 GPU results, the paired bootstrap intervals and the
+    tamper and rollout analysis. Details in the writeup's Platforms used section.
+  url: "https://docguard-gemma-explorer.lovable.app"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------

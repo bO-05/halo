@@ -9,10 +9,11 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-26B-A4B-it
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: baseten, modal, firecrawl, nebius, openrouter, white-circle
+- Best-use tracks: baseten, modal, firecrawl, nebius, openrouter, lovable, white-circle
 - Team lead: @bO-05
 - Branch of the public fork that holds the final code: docguard-gemma
 - Writeup: https://huggingface.co/spaces/giladam01/docguard-gemma-writeup
+- Interactive evaluation explorer (Lovable): https://docguard-gemma-explorer.lovable.app
 
 ## What changed and why
 
